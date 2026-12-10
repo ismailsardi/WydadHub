@@ -26,6 +26,7 @@ Wydad is one of the most decorated clubs in Africa, but its history is scattered
 - **Coaches:** every head coach since 1939 on a shared timeline, with derived stats like most spells in charge.
 - **Records:** club records for seasons, results and players.
 - **Did you know?:** 30 facts about the club, each linked to its source. A rotating card on the home page and a full page at `/facts`.
+- **Ask WydadHub:** ask a question in English, French or Arabic ("who was the coach in 2017?") and get a short answer built only from the site's data, with numbered links to the pages it came from. See [how it works](#ask-wydadhub-how-it-works).
 - **Instant search:** `Ctrl K` (or `/`) opens a command palette with fuzzy search over players, seasons, trophies, coaches and pages. Fully keyboard-navigable.
 - **Built for phones first,** with accessible charts (tooltips, plus a table view), skip links, focus rings and reduced-motion support.
 
@@ -53,6 +54,18 @@ A few decisions worth explaining:
 - **Data changes go through pull requests.** The weekly ETL never pushes to `main`. It opens a PR with a summary of what changed (`+2 players, ~1 season`), so a person reviews every update.
 - **The pipeline refuses to make things worse.** Rows are validated with strict Pydantic models, and if a scrape comes back with suspiciously few rows (say Wikipedia changed its layout), the run fails and the existing data stays.
 - **No invented numbers.** Every fact on the site traces back to a source listed on the about page. Player career stats aren't shown yet because I haven't found a source I trust for them.
+
+## Ask WydadHub: how it works
+
+It's retrieval-augmented generation kept small and strict, running on Google's free Gemini tier.
+
+1. **Corpus.** `src/lib/ask/corpus.ts` turns the data into about 230 short passages written as sentences, each tied to the page that shows it. Totals and lists ("22 league titles: 1947–48, …") are computed in code, so the model copies counts instead of doing arithmetic.
+2. **Retrieval.** A BM25 ranker (`src/lib/ask/retrieve.ts`, no vector DB, no extra service) picks the best passages within a size budget, plus two summary passages that answer the most common questions. A small synonym map links French and Arabic words to the English data.
+3. **Generation.** The model sees only the numbered passages and must cite them like `[2]`, or reply `NOT_IN_DATA`.
+4. **Checks.** An answer is thrown away (and the user sees "that isn't in our data yet") if it cites nothing, or if it contains a number that appears in none of the passages. That stops a stat slipping in from the model's memory.
+5. **Fallback.** With no `GEMINI_API_KEY`, or if the free quota runs out, `/ask` shows the best-matching pages instead. Answers are cached per instance, and each visitor is limited to 8 questions a minute.
+
+To turn it on, create a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and set it as `GEMINI_API_KEY` (in `.env` locally, or in Vercel project settings).
 
 ## Tech stack
 

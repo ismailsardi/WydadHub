@@ -1,7 +1,7 @@
 import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
 import { ordinal, seasonSlug } from "./stats";
 
-export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Page";
+export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Page" | "Ask";
 
 export interface SearchItem {
   kind: SearchKind;
@@ -12,6 +12,7 @@ export interface SearchItem {
 }
 
 const PAGES: SearchItem[] = [
+  { kind: "Page", title: "Ask WydadHub", subtitle: "Ask a question in plain language, answered from our data", href: "/ask", keywords: "ai question answer chat" },
   { kind: "Page", title: "Trophy room", subtitle: "Every title since 1937, by competition", href: "/trophies", keywords: "honours titles palmares trophies cabinet" },
   { kind: "Page", title: "Seasons", subtitle: "League finish for every season since 1956", href: "/seasons" },
   { kind: "Page", title: "Squad", subtitle: "Current first team and club legends", href: "/players", keywords: "players roster" },

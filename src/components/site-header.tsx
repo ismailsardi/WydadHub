@@ -13,6 +13,7 @@ const NAV = [
   { href: "/coaches", label: "Coaches" },
   { href: "/records", label: "Records" },
   { href: "/facts", label: "Did you know?" },
+  { href: "/ask", label: "Ask" },
 ];
 
 export function Wordmark() {
@@ -37,7 +38,7 @@ export function SiteHeader() {
         <Link href="/" className="focus-ring rounded-lg" aria-label="WydadHub home" onClick={() => setMenu(false)}>
           <Wordmark />
         </Link>
-        <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map((n) => {
             const active = pathname.startsWith(n.href);
             return (
@@ -45,7 +46,7 @@ export function SiteHeader() {
                 key={n.href}
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={`focus-ring rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
+                className={`focus-ring whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
               >
                 {n.label}
               </Link>
@@ -62,7 +63,7 @@ export function SiteHeader() {
           <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] md:inline">Ctrl K</kbd>
         </button>
         <button
-          className="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-line md:hidden"
+          className="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-line lg:hidden"
           aria-label={menu ? "Close menu" : "Open menu"}
           aria-expanded={menu}
           onClick={() => setMenu((m) => !m)}
@@ -73,7 +74,7 @@ export function SiteHeader() {
         </button>
       </div>
       {menu && (
-        <nav className="border-t border-line px-4 pb-4 pt-2 md:hidden" aria-label="Mobile">
+        <nav className="border-t border-line px-4 pb-4 pt-2 lg:hidden" aria-label="Mobile">
           {NAV.map((n) => (
             <Link
               key={n.href}

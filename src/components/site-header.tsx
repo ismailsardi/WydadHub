@@ -15,6 +15,7 @@ const NAV = [
   { href: "/rivalries", label: "Rivalries" },
   { href: "/records", label: "Records" },
   { href: "/facts", label: "Did you know?" },
+  { href: "/ask", label: "Ask" },
 ];
 
 export function Wordmark() {

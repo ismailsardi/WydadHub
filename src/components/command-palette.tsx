@@ -14,7 +14,11 @@ const KIND_STYLE: Record<SearchItem["kind"], string> = {
   Fact: "bg-gold/10 text-gold",
   Africa: "bg-red-wac/10 text-red-glow",
   Page: "bg-white/5 text-muted",
+  Ask: "bg-red-wac text-white",
 };
+
+// Looks like a question rather than a name: several words, a "?", or a question word (EN/FR/AR).
+const QUESTION = /\?|؟|^(how|who|what|when|which|where|why|did|does|is|combien|qui|quand|quel|quelle|est-ce|كم|من|متى|ما|هل)\b|\S+\s+\S+\s+\S+/iu;
 
 export function CommandPalette({ items }: { items: SearchItem[] }) {
   const router = useRouter();
@@ -39,8 +43,12 @@ export function CommandPalette({ items }: { items: SearchItem[] }) {
   );
 
   const results = useMemo(() => {
-    if (!query.trim()) return items.filter((i) => i.kind === "Page");
-    return fuse.search(query, { limit: 12 }).map((r) => r.item);
+    const q = query.trim();
+    if (!q) return items.filter((i) => i.kind === "Page");
+    const found = fuse.search(q, { limit: 12 }).map((r) => r.item);
+    if (q.length < 3) return found;
+    const ask: SearchItem = { kind: "Ask", title: `Ask: “${q}”`, subtitle: "Get an answer from WydadHub data", href: `/ask?q=${encodeURIComponent(q)}` };
+    return QUESTION.test(q) || found.length === 0 ? [ask, ...found] : [...found, ask];
   }, [fuse, items, query]);
 
   const close = useCallback(() => {
@@ -84,7 +92,9 @@ export function CommandPalette({ items }: { items: SearchItem[] }) {
 
   const go = (item: SearchItem) => {
     close();
-    router.push(item.href);
+    // A full navigation for Ask, so /ask reads the new ?q= even when it's already open.
+    if (item.kind === "Ask") window.location.assign(item.href);
+    else router.push(item.href);
   };
 
   if (!open) return null;
@@ -115,7 +125,7 @@ export function CommandPalette({ items }: { items: SearchItem[] }) {
               }
               if (e.key === "Enter" && results[active]) go(results[active]);
             }}
-            placeholder="Search players, seasons, trophies, coaches…"
+            placeholder="Search, or ask a question…"
             className="h-14 w-full bg-transparent text-base text-white placeholder:text-muted focus:outline-none"
             role="combobox"
             aria-expanded="true"

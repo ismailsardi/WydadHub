@@ -1,0 +1,25 @@
+'''Wydad Athletic Club''' is a Moroccan sports club based in [[Casablanca]].
+
+== History ==
+Some history text with a {{Fs player|no=99|nat=FRA|pos=FW|name=[[Not In Squad Section]]}} that must be ignored when only the squad section is parsed.
+
+== Players ==
+=== Current squad ===
+{{updated|27 September 2026}}<ref>{{cite web |url=https://example.org |title=Squad}}</ref>
+{{Fs start}}
+{{Fs player|no=2|nat=MAR|pos=DF|name=[[Mohamed Moufid]]}}
+{{Fs player|no=10|nat=MAR|pos=MF|name=[[Ayman El Hassouni]]}}
+{{Fs player|no=15|nat=CGO|pos=FW|name=[[Silvère Ganvoula]]}}
+{{Fs player|no=20|nat=BOL|pos=FW|name=[[Moisés Paniagua (footballer)|Moises Paniagua]]|other=on loan from [[Club Always Ready|Always Ready]]}}
+{{Fs mid}}
+{{Fs player|no=|nat=MAR|pos=GK|name=[[Rachid Ghanimi]]}}
+{{Fs player|no=40|nat=MAR|pos=GK|name=Omar Aqzdaou<ref>ref text</ref>}}
+{{Fs end}}
+
+=== Out on loan ===
+{{Fs start}}
+{{Fs player|no=|nat=BOL|pos=MF|name=[[Ramiro Vaca]]|other=at [[Khor Fakkan Club|Khor Fakkan]]}}
+{{Fs end}}
+
+== Honours ==
+Text.

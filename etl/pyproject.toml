@@ -1,0 +1,33 @@
+[project]
+name = "wydadhub-etl"
+version = "0.1.0"
+description = "Extracts Wydad AC data from public sources, validates it and writes the JSON the WydadHub site reads."
+requires-python = ">=3.11"
+dependencies = [
+  "mwparserfromhell>=0.6",
+  "pydantic>=2.6",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+wydadhub-etl = "wydadhub_etl.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["wydadhub_etl*"]
+
+[tool.ruff]
+line-length = 132
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

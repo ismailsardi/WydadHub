@@ -1,0 +1,299 @@
+{
+  "source": "wiki-club",
+  "coaches": [
+    {
+      "slug": "pere-jego",
+      "name": "Père Jégo",
+      "spells": "1939–52; 1953–56",
+      "firstYear": 1939
+    },
+    {
+      "slug": "mohamed-massoun",
+      "name": "Mohamed Massoun",
+      "spells": "1952–53; 1956–60; 1969–70",
+      "firstYear": 1952
+    },
+    {
+      "slug": "abdelhaq-kadmiri",
+      "name": "Abdelhaq Kadmiri",
+      "spells": "1961–63; 1968–69",
+      "firstYear": 1961
+    },
+    {
+      "slug": "abderrahman-mahjoub",
+      "name": "Abderrahman Mahjoub",
+      "spells": "1965–68",
+      "firstYear": 1965
+    },
+    {
+      "slug": "istvan-balogh",
+      "name": "István Balogh",
+      "spells": "1970–71",
+      "firstYear": 1970
+    },
+    {
+      "slug": "mustapha-bettache",
+      "name": "Mustapha Bettache",
+      "spells": "1972–74; 1975–81; 1984–85",
+      "firstYear": 1972
+    },
+    {
+      "slug": "lucien-leduc",
+      "name": "Lucien Leduc",
+      "spells": "1974–75",
+      "firstYear": 1974
+    },
+    {
+      "slug": "jorvan-vieira",
+      "name": "Jorvan Vieira",
+      "spells": "1984",
+      "firstYear": 1984
+    },
+    {
+      "slug": "jean-vincent",
+      "name": "Jean Vincent",
+      "spells": "1985–86",
+      "firstYear": 1985
+    },
+    {
+      "slug": "cor-van-der-hart",
+      "name": "Cor van der Hart",
+      "spells": "1988–89",
+      "firstYear": 1988
+    },
+    {
+      "slug": "abdellah-settati",
+      "name": "Abdellah Settati",
+      "spells": "1989",
+      "firstYear": 1989
+    },
+    {
+      "slug": "yuriy-sevastyanenko",
+      "name": "Yuriy Sevastyanenko",
+      "spells": "1989–94; 1997; 1999; 2000–01",
+      "firstYear": 1989
+    },
+    {
+      "slug": "ezzaki-badou",
+      "name": "Ezzaki Badou",
+      "spells": "1995–96; 1998–2000; 2008–10; 2012–13",
+      "firstYear": 1995
+    },
+    {
+      "slug": "marcel-husson",
+      "name": "Marcel Husson",
+      "spells": "1996–97",
+      "firstYear": 1996
+    },
+    {
+      "slug": "alexandru-moldovan",
+      "name": "Alexandru Moldovan",
+      "spells": "1997–98",
+      "firstYear": 1997
+    },
+    {
+      "slug": "ladislas-lozano",
+      "name": "Ladislas Lozano",
+      "spells": "2002; 2007",
+      "firstYear": 2002
+    },
+    {
+      "slug": "oscar-fullone",
+      "name": "Oscar Fulloné",
+      "spells": "2002–03; 2008",
+      "firstYear": 2002
+    },
+    {
+      "slug": "rachid-taoussi",
+      "name": "Rachid Taoussi",
+      "spells": "2003",
+      "firstYear": 2003
+    },
+    {
+      "slug": "zarko-olarevic",
+      "name": "Žarko Olarević",
+      "spells": "2003",
+      "firstYear": 2003
+    },
+    {
+      "slug": "ivica-todorov",
+      "name": "Ivica Todorov",
+      "spells": "2003",
+      "firstYear": 2003
+    },
+    {
+      "slug": "michel-decastel",
+      "name": "Michel Decastel",
+      "spells": "2003–04; 2011–12",
+      "firstYear": 2003
+    },
+    {
+      "slug": "jacky-bonnevay",
+      "name": "Jacky Bonnevay",
+      "spells": "2004–05",
+      "firstYear": 2004
+    },
+    {
+      "slug": "jose-romao",
+      "name": "José Romão",
+      "spells": "2005–06",
+      "firstYear": 2005
+    },
+    {
+      "slug": "nelo-vingada",
+      "name": "Nelo Vingada",
+      "spells": "2007",
+      "firstYear": 2007
+    },
+    {
+      "slug": "plamen-markov",
+      "name": "Plamen Markov",
+      "spells": "2007",
+      "firstYear": 2007
+    },
+    {
+      "slug": "jean-michel-cavalli",
+      "name": "Jean-Michel Cavalli",
+      "spells": "2007–08",
+      "firstYear": 2007
+    },
+    {
+      "slug": "fakhreddine-rajhi",
+      "name": "Fakhreddine Rajhi",
+      "spells": "2010; 2011",
+      "firstYear": 2010
+    },
+    {
+      "slug": "dutra",
+      "name": "Dutra",
+      "spells": "2010",
+      "firstYear": 2010
+    },
+    {
+      "slug": "diego-garzitto",
+      "name": "Diego Garzitto",
+      "spells": "2010–11",
+      "firstYear": 2010
+    },
+    {
+      "slug": "benito-floro",
+      "name": "Benito Floro",
+      "spells": "2012",
+      "firstYear": 2012
+    },
+    {
+      "slug": "abderrahim-talib",
+      "name": "Abderrahim Talib",
+      "spells": "2013",
+      "firstYear": 2013
+    },
+    {
+      "slug": "john-toshack",
+      "name": "John Toshack",
+      "spells": "2014–16",
+      "firstYear": 2014
+    },
+    {
+      "slug": "sebastien-desabre",
+      "name": "Sébastien Desabre",
+      "spells": "2016–17; 2020",
+      "firstYear": 2016
+    },
+    {
+      "slug": "hussein-ammouta",
+      "name": "Hussein Ammouta",
+      "spells": "2017–18; 2022",
+      "firstYear": 2017
+    },
+    {
+      "slug": "faouzi-benzarti",
+      "name": "Faouzi Benzarti",
+      "spells": "2018–19; 2020–21; 2023–24",
+      "firstYear": 2018
+    },
+    {
+      "slug": "zoran-manojlovic",
+      "name": "Zoran Manojlović",
+      "spells": "2019–20",
+      "firstYear": 2019
+    },
+    {
+      "slug": "juan-carlos-garrido",
+      "name": "Juan Carlos Garrido",
+      "spells": "2020; 2023",
+      "firstYear": 2020
+    },
+    {
+      "slug": "miguel-angel-gamondi",
+      "name": "Miguel Ángel Gamondi",
+      "spells": "2020",
+      "firstYear": 2020
+    },
+    {
+      "slug": "walid-regragui",
+      "name": "Walid Regragui",
+      "spells": "2021–22",
+      "firstYear": 2021
+    },
+    {
+      "slug": "hassan-benabicha",
+      "name": "Hassan Benabicha",
+      "spells": "2022–23",
+      "firstYear": 2022
+    },
+    {
+      "slug": "mehdi-nafti",
+      "name": "Mehdi Nafti",
+      "spells": "2023",
+      "firstYear": 2023
+    },
+    {
+      "slug": "sven-vandenbroeck",
+      "name": "Sven Vandenbroeck",
+      "spells": "2023",
+      "firstYear": 2023
+    },
+    {
+      "slug": "adil-ramzi",
+      "name": "Adil Ramzi",
+      "spells": "2023",
+      "firstYear": 2023
+    },
+    {
+      "slug": "aziz-ben-askar",
+      "name": "Aziz Ben Askar",
+      "spells": "2024",
+      "firstYear": 2024
+    },
+    {
+      "slug": "rhulani-mokwena",
+      "name": "Rhulani Mokwena",
+      "spells": "2024–25",
+      "firstYear": 2024
+    },
+    {
+      "slug": "mohamed-amine-benhachem",
+      "name": "Mohamed Amine Benhachem",
+      "spells": "2025–26",
+      "firstYear": 2025
+    },
+    {
+      "slug": "adil-hermach",
+      "name": "Adil Hermach",
+      "spells": "2025–26",
+      "firstYear": 2025
+    },
+    {
+      "slug": "patrice-carteron",
+      "name": "Patrice Carteron",
+      "spells": "2026",
+      "firstYear": 2026
+    },
+    {
+      "slug": "mohammed-benchrifa",
+      "name": "Mohammed Benchrifa",
+      "spells": "2026",
+      "firstYear": 2026
+    }
+  ]
+}

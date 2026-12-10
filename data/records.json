@@ -1,0 +1,82 @@
+{
+  "source": "wiki-club",
+  "records": [
+    {
+      "category": "league",
+      "slug": "most-wins-season",
+      "label": "Most league wins in a season",
+      "value": "23",
+      "detail": "1985–86"
+    },
+    {
+      "category": "league",
+      "slug": "most-points-season",
+      "label": "Most points in a season",
+      "value": "93",
+      "detail": "1985–86"
+    },
+    {
+      "category": "league",
+      "slug": "most-goals-season",
+      "label": "Most league goals in a season",
+      "value": "58",
+      "detail": "1985–86"
+    },
+    {
+      "category": "league",
+      "slug": "fewest-conceded",
+      "label": "Fewest goals conceded in a season",
+      "value": "8",
+      "detail": "2002–03"
+    },
+    {
+      "category": "league",
+      "slug": "consecutive-wins",
+      "label": "Consecutive league wins",
+      "value": "9",
+      "detail": "1990–91"
+    },
+    {
+      "category": "results",
+      "slug": "biggest-league-win",
+      "label": "Biggest league win",
+      "value": "10–0",
+      "detail": "vs Fédala SC, 1942–43"
+    },
+    {
+      "category": "results",
+      "slug": "biggest-cup-win",
+      "label": "Biggest Throne Cup win",
+      "value": "6–0",
+      "detail": "away at RCS El Jadida, 2013–14"
+    },
+    {
+      "category": "results",
+      "slug": "biggest-caf-win",
+      "label": "Biggest CAF win",
+      "value": "6–0",
+      "detail": "vs Rivers United, 2022–23"
+    },
+    {
+      "category": "players",
+      "slug": "most-titles-player",
+      "label": "Most titles won by a player",
+      "value": "11",
+      "detail": "Hassan Benabicha, Mustapha Achab and Rachid Daoudi"
+    },
+    {
+      "category": "players",
+      "slug": "throne-cup-final-goals",
+      "label": "Most goals in Throne Cup finals",
+      "value": "4",
+      "detail": "Abdelkhalek Saber"
+    },
+    {
+      "category": "players",
+      "slug": "botola-top-scorer",
+      "label": "Most Botola top-scorer awards",
+      "value": "3",
+      "detail": "Hassan Nader (shared record)"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+// WydadHub data model.
+// The Python ETL writes cleaned JSON into /data, and prisma/seed.ts loads it here.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CompetitionScope {
+  DOMESTIC
+  CONTINENTAL
+  REGIONAL
+  INTERCONTINENTAL
+}
+
+model Competition {
+  id      Int              @id @default(autoincrement())
+  slug    String           @unique
+  name    String
+  scope   CompetitionScope
+  order   Int              @default(0)
+  note    String?
+  titles  Title[]
+}
+
+model Title {
+  id            Int         @id @default(autoincrement())
+  competition   Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  competitionId Int
+  season        String // e.g. "2016–17"
+  year          Int // year the title was decided
+  note          String?
+
+  @@unique([competitionId, season])
+  @@index([year])
+}
+
+model Season {
+  id             Int     @id @default(autoincrement())
+  label          String  @unique // e.g. "1990–91"
+  startYear      Int     @unique
+  leaguePosition Int?
+  note           String?
+}
+
+enum PlayerStatus {
+  CURRENT
+  LEGEND
+}
+
+model Player {
+  id           Int          @id @default(autoincrement())
+  slug         String       @unique
+  name         String
+  position     String? // GK, DF, MF, FW
+  nationality  String? // FIFA code
+  shirtNumber  Int?
+  status       PlayerStatus
+  note         String?
+
+  @@index([status])
+}
+
+model Coach {
+  id     Int    @id @default(autoincrement())
+  slug   String @unique
+  name   String
+  spells String // e.g. "1989–94; 1997"
+  firstYear Int
+}
+
+model ClubRecord {
+  id       Int     @id @default(autoincrement())
+  slug     String  @unique
+  category String
+  label    String
+  value    String
+  detail   String?
+}
+
+model Source {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  title       String
+  url         String
+  retrievedAt DateTime
+}

@@ -1,0 +1,351 @@
+{
+  "source": "wiki-seasons",
+  "seasons": [
+    {
+      "label": "1956–57",
+      "startYear": 1956,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1957–58",
+      "startYear": 1957,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1958–59",
+      "startYear": 1958,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1959–60",
+      "startYear": 1959,
+      "leaguePosition": 4
+    },
+    {
+      "label": "1960–61",
+      "startYear": 1960,
+      "leaguePosition": 7
+    },
+    {
+      "label": "1961–62",
+      "startYear": 1961,
+      "leaguePosition": 6
+    },
+    {
+      "label": "1962–63",
+      "startYear": 1962,
+      "leaguePosition": 6
+    },
+    {
+      "label": "1963–64",
+      "startYear": 1963,
+      "leaguePosition": 6
+    },
+    {
+      "label": "1964–65",
+      "startYear": 1964,
+      "leaguePosition": 5
+    },
+    {
+      "label": "1965–66",
+      "startYear": 1965,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1966–67",
+      "startYear": 1966,
+      "leaguePosition": 4
+    },
+    {
+      "label": "1967–68",
+      "startYear": 1967,
+      "leaguePosition": 8
+    },
+    {
+      "label": "1968–69",
+      "startYear": 1968,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1969–70",
+      "startYear": 1969,
+      "leaguePosition": 5
+    },
+    {
+      "label": "1970–71",
+      "startYear": 1970,
+      "leaguePosition": 7
+    },
+    {
+      "label": "1971–72",
+      "startYear": 1971,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1972–73",
+      "startYear": 1972,
+      "leaguePosition": 9
+    },
+    {
+      "label": "1973–74",
+      "startYear": 1973,
+      "leaguePosition": 5
+    },
+    {
+      "label": "1974–75",
+      "startYear": 1974,
+      "leaguePosition": 9
+    },
+    {
+      "label": "1975–76",
+      "startYear": 1975,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1976–77",
+      "startYear": 1976,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1977–78",
+      "startYear": 1977,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1978–79",
+      "startYear": 1978,
+      "leaguePosition": 3
+    },
+    {
+      "label": "1979–80",
+      "startYear": 1979,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1980–81",
+      "startYear": 1980,
+      "leaguePosition": 4
+    },
+    {
+      "label": "1981–82",
+      "startYear": 1981,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1982–83",
+      "startYear": 1982,
+      "leaguePosition": 3
+    },
+    {
+      "label": "1983–84",
+      "startYear": 1983,
+      "leaguePosition": 5
+    },
+    {
+      "label": "1984–85",
+      "startYear": 1984,
+      "leaguePosition": 4
+    },
+    {
+      "label": "1985–86",
+      "startYear": 1985,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1986–87",
+      "startYear": 1986,
+      "leaguePosition": 6,
+      "note": "Final position in the championship play-off (4th in the group stage)."
+    },
+    {
+      "label": "1987–88",
+      "startYear": 1987,
+      "leaguePosition": 4
+    },
+    {
+      "label": "1988–89",
+      "startYear": 1988,
+      "leaguePosition": 5
+    },
+    {
+      "label": "1989–90",
+      "startYear": 1989,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1990–91",
+      "startYear": 1990,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1991–92",
+      "startYear": 1991,
+      "leaguePosition": 3
+    },
+    {
+      "label": "1992–93",
+      "startYear": 1992,
+      "leaguePosition": 1
+    },
+    {
+      "label": "1993–94",
+      "startYear": 1993,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1994–95",
+      "startYear": 1994,
+      "leaguePosition": 5
+    },
+    {
+      "label": "1995–96",
+      "startYear": 1995,
+      "leaguePosition": 3
+    },
+    {
+      "label": "1996–97",
+      "startYear": 1996,
+      "leaguePosition": 2
+    },
+    {
+      "label": "1997–98",
+      "startYear": 1997,
+      "leaguePosition": 3
+    },
+    {
+      "label": "1998–99",
+      "startYear": 1998,
+      "leaguePosition": 4
+    },
+    {
+      "label": "1999–2000",
+      "startYear": 1999,
+      "leaguePosition": 2
+    },
+    {
+      "label": "2000–01",
+      "startYear": 2000,
+      "leaguePosition": 7
+    },
+    {
+      "label": "2001–02",
+      "startYear": 2001,
+      "leaguePosition": 2
+    },
+    {
+      "label": "2002–03",
+      "startYear": 2002,
+      "leaguePosition": 3
+    },
+    {
+      "label": "2003–04",
+      "startYear": 2003,
+      "leaguePosition": 4
+    },
+    {
+      "label": "2004–05",
+      "startYear": 2004,
+      "leaguePosition": 3
+    },
+    {
+      "label": "2005–06",
+      "startYear": 2005,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2006–07",
+      "startYear": 2006,
+      "leaguePosition": 4
+    },
+    {
+      "label": "2007–08",
+      "startYear": 2007,
+      "leaguePosition": 7
+    },
+    {
+      "label": "2008–09",
+      "startYear": 2008,
+      "leaguePosition": 4
+    },
+    {
+      "label": "2009–10",
+      "startYear": 2009,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2010–11",
+      "startYear": 2010,
+      "leaguePosition": 3
+    },
+    {
+      "label": "2011–12",
+      "startYear": 2011,
+      "leaguePosition": 3
+    },
+    {
+      "label": "2012–13",
+      "startYear": 2012,
+      "leaguePosition": 4
+    },
+    {
+      "label": "2013–14",
+      "startYear": 2013,
+      "leaguePosition": 6
+    },
+    {
+      "label": "2014–15",
+      "startYear": 2014,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2015–16",
+      "startYear": 2015,
+      "leaguePosition": 2
+    },
+    {
+      "label": "2016–17",
+      "startYear": 2016,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2017–18",
+      "startYear": 2017,
+      "leaguePosition": 2
+    },
+    {
+      "label": "2018–19",
+      "startYear": 2018,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2019–20",
+      "startYear": 2019,
+      "leaguePosition": 2
+    },
+    {
+      "label": "2020–21",
+      "startYear": 2020,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2021–22",
+      "startYear": 2021,
+      "leaguePosition": 1
+    },
+    {
+      "label": "2022–23",
+      "startYear": 2022,
+      "leaguePosition": 2
+    },
+    {
+      "label": "2023–24",
+      "startYear": 2023,
+      "leaguePosition": 6
+    },
+    {
+      "label": "2024–25",
+      "startYear": 2024,
+      "leaguePosition": 3
+    }
+  ]
+}

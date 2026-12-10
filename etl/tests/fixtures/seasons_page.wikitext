@@ -1,0 +1,24 @@
+This is a list of seasons played by [[Wydad AC]].
+
+{| class="wikitable sortable" style="text-align:center"
+|-
+! Season !! Div. !! Pos. !! Pld !! W !! D !! L !! Throne Cup
+|-
+| [[1984–85 Botola|1984–85]] || [[Botola|D1]] || 4th || 30 || 14 || 9 || 7 || R16
+|-
+| [[1985–86 Botola|1985–86]] || D1 || style="background:gold;" | 1st || 38 || 23 || 12 || 3 || QF
+|-
+| 1986–87 || D1 || 4th || 18 || 8 || 6 || 4 || SF
+|-
+| 1986–87 || D1 (play-off) || 6th || 10 || 3 || 3 || 4 ||
+|-
+| [[1999–2000 Botola|1999–2000]] || D1 || 2nd || 30 || 15 || 10 || 5 ||
+|-
+| Total || || || 126 || 63 || 40 || 23 ||
+|}
+
+{| class="wikitable"
+! Year !! Coach
+|-
+| 1990 || Someone
+|}

@@ -32,7 +32,7 @@ async function main() {
     const compIds = new Map<string, number>();
     for (const c of honours.competitions) {
       const row = await tx.competition.create({
-        data: { ...c, scope: c.scope as CompetitionScope, note: "note" in c ? (c.note as string) : null },
+        data: { ...c, scope: c.scope as CompetitionScope, note: "note" in c ? (c.note as string) : null, hidden: "hidden" in c ? Boolean(c.hidden) : false },
       });
       compIds.set(c.slug, row.id);
     }
@@ -68,7 +68,17 @@ async function main() {
         sourceUrl: "sourceUrl" in p ? (p.sourceUrl as string) : null,
       })),
     });
-    await tx.coach.createMany({ data: coachesFile.coaches });
+    await tx.coach.createMany({
+      data: coachesFile.coaches.map((c) => ({
+        slug: c.slug,
+        name: c.name,
+        spells: c.spells,
+        firstYear: c.firstYear,
+        records: "records" in c ? c.records : undefined,
+        sourceTitle: "sourceTitle" in c ? (c.sourceTitle as string) : null,
+        sourceUrl: "sourceUrl" in c ? (c.sourceUrl as string) : null,
+      })),
+    });
     await tx.clubRecord.createMany({ data: recordsFile.records });
     await tx.fact.createMany({ data: factsFile.facts });
     await tx.lineup.createMany({ data: lineupsFile.lineups.map((l) => ({ ...l, date: new Date(l.date) })) });

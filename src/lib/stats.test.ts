@@ -11,6 +11,8 @@ import type { Coach, Competition, Player, Season, Title } from "./types";
 import {
   coachesForSeason,
   countTitles,
+  shownCompetitions,
+  shownTitles,
   groupByPosition,
   labelFromSlug,
   longestTitleStreak,
@@ -19,6 +21,9 @@ import {
   podiumRate,
   seasonSlug,
   titlesByDecade,
+  formatPartialDate,
+  toYearFraction,
+  bestWinRate,
 } from "./stats";
 import { buildSearchIndex } from "./search";
 
@@ -98,8 +103,15 @@ describe("data consistency", () => {
       expect(p.sourceUrl, p.name).toMatch(/^https:\/\//);
     }
   });
-  it("every competition has a trophy icon", () => {
-    expect(competitions.every((c) => c.slug in TROPHY_SHAPE)).toBe(true);
+  it("every shown competition has a trophy icon", () => {
+    expect(shownCompetitions(competitions).every((c) => c.slug in TROPHY_SHAPE)).toBe(true);
+  });
+  it("hidden competitions still count in the total but are never shown", () => {
+    const hidden = competitions.filter((c) => c.hidden).map((c) => c.slug);
+    expect(hidden).toEqual(["independence-cup"]);
+    expect(titles.length).toBe(59);
+    expect(shownTitles(titles, competitions).length).toBe(58);
+    expect(shownCompetitions(competitions).some((c) => c.hidden)).toBe(false);
   });
   it("player slugs are unique", () => {
     expect(new Set(players.map((p) => p.slug)).size).toBe(players.length);
@@ -119,6 +131,15 @@ describe("helpers", () => {
     const names = coachesForSeason(coaches, 2016).map((c) => c.name);
     expect(names).toContain("Sébastien Desabre");
     expect(names).not.toContain("John Toshack"); // 2014–16 ends with the 2015–16 season
+  });
+  it("coach records: partial dates and win rate", () => {
+    expect(formatPartialDate("2021-08-10")).toBe("10 Aug 2021");
+    expect(formatPartialDate("2019-07")).toBe("Jul 2019");
+    expect(toYearFraction("2017")).toBe(2017);
+    expect(toYearFraction("2018", true)).toBe(2019);
+    const best = bestWinRate(coaches);
+    expect(best?.coach.name).toBe("Walid Regragui");
+    for (const c of coaches) for (const r of c.records ?? []) if (r.played) expect(r.won! + r.drawn! + r.lost!).toBe(r.played);
   });
   it("season slugs round-trip", () => {
     expect(labelFromSlug(seasonSlug("1999–2000"))).toBe("1999–2000");

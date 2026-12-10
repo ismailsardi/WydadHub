@@ -24,6 +24,7 @@ model Competition {
   scope   CompetitionScope
   order   Int              @default(0)
   note    String?
+  hidden  Boolean          @default(false)
   titles  Title[]
 }
 
@@ -76,6 +77,9 @@ model Coach {
   name   String
   spells String // e.g. "1989–94; 1997"
   firstYear Int
+  records Json? // [{ from, to, played, won, drawn, lost }]
+  sourceTitle String?
+  sourceUrl String?
 }
 
 model ClubRecord {

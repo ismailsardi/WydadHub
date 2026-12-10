@@ -1,6 +1,6 @@
 import { isolateRanges } from "@/i18n/bidi";
 import type { Locale } from "@/i18n/config";
-import type { Repository } from "../types";
+import type { Repository, Rivalry } from "../types";
 
 /**
  * Translations for data text live next to the data, in data/i18n/<locale>.json, keyed by slug.
@@ -18,6 +18,22 @@ export interface DataTranslations {
   /** Keyed by match date (YYYY-MM-DD). */
   lineups?: Record<string, { match?: string; result?: string; opponent?: string }>;
   sources?: Record<string, { title?: string }>;
+  rivalries?: Record<
+    string,
+    {
+      name?: string;
+      opponent?: string;
+      opponentShort?: string;
+      tagline?: string;
+      sourceNote?: string;
+      /** Keyed by the moment's date. */
+      moments?: Record<string, { title?: string; text?: string }>;
+      /** Keyed by the English note text. */
+      matchNotes?: Record<string, string>;
+    }
+  >;
+  /** Continental campaign and tie notes, keyed by the English text. Read by src/lib/continental-text.ts. */
+  continentalNotes?: Record<string, string>;
 }
 
 /** Copy translated fields over an English row, ignoring empty values. */
@@ -60,6 +76,21 @@ export function localizeRepository(repo: Repository, tr: DataTranslations, rtl =
     seasons: async () => (await repo.seasons()).map((s) => prose(overlay(s, tr.seasons?.[s.label]), ["note"], fix)),
     lineups: async () => (await repo.lineups()).map((l) => prose(overlay(l, tr.lineups?.[l.date]), ["match", "result"], fix)),
     sources: async () => (await repo.sources()).map((s) => overlay(s, tr.sources?.[s.key])),
+    rivalries: async () => (await repo.rivalries()).map((r) => localizeRivalry(r, tr.rivalries?.[r.slug], fix)),
+  };
+}
+
+function localizeRivalry(r: Rivalry, t: NonNullable<DataTranslations["rivalries"]>[string] | undefined, fix?: (s: string) => string): Rivalry {
+  if (!t) return r;
+  const text = (s: string) => (fix ? fix(s) : s);
+  return {
+    ...overlay(r, { name: t.name, opponent: t.opponent, opponentShort: t.opponentShort, tagline: t.tagline && text(t.tagline) }),
+    sourceSummary: t.sourceNote ? { ...r.sourceSummary, note: text(t.sourceNote) } : r.sourceSummary,
+    moments: r.moments.map((m) => {
+      const mt = t.moments?.[m.date];
+      return mt ? { ...m, title: text(mt.title ?? m.title), text: text(mt.text ?? m.text) } : m;
+    }),
+    matches: r.matches.map((m) => (m.note && t.matchNotes?.[m.note] ? { ...m, note: text(t.matchNotes[m.note]) } : m)),
   };
 }
 

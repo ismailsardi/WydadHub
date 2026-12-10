@@ -7,7 +7,7 @@ import { TrophyIcon } from "@/components/trophy-icons";
 import { Section } from "@/components/ui";
 import { getI18n, pageMetadata } from "@/i18n/server";
 import { getRepository } from "@/lib/data";
-import { countTitles, seasonSlug } from "@/lib/stats";
+import { countTitles, seasonSlug, shownCompetitions } from "@/lib/stats";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -15,7 +15,9 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 export async function generateStaticParams() {
   const repo = await getRepository();
   const [competitions, titles] = await Promise.all([repo.competitions(), repo.titles()]);
-  return competitions.filter((c) => titles.some((t) => t.competition === c.slug)).map((c) => ({ slug: c.slug }));
+  return shownCompetitions(competitions)
+    .filter((c) => titles.some((t) => t.competition === c.slug))
+    .map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const repo = await getRepository(locale);
   const [competitions, titles] = await Promise.all([repo.competitions(), repo.titles()]);
-  const c = competitions.find((x) => x.slug === slug);
+  const c = shownCompetitions(competitions).find((x) => x.slug === slug);
   if (!c) return {};
   const won = titles.filter((x) => x.competition === slug).sort((a, b) => a.year - b.year);
   return pageMetadata(
@@ -40,11 +42,11 @@ export default async function TrophyPage({ params }: Props) {
   const { slug } = await params;
   const repo = await getRepository(locale);
   const [competitions, titles, seasons] = await Promise.all([repo.competitions(), repo.titles(), repo.seasons()]);
-  const competition = competitions.find((c) => c.slug === slug);
+  const competition = shownCompetitions(competitions).find((c) => c.slug === slug);
   const won = titles.filter((x) => x.competition === slug).sort((a, b) => a.year - b.year);
   if (!competition || won.length === 0) notFound();
   const seasonLabels = new Set(seasons.map((s) => s.label));
-  const others = countTitles(competitions, titles)
+  const others = countTitles(shownCompetitions(competitions), titles)
     .filter((c) => c.count > 0 && c.competition.slug !== slug)
     .sort((a, b) => b.count - a.count)
     .slice(0, 4);

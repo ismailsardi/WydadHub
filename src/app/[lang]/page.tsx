@@ -7,7 +7,7 @@ import { TrophyCase } from "@/components/trophy-case";
 import { MoreLink, Section, StatTile } from "@/components/ui";
 import { alternates, getI18n } from "@/i18n/server";
 import { getRepository } from "@/lib/data";
-import { countTitles, longestTitleStreak, podiumRate } from "@/lib/stats";
+import { countTitles, longestTitleStreak, podiumRate, shownCompetitions, shownTitles } from "@/lib/stats";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -28,10 +28,10 @@ export default async function HomePage({ params }: Props) {
     repo.sources(),
   ]);
 
-  const counts = countTitles(competitions, titles);
+  const counts = countTitles(shownCompetitions(competitions), titles);
   const count = (slug: string) => counts.find((c) => c.competition.slug === slug)?.count ?? 0;
   const streak = longestTitleStreak(seasons);
-  const recent = [...titles].sort((a, b) => b.year - a.year || a.competition.localeCompare(b.competition)).slice(0, 6);
+  const recent = shownTitles(titles, competitions).sort((a, b) => b.year - a.year || a.competition.localeCompare(b.competition)).slice(0, 6);
   const compName = new Map(competitions.map((c) => [c.slug, c.name]));
   const legends = players.filter((p) => p.status === "LEGEND" && p.note).slice(0, 4);
   const showcase = ["botola", "caf-champions-league", "throne-cup", "moroccan-super-cup"]

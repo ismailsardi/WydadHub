@@ -1,4 +1,15 @@
-import type { Coach, Competition, Player, Position, Season, Title } from "./types";
+import type { Coach, CoachRecord, Competition, Player, Position, Season, Title } from "./types";
+
+/** Competitions that can be shown by name. Hidden ones still count in the overall totals. */
+export function shownCompetitions(competitions: Competition[]): Competition[] {
+  return competitions.filter((c) => !c.hidden);
+}
+
+/** Titles whose competition can be shown by name. */
+export function shownTitles(titles: Title[], competitions: Competition[]): Title[] {
+  const hidden = new Set(competitions.filter((c) => c.hidden).map((c) => c.slug));
+  return titles.filter((t) => !hidden.has(t.competition));
+}
 
 export interface TitleCount {
   competition: Competition;
@@ -122,4 +133,37 @@ export function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+/** "2021-08-10" -> 2021.6, "2019-07" -> 2019.5, "2017" -> 2017. `end` pushes year-only and month-only values to the end of the period. */
+export function toYearFraction(value: string, end = false): number {
+  const [y, m, d] = value.split("-").map(Number);
+  if (!m) return y + (end ? 1 : 0);
+  if (!d) return y + (m - (end ? 0 : 1)) / 12;
+  return y + (m - 1) / 12 + (d - 1) / 365;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Formats a date only as precisely as the source gives it. */
+export function formatPartialDate(value: string): string {
+  const [y, m, d] = value.split("-").map(Number);
+  if (!m) return String(y);
+  if (!d) return `${MONTHS[m - 1]} ${y}`;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+export function winRate(r: CoachRecord): number | null {
+  return r.played && r.won != null ? r.won / r.played : null;
+}
+
+/** Best win rate across all recorded spells, ignoring short stints. */
+export function bestWinRate(coaches: Coach[], minGames = 20): { coach: Coach; rate: number; played: number } | null {
+  let best: { coach: Coach; rate: number; played: number } | null = null;
+  for (const c of coaches) {
+    const played = (c.records ?? []).reduce((n, r) => n + (r.played ?? 0), 0);
+    const won = (c.records ?? []).reduce((n, r) => n + (r.won ?? 0), 0);
+    if (played >= minGames && (!best || won / played > best.rate)) best = { coach: c, rate: won / played, played };
+  }
+  return best;
 }

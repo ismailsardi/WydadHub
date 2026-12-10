@@ -5,7 +5,7 @@ import { TrophyCase } from "@/components/trophy-case";
 import { PageHeader, Section, SourceNote } from "@/components/ui";
 import { getI18n, pageMetadata } from "@/i18n/server";
 import { getRepository } from "@/lib/data";
-import { countTitles, titlesByDecade } from "@/lib/stats";
+import { countTitles, shownCompetitions, titlesByDecade } from "@/lib/stats";
 import type { CompetitionScope } from "@/lib/types";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -21,13 +21,14 @@ export default async function TrophiesPage({ params }: Props) {
   const { locale, t, href } = await getI18n(params);
   const repo = await getRepository(locale);
   const [competitions, titles, seasons] = await Promise.all([repo.competitions(), repo.titles(), repo.seasons()]);
-  const counts = countTitles(competitions, titles);
+  const shown = shownCompetitions(competitions);
+  const counts = countTitles(shown, titles);
   const seasonLabels = new Set(seasons.map((s) => s.label));
 
   return (
     <>
       <PageHeader eyebrow={t.trophies.eyebrow} title={t.trophies.title}>
-        {t.trophies.intro(titles.length, competitions.length)}
+        {t.trophies.intro(titles.length, shown.length)}
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6">
         {SCOPE_ORDER.map((scope) => {

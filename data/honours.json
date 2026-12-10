@@ -16,7 +16,8 @@
       "slug": "independence-cup",
       "name": "Independence Cup",
       "scope": "DOMESTIC",
-      "order": 3
+      "order": 3,
+      "hidden": true
     },
     {
       "slug": "moroccan-super-cup",

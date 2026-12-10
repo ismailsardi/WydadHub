@@ -14,6 +14,8 @@ const NAV = [
   { href: "/seasons", key: "seasons" },
   { href: "/players", key: "squad" },
   { href: "/coaches", key: "coaches" },
+  { href: "/continental", key: "continental" },
+  { href: "/rivalries", key: "rivalries" },
   { href: "/records", key: "records" },
   { href: "/facts", key: "facts" },
 ] as const;
@@ -51,7 +53,7 @@ export function SiteHeader() {
                 key={n.href}
                 href={href(n.href)}
                 aria-current={active ? "page" : undefined}
-                className={`focus-ring whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
+                className={`focus-ring whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
               >
                 {t.nav[n.key]}
               </Link>
@@ -60,12 +62,12 @@ export function SiteHeader() {
         </nav>
         <button
           onClick={openSearch}
-          className="focus-ring ms-auto flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-56"
+          className="focus-ring ms-auto flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-56 xl:w-auto"
           aria-label={t.common.search}
         >
-          <SearchIcon className="h-4 w-4" />
-          <span className="hidden md:inline">{t.common.searchShort}</span>
-          <kbd className="ms-auto hidden rounded border border-line px-1.5 text-[11px] md:inline" dir="ltr">
+          <SearchIcon className="h-4 w-4 shrink-0" />
+          <span className="hidden md:inline xl:hidden">{t.common.searchShort}</span>
+          <kbd className="ms-auto hidden rounded border border-line px-1.5 text-[11px] md:inline xl:hidden" dir="ltr">
             Ctrl K
           </kbd>
         </button>

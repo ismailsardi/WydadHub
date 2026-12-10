@@ -38,7 +38,7 @@ export function MoreLink({ href, children }: { href: string; children: ReactNode
   );
 }
 
-export function StatTile({ value, label, detail, accent = false }: { value: string | number; label: string; detail?: string; accent?: boolean }) {
+export function StatTile({ value, label, detail, accent = false }: { value: ReactNode; label: string; detail?: string; accent?: boolean }) {
   return (
     <div className={`card relative overflow-hidden p-5 ${accent ? "border-red-wac/40" : ""}`}>
       {accent && <div className="absolute inset-x-0 top-0 h-1 bg-red-wac" aria-hidden="true" />}

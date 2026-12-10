@@ -5,7 +5,7 @@ import { PositionChart } from "@/components/position-chart";
 import { PageHeader, Section, SourceNote } from "@/components/ui";
 import { getI18n, pageMetadata } from "@/i18n/server";
 import { getRepository } from "@/lib/data";
-import { longestTitleStreak, podiumRate, seasonSlug } from "@/lib/stats";
+import { longestTitleStreak, podiumRate, seasonSlug, shownTitles } from "@/lib/stats";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -58,7 +58,7 @@ export default async function SeasonsPage({ params }: Props) {
                   {Array.from({ length: 10 }, (_, i) => d + i).map((year, i) => {
                     const s = seasons.find((x) => x.startYear === year);
                     if (!s) return <div key={year} className="hidden sm:block" />;
-                    const won = titles.filter((t) => t.season === s.label);
+                    const won = shownTitles(titles, competitions).filter((t) => t.season === s.label);
                     const lineup = lineups.find((l) => l.season === s.label);
                     return (
                       <div key={s.label} className="group/cell relative hover:z-20 focus-within:z-20">

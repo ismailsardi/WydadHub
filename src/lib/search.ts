@@ -1,9 +1,11 @@
 import { getMessages, localePath, type Locale } from "@/i18n";
 import { isolateRanges } from "@/i18n/bidi";
 import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
-import { seasonSlug } from "./stats";
+import { campaignSlug, continental } from "./continental";
+import { continentalText } from "./continental-text";
+import { seasonSlug, shownTitles } from "./stats";
 
-export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Page";
+export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Africa" | "Page";
 
 export interface SearchItem {
   kind: SearchKind;
@@ -13,7 +15,19 @@ export interface SearchItem {
   keywords?: string;
 }
 
-const PAGE_PATHS = ["trophies", "seasons", "players", "coaches", "records", "facts", "about"] as const;
+const PAGE_PATHS = {
+  trophies: "/trophies",
+  seasons: "/seasons",
+  players: "/players",
+  coaches: "/coaches",
+  continental: "/continental",
+  rivalries: "/rivalries",
+  raja: "/rivalries/raja",
+  far: "/rivalries/far",
+  records: "/records",
+  facts: "/facts",
+  about: "/about",
+} as const;
 
 /** Everything the command palette can find, with titles and links in the given language. */
 export function buildSearchIndex(
@@ -29,9 +43,10 @@ export function buildSearchIndex(
 ): SearchItem[] {
   const t = getMessages(locale);
   const href = (path: string) => localePath(locale, path);
+  const ct = continentalText(locale);
   const compName = new Map(input.competitions.map((c) => [c.slug, c.name]));
   const items: SearchItem[] = [
-    ...PAGE_PATHS.map<SearchItem>((p) => ({ kind: "Page", ...t.search.pages[p], href: href(`/${p}`) })),
+    ...Object.entries(PAGE_PATHS).map<SearchItem>(([key, path]) => ({ kind: "Page", ...t.search.pages[key as keyof typeof PAGE_PATHS], href: href(path) })),
     ...input.players.map<SearchItem>((p) => ({
       kind: p.status === "CURRENT" ? "Player" : "Legend",
       title: p.name,
@@ -47,7 +62,7 @@ export function buildSearchIndex(
       subtitle: s.leaguePosition === 1 ? t.search.leagueChampions : s.leaguePosition ? t.common.finished(s.leaguePosition) : "",
       href: href(`/seasons/${seasonSlug(s.label)}`),
     })),
-    ...input.titles.map<SearchItem>((title) => ({
+    ...shownTitles(input.titles, input.competitions).map<SearchItem>((title) => ({
       kind: "Trophy",
       title: `${compName.get(title.competition) ?? title.competition} ${title.season}`,
       subtitle: title.note ?? t.search.winners,
@@ -58,6 +73,13 @@ export function buildSearchIndex(
       title: c.name,
       subtitle: t.search.headCoach(c.spells),
       href: href(`/coaches#${c.slug}`),
+    })),
+    ...continental.campaigns.map<SearchItem>((c) => ({
+      kind: "Africa",
+      title: `${c.season} ${ct.name(c)}`,
+      subtitle: ct.outcome(c).label,
+      href: href(`/continental/${campaignSlug(c)}`),
+      keywords: [...new Set(c.ties.map((tie) => tie.opponent))].join(" "),
     })),
     ...(input.facts ?? []).map<SearchItem>((f) => ({
       kind: "Fact",

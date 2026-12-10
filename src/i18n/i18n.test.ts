@@ -33,6 +33,8 @@ describe("locale paths", () => {
 
 describe("data translations", () => {
   const competitions = new Set(honours.competitions.map((c) => c.slug));
+  // Hidden competitions are never shown by name, so they need no translation.
+  const shown = honours.competitions.filter((c) => !("hidden" in c && c.hidden)).map((c) => c.slug);
   const facts = new Set(factsFile.facts.map((f) => f.slug));
   const records = new Set(recordsFile.records.map((r) => r.slug));
   const players = new Set(playersFile.players.map((p) => p.slug));
@@ -47,7 +49,7 @@ describe("data translations", () => {
       for (const k of Object.keys(tr.titleNotes ?? {})) expect(notes, k).toContain(k);
     });
     it(`${locale}: every trophy name and fact is translated`, () => {
-      for (const c of competitions) expect(tr.competitions?.[c]?.name, c).toBeTruthy();
+      for (const c of shown) expect(tr.competitions?.[c]?.name, c).toBeTruthy();
       for (const f of facts) expect(tr.facts?.[f]?.text, f).toBeTruthy();
     });
   }

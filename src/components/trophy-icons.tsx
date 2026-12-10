@@ -19,7 +19,6 @@ export type TrophyShape =
 export const TROPHY_SHAPE: Record<string, TrophyShape> = {
   botola: "league",
   "throne-cup": "royal",
-  "independence-cup": "laurel",
   "moroccan-super-cup": "plate",
   "moroccan-elite-cup": "winged",
   "caf-champions-league": "champions",

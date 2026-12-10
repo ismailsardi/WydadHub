@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   const t = getMessages(locale);
   const repo = await getRepository(locale);
   const [competitions, titles] = await Promise.all([repo.competitions(), repo.titles()]);
-  const competition = competitions.find((c) => c.slug === slug);
+  const competition = competitions.find((c) => c.slug === slug && !c.hidden);
   const won = titles.filter((x) => x.competition === slug).sort((a, b) => a.year - b.year);
   const seasons = won.map((w) => w.season);
   const shown = seasons.length > 9 ? [...seasons.slice(0, 4), "…", ...seasons.slice(-4)] : seasons;

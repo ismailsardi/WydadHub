@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import honours from "../../data/honours.json";
+import seasonsFile from "../../data/seasons.json";
+import coachesFile from "../../data/coaches.json";
+import playersFile from "../../data/players.json";
+import type { Coach, Competition, Player, Season, Title } from "./types";
+import {
+  coachesForSeason,
+  countTitles,
+  groupByPosition,
+  labelFromSlug,
+  longestTitleStreak,
+  ordinal,
+  parseSpells,
+  podiumRate,
+  seasonSlug,
+  titlesByDecade,
+} from "./stats";
+import { buildSearchIndex } from "./search";
+
+const competitions = honours.competitions as Competition[];
+const titles = honours.titles as Title[];
+const seasons = seasonsFile.seasons as Season[];
+const coaches = coachesFile.coaches as Coach[];
+const players = playersFile.players as Player[];
+
+describe("parseSpells", () => {
+  it("handles short and long year ranges", () => {
+    expect(parseSpells("1989–94; 1997; 2000–01")).toEqual([
+      [1989, 1994],
+      [1997, 1997],
+      [2000, 2001],
+    ]);
+    expect(parseSpells("1998–2000")).toEqual([[1998, 2000]]);
+    expect(parseSpells("1999–00")).toEqual([[1999, 2000]]);
+  });
+});
+
+describe("longestTitleStreak", () => {
+  it("finds the run in the real data", () => {
+    expect(longestTitleStreak(seasons)).toEqual({ length: 3, from: "1975–76", to: "1977–78" });
+  });
+  it("does not join titles across a gap in the data", () => {
+    const s: Season[] = [
+      { label: "2000–01", startYear: 2000, leaguePosition: 1 },
+      { label: "2002–03", startYear: 2002, leaguePosition: 1 },
+    ];
+    expect(longestTitleStreak(s).length).toBe(1);
+  });
+});
+
+describe("countTitles", () => {
+  it("matches the club's official totals", () => {
+    const c = countTitles(competitions, titles);
+    const by = (slug: string) => c.find((x) => x.competition.slug === slug)?.count;
+    expect(by("botola")).toBe(22);
+    expect(by("throne-cup")).toBe(9);
+    expect(by("caf-champions-league")).toBe(3);
+  });
+});
+
+describe("data consistency", () => {
+  it("every post-1956 league title lines up with a 1st-place season", () => {
+    const leagueTitles = titles.filter((t) => t.competition === "botola" && t.year >= 1957).map((t) => t.season);
+    const champions = seasons.filter((s) => s.leaguePosition === 1).map((s) => s.label);
+    expect(new Set(leagueTitles)).toEqual(new Set(champions));
+  });
+  it("every title points to a known competition", () => {
+    const slugs = new Set(competitions.map((c) => c.slug));
+    expect(titles.every((t) => slugs.has(t.competition))).toBe(true);
+  });
+  it("player slugs are unique", () => {
+    expect(new Set(players.map((p) => p.slug)).size).toBe(players.length);
+  });
+});
+
+describe("helpers", () => {
+  it("titlesByDecade keeps empty decades", () => {
+    const out = titlesByDecade([
+      { competition: "x", season: "1950–51", year: 1951 },
+      { competition: "x", season: "1979–80", year: 1980 },
+    ]);
+    expect(out.map((d) => d.decade)).toEqual([1950, 1960, 1970, 1980]);
+    expect(out[1].count).toBe(0);
+  });
+  it("coachesForSeason reads range spells as seasons", () => {
+    const names = coachesForSeason(coaches, 2016).map((c) => c.name);
+    expect(names).toContain("Sébastien Desabre");
+    expect(names).not.toContain("John Toshack"); // 2014–16 ends with the 2015–16 season
+  });
+  it("season slugs round-trip", () => {
+    expect(labelFromSlug(seasonSlug("1999–2000"))).toBe("1999–2000");
+  });
+  it("ordinal", () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22].map(ordinal)).toEqual(["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd"]);
+  });
+  it("podiumRate and groupByPosition", () => {
+    expect(podiumRate(seasons)).toBeGreaterThan(0.5);
+    expect(groupByPosition(players.filter((p) => p.status === "CURRENT")).map((g) => g.position)).toEqual(["GK", "DF", "MF", "FW"]);
+  });
+  it("search index covers every entity", () => {
+    const idx = buildSearchIndex({ players, seasons, titles, competitions, coaches });
+    expect(idx.length).toBeGreaterThan(players.length + seasons.length + titles.length + coaches.length);
+  });
+});

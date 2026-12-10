@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/oswald";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-ink: #0b0b0d;
+  --color-panel: #141418;
+  --color-panel-2: #1b1b21;
+  --color-line: #2a2a32;
+  --color-muted: #9a9aa6;
+  --color-soft: #c9c9d1;
+  --color-red-wac: #e0101e;
+  --color-red-deep: #a10a14;
+  --color-red-glow: #ff3341;
+  --color-gold: #e8b64c;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-white font-sans antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: var(--color-red-wac);
+  color: white;
+}
+
+/* Diagonal red/white stripes used as a club-colour motif (no crest). */
+.stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(224 16 30 / 0.9) 0 14px,
+    rgb(255 255 255 / 0.04) 14px 28px
+  );
+}
+
+.grain {
+  background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.card {
+  @apply rounded-2xl border border-line bg-panel;
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-glow focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

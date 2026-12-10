@@ -1,0 +1,404 @@
+{
+  "squadAsOf": "2026-09-27",
+  "players": [
+    {
+      "slug": "mohamed-moufid",
+      "name": "Mohamed Moufid",
+      "position": "DF",
+      "nationality": "MAR",
+      "shirtNumber": 2,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "hamza-jananallah",
+      "name": "Hamza Jananallah",
+      "position": "DF",
+      "nationality": "MAR",
+      "shirtNumber": 3,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "yahya-jabrane",
+      "name": "Yahya Jabrane",
+      "position": "MF",
+      "nationality": "MAR",
+      "shirtNumber": 5,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "naim-byar",
+      "name": "Naïm Byar",
+      "position": "MF",
+      "nationality": "MAR",
+      "shirtNumber": 6,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "ayman-el-hassouni",
+      "name": "Ayman El Hassouni",
+      "position": "MF",
+      "nationality": "MAR",
+      "shirtNumber": 10,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "sallah-moussaddaq",
+      "name": "Sallah Moussaddaq",
+      "position": "DF",
+      "nationality": "MAR",
+      "shirtNumber": 13,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "yahya-attiyat-allah",
+      "name": "Yahya Attiyat Allah",
+      "position": "DF",
+      "nationality": "MAR",
+      "shirtNumber": 14,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "silvere-ganvoula",
+      "name": "Silvère Ganvoula",
+      "position": "FW",
+      "nationality": "CGO",
+      "shirtNumber": 15,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "mehdi-benabid",
+      "name": "Mehdi Benabid",
+      "position": "GK",
+      "nationality": "MAR",
+      "shirtNumber": 16,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "rayane-mahtou",
+      "name": "Rayane Mahtou",
+      "position": "MF",
+      "nationality": "MAR",
+      "shirtNumber": 17,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "hamza-elowasti",
+      "name": "Hamza Elowasti",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 18,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "hamza-hannouri",
+      "name": "Hamza Hannouri",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 19,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "moises-paniagua",
+      "name": "Moises Paniagua",
+      "position": "FW",
+      "nationality": "BOL",
+      "shirtNumber": 20,
+      "status": "CURRENT",
+      "source": "wiki-club",
+      "note": "On loan from Always Ready."
+    },
+    {
+      "slug": "mouad-aounzou",
+      "name": "Mouad Aounzou",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 22,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "oussama-zemraoui",
+      "name": "Oussama Zemraoui",
+      "position": "MF",
+      "nationality": "MAR",
+      "shirtNumber": 23,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "issoufou-dayo",
+      "name": "Issoufou Dayo",
+      "position": "DF",
+      "nationality": "BFA",
+      "shirtNumber": 25,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "joseph-bakasu",
+      "name": "Joseph Bakasu",
+      "position": "MF",
+      "nationality": "COD",
+      "shirtNumber": 27,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "walid-nassi",
+      "name": "Walid Nassi",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 28,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "salaheddine-cofi",
+      "name": "Salaheddine Cofi",
+      "position": "DF",
+      "nationality": "MAR",
+      "shirtNumber": 32,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "adil-khalloufi",
+      "name": "Adil Khalloufi",
+      "position": "MF",
+      "nationality": "MAR",
+      "shirtNumber": 33,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "chamss-eddine-el-allaly",
+      "name": "Chamss Eddine El Allaly",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 37,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "omar-aqzdaou",
+      "name": "Omar Aqzdaou",
+      "position": "GK",
+      "nationality": "MAR",
+      "shirtNumber": 40,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "brahim-laafouri",
+      "name": "Brahim Laafouri",
+      "position": "DF",
+      "nationality": "MAR",
+      "shirtNumber": 42,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "salman-rihani",
+      "name": "Salman Rihani",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 53,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "aymen-el-jaafary",
+      "name": "Aymen El Jaafary",
+      "position": "GK",
+      "nationality": "MAR",
+      "shirtNumber": 55,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "zouhair-el-moutaraji",
+      "name": "Zouhair El Moutaraji",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 77,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "yassine-jabrane",
+      "name": "Yassine Jabrane",
+      "position": "FW",
+      "nationality": "MAR",
+      "shirtNumber": 91,
+      "status": "CURRENT",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "larbi-aherdane",
+      "name": "Larbi Aherdane",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "ezzaki-badou",
+      "name": "Ezzaki Badou",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Also coached Wydad over four spells between 1995 and 2013."
+    },
+    {
+      "slug": "aziz-bouderbala",
+      "name": "Aziz Bouderbala",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "petchou",
+      "name": "Petchou",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "abdelmajid-shaita",
+      "name": "Abdelmajid Shaita",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "mohamed-khalfi",
+      "name": "Mohamed Khalfi",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "abdelkader-lakhmiri",
+      "name": "Abdelkader Lakhmiri",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "hassan-benabicha",
+      "name": "Hassan Benabicha",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Won 11 titles with the club, a joint club record. Later head coach (2022–23)."
+    },
+    {
+      "slug": "mustapha-achab",
+      "name": "Mustapha Achab",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Won 11 titles with the club, a joint club record."
+    },
+    {
+      "slug": "rachid-daoudi",
+      "name": "Rachid Daoudi",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Won 11 titles with the club, a joint club record."
+    },
+    {
+      "slug": "mohamed-chtouki",
+      "name": "Mohamed Chtouki",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "abderrahman-haffari",
+      "name": "Abderrahman Haffari",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "abdenbi-mestassi",
+      "name": "Abdenbi Mestassi",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "fakhreddine-rajhi",
+      "name": "Fakhreddine Rajhi",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Also had two spells as head coach (2010, 2011)."
+    },
+    {
+      "slug": "fadel-jilal",
+      "name": "Fadel Jilal",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "abdelkhalek-saber",
+      "name": "Abdelkhalek Saber",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Club record 4 goals in Throne Cup finals."
+    },
+    {
+      "slug": "moussa-ndao",
+      "name": "Moussa Ndao",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "hassan-nader",
+      "name": "Hassan Nader",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Botola top scorer three times, a shared record."
+    },
+    {
+      "slug": "malick-evouna",
+      "name": "Malick Evouna",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "william-jebor",
+      "name": "William Jebor",
+      "status": "LEGEND",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "ayoub-el-kaabi",
+      "name": "Ayoub El Kaabi",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Club top scorer in 2020–21 with 18 goals."
+    },
+    {
+      "slug": "guy-mbenza",
+      "name": "Guy Mbenza",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Club top scorer in 2021–22 with 16 goals."
+    },
+    {
+      "slug": "bouly-sambou",
+      "name": "Bouly Sambou",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Club top scorer in 2022–23 with 13 goals."
+    },
+    {
+      "slug": "mohamed-rayhi",
+      "name": "Mohamed Rayhi",
+      "status": "LEGEND",
+      "source": "wiki-club",
+      "note": "Club top scorer in 2024–25 with 11 goals."
+    }
+  ]
+}

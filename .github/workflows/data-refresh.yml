@@ -1,0 +1,46 @@
+name: Data refresh
+
+# Pulls the latest squad and league positions from Wikipedia every Monday and opens a PR if anything changed.
+# Requires: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: etl/pyproject.toml
+      - run: pip install -e etl
+      - name: Run ETL
+        id: etl
+        run: |
+          python -m wydadhub_etl refresh | tee refresh.txt
+          {
+            echo "summary<<EOF"
+            cat refresh.txt
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/refresh
+          commit-message: "data: weekly refresh from Wikipedia"
+          title: "Data refresh"
+          body: |
+            Automated weekly refresh.
+
+            ```
+            ${{ steps.etl.outputs.summary }}
+            ```
+          add-paths: data/*.json
+          delete-branch: true

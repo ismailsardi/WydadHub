@@ -1,0 +1,349 @@
+{
+  "competitions": [
+    {
+      "slug": "botola",
+      "name": "Botola (Moroccan league)",
+      "scope": "DOMESTIC",
+      "order": 1
+    },
+    {
+      "slug": "throne-cup",
+      "name": "Moroccan Throne Cup",
+      "scope": "DOMESTIC",
+      "order": 2
+    },
+    {
+      "slug": "independence-cup",
+      "name": "Independence Cup",
+      "scope": "DOMESTIC",
+      "order": 3
+    },
+    {
+      "slug": "caf-champions-league",
+      "name": "CAF Champions League",
+      "scope": "CONTINENTAL",
+      "order": 4
+    },
+    {
+      "slug": "caf-cup-winners-cup",
+      "name": "African Cup Winners' Cup",
+      "scope": "CONTINENTAL",
+      "order": 5
+    },
+    {
+      "slug": "caf-super-cup",
+      "name": "CAF Super Cup",
+      "scope": "CONTINENTAL",
+      "order": 6
+    },
+    {
+      "slug": "afro-asian",
+      "name": "Afro-Asian Club Championship",
+      "scope": "INTERCONTINENTAL",
+      "order": 7
+    },
+    {
+      "slug": "arab-champions-cup",
+      "name": "Arab Club Champions Cup",
+      "scope": "REGIONAL",
+      "order": 8
+    },
+    {
+      "slug": "arab-super-cup",
+      "name": "Arab Super Cup",
+      "scope": "REGIONAL",
+      "order": 9
+    },
+    {
+      "slug": "mohammed-v-cup",
+      "name": "Mohammed V Cup",
+      "scope": "REGIONAL",
+      "order": 10
+    },
+    {
+      "slug": "north-african-championship",
+      "name": "North African Championship",
+      "scope": "REGIONAL",
+      "order": 11
+    },
+    {
+      "slug": "north-african-cup",
+      "name": "North African Cup",
+      "scope": "REGIONAL",
+      "order": 12
+    }
+  ],
+  "titles": [
+    {
+      "competition": "botola",
+      "season": "1947–48",
+      "year": 1948,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1948–49",
+      "year": 1949,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1949–50",
+      "year": 1950,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1950–51",
+      "year": 1951,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1954–55",
+      "year": 1955,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1956–57",
+      "year": 1957,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1965–66",
+      "year": 1966,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1968–69",
+      "year": 1969,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1975–76",
+      "year": 1976,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1976–77",
+      "year": 1977,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1977–78",
+      "year": 1978,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1985–86",
+      "year": 1986,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1989–90",
+      "year": 1990,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1990–91",
+      "year": 1991,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "1992–93",
+      "year": 1993,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2005–06",
+      "year": 2006,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2009–10",
+      "year": 2010,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2014–15",
+      "year": 2015,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2016–17",
+      "year": 2017,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2018–19",
+      "year": 2019,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2020–21",
+      "year": 2021,
+      "source": "club-honours"
+    },
+    {
+      "competition": "botola",
+      "season": "2021–22",
+      "year": 2022,
+      "source": "club-honours"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1969–70",
+      "year": 1970,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1977–78",
+      "year": 1978,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1978–79",
+      "year": 1979,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1980–81",
+      "year": 1981,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1988–89",
+      "year": 1989,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1993–94",
+      "year": 1994,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1996–97",
+      "year": 1997,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "1997–98",
+      "year": 1998,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "throne-cup",
+      "season": "2000–01",
+      "year": 2001,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "independence-cup",
+      "season": "1956",
+      "year": 1956,
+      "source": "wiki-club"
+    },
+    {
+      "competition": "caf-champions-league",
+      "season": "1991–92",
+      "year": 1992,
+      "source": "wiki-seasons",
+      "note": "Won as the African Cup of Champions Clubs"
+    },
+    {
+      "competition": "caf-champions-league",
+      "season": "2016–17",
+      "year": 2017,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "caf-champions-league",
+      "season": "2021–22",
+      "year": 2022,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "caf-cup-winners-cup",
+      "season": "2001–02",
+      "year": 2002,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "caf-super-cup",
+      "season": "2017–18",
+      "year": 2018,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "afro-asian",
+      "season": "1992–93",
+      "year": 1993,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "arab-champions-cup",
+      "season": "1988–89",
+      "year": 1989,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "arab-super-cup",
+      "season": "1991–92",
+      "year": 1992,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "mohammed-v-cup",
+      "season": "1978–79",
+      "year": 1979,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "north-african-championship",
+      "season": "1947–48",
+      "year": 1948,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "north-african-championship",
+      "season": "1948–49",
+      "year": 1949,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "north-african-championship",
+      "season": "1949–50",
+      "year": 1950,
+      "source": "wiki-seasons"
+    },
+    {
+      "competition": "north-african-cup",
+      "season": "1948–49",
+      "year": 1949,
+      "source": "wiki-seasons"
+    }
+  ]
+}

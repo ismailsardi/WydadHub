@@ -1,0 +1,61 @@
+import type { Coach, Competition, Player, Season, Title } from "./types";
+import { ordinal, seasonSlug } from "./stats";
+
+export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Page";
+
+export interface SearchItem {
+  kind: SearchKind;
+  title: string;
+  subtitle: string;
+  href: string;
+  keywords?: string;
+}
+
+const PAGES: SearchItem[] = [
+  { kind: "Page", title: "Trophy cabinet", subtitle: "Every title, by competition", href: "/trophies", keywords: "honours titles palmares" },
+  { kind: "Page", title: "Seasons", subtitle: "League finish for every season since 1956", href: "/seasons" },
+  { kind: "Page", title: "Squad", subtitle: "Current first team and club legends", href: "/players", keywords: "players roster" },
+  { kind: "Page", title: "Coaches", subtitle: "Every head coach since 1939", href: "/coaches", keywords: "managers" },
+  { kind: "Page", title: "Records", subtitle: "Club records and milestones", href: "/records" },
+  { kind: "Page", title: "About the data", subtitle: "Sources and methodology", href: "/about", keywords: "sources" },
+];
+
+export function buildSearchIndex(input: {
+  players: Player[];
+  seasons: Season[];
+  titles: Title[];
+  competitions: Competition[];
+  coaches: Coach[];
+}): SearchItem[] {
+  const compName = new Map(input.competitions.map((c) => [c.slug, c.name]));
+  return [
+    ...PAGES,
+    ...input.players.map<SearchItem>((p) => ({
+      kind: p.status === "CURRENT" ? "Player" : "Legend",
+      title: p.name,
+      subtitle:
+        p.status === "CURRENT"
+          ? [p.shirtNumber != null ? `#${p.shirtNumber}` : null, p.position, p.nationality].filter(Boolean).join(" · ")
+          : "Club legend",
+      href: `/players/${p.slug}`,
+    })),
+    ...input.seasons.map<SearchItem>((s) => ({
+      kind: "Season",
+      title: s.label,
+      subtitle: s.leaguePosition === 1 ? "League champions" : s.leaguePosition ? `Finished ${ordinal(s.leaguePosition)}` : "",
+      href: `/seasons/${seasonSlug(s.label)}`,
+    })),
+    ...input.titles.map<SearchItem>((t) => ({
+      kind: "Trophy",
+      title: `${compName.get(t.competition) ?? t.competition} ${t.season}`,
+      subtitle: t.note ?? "Winners",
+      href: `/trophies#${t.competition}`,
+    })),
+    ...input.coaches.map<SearchItem>((c) => ({
+      kind: "Coach",
+      title: c.name,
+      subtitle: `Head coach · ${c.spells}`,
+      href: `/coaches#${c.slug}`,
+    })),
+  ];
+}

@@ -11,6 +11,7 @@ const NAV = [
   { href: "/seasons", label: "Seasons" },
   { href: "/players", label: "Squad" },
   { href: "/coaches", label: "Coaches" },
+  { href: "/continental", label: "Africa" },
   { href: "/records", label: "Records" },
   { href: "/facts", label: "Did you know?" },
   { href: "/ask", label: "Ask" },
@@ -55,12 +56,12 @@ export function SiteHeader() {
         </nav>
         <button
           onClick={openSearch}
-          className="focus-ring ml-auto flex h-10 items-center gap-2 rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-64"
+          className="focus-ring ml-auto flex h-10 items-center gap-2 rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-64 lg:w-auto xl:w-64"
           aria-label="Search"
         >
           <SearchIcon className="h-4 w-4" />
-          <span className="hidden md:inline">Search WydadHub…</span>
-          <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] md:inline">Ctrl K</kbd>
+          <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">Search WydadHub…</span>
+          <kbd className="ml-auto hidden whitespace-nowrap rounded border border-line px-1.5 text-[11px] md:inline lg:hidden xl:inline">Ctrl K</kbd>
         </button>
         <button
           className="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-line lg:hidden"

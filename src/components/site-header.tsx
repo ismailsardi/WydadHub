@@ -12,6 +12,7 @@ const NAV = [
   { href: "/players", label: "Squad" },
   { href: "/coaches", label: "Coaches" },
   { href: "/continental", label: "Africa" },
+  { href: "/rivalries", label: "Rivalries" },
   { href: "/records", label: "Records" },
   { href: "/facts", label: "Did you know?" },
   { href: "/ask", label: "Ask" },
@@ -39,7 +40,7 @@ export function SiteHeader() {
         <Link href="/" className="focus-ring rounded-lg" aria-label="WydadHub home" onClick={() => setMenu(false)}>
           <Wordmark />
         </Link>
-        <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="ml-2 hidden items-center gap-0.5 lg:flex xl:ml-6 xl:gap-1" aria-label="Main">
           {NAV.map((n) => {
             const active = pathname.startsWith(n.href);
             return (
@@ -47,7 +48,7 @@ export function SiteHeader() {
                 key={n.href}
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={`focus-ring whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
+                className={`focus-ring whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-colors xl:px-3 ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
               >
                 {n.label}
               </Link>
@@ -56,12 +57,12 @@ export function SiteHeader() {
         </nav>
         <button
           onClick={openSearch}
-          className="focus-ring ml-auto flex h-10 items-center gap-2 rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-64 lg:w-auto xl:w-64"
+          className="focus-ring ml-auto flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-64 lg:w-auto xl:w-60"
           aria-label="Search"
         >
-          <SearchIcon className="h-4 w-4" />
-          <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">Search WydadHub…</span>
-          <kbd className="ml-auto hidden whitespace-nowrap rounded border border-line px-1.5 text-[11px] md:inline lg:hidden xl:inline">Ctrl K</kbd>
+          <SearchIcon className="h-4 w-4 shrink-0" />
+          <span className="hidden md:inline lg:hidden xl:inline">Search WydadHub…</span>
+          <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] md:inline lg:hidden xl:inline">Ctrl K</kbd>
         </button>
         <button
           className="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-line lg:hidden"

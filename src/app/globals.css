@@ -16,6 +16,9 @@
   --color-red-deep: #a10a14;
   --color-red-glow: #ff3341;
   --color-gold: #e8b64c;
+  /* Rivalry charts: Wydad red vs the opponent, draws as a neutral midpoint. Checked on --color-panel. */
+  --color-rival: #1fa35c;
+  --color-draw: #6b6b78;
 }
 
 :root {

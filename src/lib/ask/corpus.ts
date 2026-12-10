@@ -149,7 +149,15 @@ export function buildCorpus(d: CorpusInput): AskDoc[] {
       id: `coach-${c.slug}`,
       title: `${c.name} (coach)`,
       href: `/coaches#${c.slug}`,
-      text: `${c.name} was Wydad head coach in ${c.spells} (${spells} spell${spells === 1 ? "" : "s"}).`,
+      text:
+        `${c.name} was Wydad head coach in ${c.spells} (${spells} spell${spells === 1 ? "" : "s"}).` +
+        (c.records ?? [])
+          .map((r) => {
+            const games = r.played != null ? `: ${r.played} games, ${r.won ?? "?"} won, ${r.drawn ?? "?"} drawn, ${r.lost ?? "?"} lost` : "";
+            const rate = r.played && r.won != null ? ` (win rate ${Math.round((r.won / r.played) * 100)}%)` : "";
+            return ` Spell from ${r.from} to ${r.to}${games}${rate}.`;
+          })
+          .join(""),
     });
   }
 

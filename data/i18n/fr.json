@@ -1,0 +1,158 @@
+{
+  "competitions": {
+    "botola": { "name": "Botola (championnat du Maroc)" },
+    "throne-cup": { "name": "Coupe du Trône" },
+    "independence-cup": { "name": "Coupe de l’Indépendance" },
+    "moroccan-super-cup": { "name": "Supercoupe du Maroc", "note": "Disputée sous le nom de Coupe Gil, puis rebaptisée Coupe Djebbari." },
+    "moroccan-elite-cup": { "name": "Coupe de l’Élite du Maroc", "note": "D’abord appelée Coupe Léopold Sauvaire, puis Coupe du 16 Novembre." },
+    "caf-champions-league": { "name": "Ligue des champions de la CAF" },
+    "caf-cup-winners-cup": { "name": "Coupe d’Afrique des vainqueurs de coupe" },
+    "caf-super-cup": { "name": "Supercoupe de la CAF" },
+    "afro-asian": { "name": "Championnat afro-asiatique des clubs" },
+    "arab-champions-cup": { "name": "Coupe arabe des clubs champions" },
+    "arab-super-cup": { "name": "Supercoupe arabe" },
+    "mohammed-v-cup": { "name": "Coupe Mohammed V" },
+    "north-african-championship": { "name": "Championnat d’Afrique du Nord" },
+    "north-african-cup": { "name": "Coupe d’Afrique du Nord" },
+    "ulna-friendship-cup": { "name": "Coupe de l’Amitié de l’ULNA" }
+  },
+  "titleNotes": {
+    "Won as the African Cup of Champions Clubs": "Remportée quand elle s’appelait la Coupe d’Afrique des clubs champions",
+    "Shared with USA Casablanca": "Partagée avec l’USA Casablanca"
+  },
+  "facts": {
+    "founded": { "text": "Le Wydad a été fondé le 8 mai 1937 à Casablanca." },
+    "stadium": { "text": "Le club joue à domicile au stade Mohammed V, qui compte 45 891 places." },
+    "nicknames": { "text": "Les supporters surnomment le club « le Château rouge », « le Club de la nation » et « le Doyen »." },
+    "colours": { "text": "Le Wydad joue en rouge à domicile depuis sa fondation." },
+    "league-record": { "text": "Le Wydad a remporté le championnat du Maroc 22 fois." },
+    "total": { "text": "Toutes compétitions confondues, le club a remporté 59 titres depuis 1937." },
+    "first-title": { "text": "Le premier titre de la salle des trophées est la Supercoupe 1939–40, gagnée quand le club avait à peine trois ans." },
+    "super-cup-run": { "text": "Le Wydad a remporté la Supercoupe du Maroc cinq saisons de suite, de 1947–48 à 1951–52." },
+    "1940s": { "text": "Les années 40 sont la meilleure décennie connue du club, avec 13 titres." },
+    "first-caf": { "text": "Le Wydad est devenu champion d’Afrique pour la première fois le 13 décembre 1992." },
+    "second-caf": { "text": "La deuxième couronne africaine est arrivée le 4 novembre 2017." },
+    "third-caf": { "text": "La troisième étoile est tombée le 30 mai 2022." },
+    "throne-cups": { "text": "Le Wydad a soulevé la Coupe du Trône 9 fois, la dernière en 2001." },
+    "afro-asian": { "text": "En 1993, le Wydad a remporté le Championnat afro-asiatique des clubs, son seul titre intercontinental." },
+    "three-in-a-row": { "text": "La plus longue série de titres de champion est de trois d’affilée : 1975–76, 1976–77 et 1977–78." },
+    "doubles": { "text": "Le Wydad a réalisé deux fois le doublé championnat et Ligue des champions la même saison : en 2016–17 et en 2021–22." },
+    "1985-86": { "text": "L’équipe de 1985–86 a établi les records du club en championnat pour les victoires (23), les points (93) et les buts (58)." },
+    "defence": { "text": "En 2002–03, le Wydad n’a encaissé que 8 buts en championnat sur toute la saison." },
+    "streak": { "text": "Le record du club de victoires consécutives en championnat est de 9, établi en 1990–91." },
+    "podium": { "text": "Le Wydad a fini sur le podium dans plus de la moitié des saisons de championnat connues." },
+    "biggest-win": { "text": "La plus large victoire en championnat de l’histoire du club est un 10–0 contre le Fédala SC, en 1942–43." },
+    "caf-win": { "text": "La plus large victoire dans une compétition africaine est un 6–0 contre Rivers United, en 2022–23." },
+    "cwc-2025": { "text": "À la Coupe du monde des clubs 2025 aux États-Unis, le Wydad était dans le même groupe que Manchester City, la Juventus et Al Ain." },
+    "most-titles": { "text": "Hassan Benabicha, Mustapha Achab et Rachid Daoudi ont chacun gagné 11 titres avec le Wydad, le record du club." },
+    "saber": { "text": "Abdelkhalek Saber a marqué 4 buts en finale de la Coupe du Trône, plus que n’importe quel autre joueur du Wydad." },
+    "nader": { "text": "Hassan Nader a été trois fois meilleur buteur du championnat, un record qu’il partage." },
+    "jego": { "text": "Le Père Jégo, premier entraîneur du club, a dirigé l’équipe de 1939 à 1956, avec une courte interruption." },
+    "badou-zaki": { "text": "Badou Zaki a entraîné le club lors de quatre passages différents entre 1995 et 2013." },
+    "regragui": { "text": "Walid Regragui a mené l’équipe au doublé championnat et Ligue des champions en 2021–22." },
+    "coaches": { "text": "49 entraîneurs se sont succédé à la tête du Wydad depuis 1939." }
+  },
+  "records": {
+    "most-wins-season": { "label": "Plus de victoires en une saison de championnat" },
+    "most-points-season": { "label": "Plus de points en une saison" },
+    "most-goals-season": { "label": "Plus de buts en une saison de championnat" },
+    "fewest-conceded": { "label": "Moins de buts encaissés en une saison" },
+    "consecutive-wins": { "label": "Victoires consécutives en championnat" },
+    "biggest-league-win": { "label": "Plus large victoire en championnat", "detail": "contre le Fédala SC, 1942–43" },
+    "biggest-cup-win": { "label": "Plus large victoire en Coupe du Trône", "detail": "chez le RCS El Jadida, 2013–14" },
+    "biggest-caf-win": { "label": "Plus large victoire en CAF", "detail": "contre Rivers United, 2022–23" },
+    "most-titles-player": { "label": "Plus de titres gagnés par un joueur", "detail": "Hassan Benabicha, Mustapha Achab et Rachid Daoudi" },
+    "throne-cup-final-goals": { "label": "Plus de buts en finale de la Coupe du Trône" },
+    "botola-top-scorer": { "label": "Plus de titres de meilleur buteur de la Botola", "detail": "Hassan Nader (record partagé)" }
+  },
+  "players": {
+    "larbi-aherdane": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "ezzaki-badou": {
+      "note": "A aussi entraîné le Wydad lors de quatre passages, entre 1995 et 2013.",
+      "why": "Meilleur joueur africain en 1986, et le gardien d’un âge d’or. Il a ensuite entraîné le club lors de quatre passages.",
+      "highlights": ["344 matchs avec le Wydad", "Champion en 1977–78 et en 1985–86", "Coupes du Trône en 1978, 1979 et 1981", "Ballon d’or africain en 1986", "A joué la Coupe du monde 1986, où le Maroc a atteint les huitièmes de finale"]
+    },
+    "aziz-bouderbala": {
+      "why": "Deuxième du Ballon d’or africain en 1986, et cité par la CAF en 2006 parmi les 200 meilleurs joueurs africains des 50 années précédentes.",
+      "highlights": ["Champion en 1978", "Coupes du Trône en 1978, 1979 et 1981", "Coupe Mohammed V en 1979", "57 sélections et 14 buts avec le Maroc, dont la Coupe du monde 1986", "Meilleur joueur de la Coupe d’Afrique des nations 1988"]
+    },
+    "petchou": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "abdelmajid-shaita": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "mohamed-khalfi": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "abdelkader-lakhmiri": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "hassan-benabicha": {
+      "note": "11 titres avec le club, un record qu’il partage. Entraîneur ensuite (2022–23).",
+      "why": "L’un des joueurs les plus emblématiques du club, et l’un des trois hommes qui ont gagné le plus de titres avec le Wydad.",
+      "highlights": ["12 saisons au club", "11 titres avec le Wydad, un record partagé", "Entraîneur en 2022–23"]
+    },
+    "mustapha-achab": {
+      "note": "11 titres avec le club, un record qu’il partage.",
+      "why": "Au club pour deux titres de champion et la première couronne africaine, en 1992.",
+      "highlights": ["11 titres avec le Wydad, un record partagé", "A joué les Jeux olympiques de 1992"]
+    },
+    "rachid-daoudi": {
+      "note": "11 titres avec le club, un record qu’il partage.",
+      "why": "Au club pour trois titres de champion et la première couronne africaine, en 1992.",
+      "highlights": ["11 titres avec le Wydad, un record partagé", "38 sélections et 7 buts avec le Maroc"]
+    },
+    "mohamed-chtouki": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "abderrahman-haffari": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "abdenbi-mestassi": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "fakhreddine-rajhi": {
+      "note": "A aussi entraîné le club à deux reprises (2010, 2011).",
+      "why": "Quatorze saisons en rouge, puis de retour sur le banc comme entraîneur.",
+      "highlights": ["Plus de 200 matchs et 70 buts pour le club", "13 sélections avec le Maroc, dont la Coupe d’Afrique des nations 1992", "Entraîneur en 2010 et en 2011"]
+    },
+    "fadel-jilal": { "why": "Cité parmi les anciens joueurs notables du club. Nous n’avons pas encore trouvé de source fiable pour en dire plus." },
+    "abdelkhalek-saber": {
+      "note": "Record du club : 4 buts en finale de la Coupe du Trône.",
+      "why": "Aucun joueur du Wydad n’a marqué plus de buts en finale de la Coupe du Trône.",
+      "highlights": ["4 buts en finale de la Coupe du Trône, record du club"]
+    },
+    "moussa-ndao": {
+      "why": "Dans l’effectif l’année où le Wydad est devenu champion d’Afrique pour la première fois.",
+      "highlights": ["A joué pour le Wydad en 1991–92, la saison du premier titre africain", "A ensuite joué pour Al-Hilal, en Arabie saoudite"]
+    },
+    "hassan-nader": {
+      "note": "Trois fois meilleur buteur de la Botola, un record partagé.",
+      "why": "Un attaquant né à Casablanca, qui a commencé sa carrière au Wydad et marqué 80 buts pour le club.",
+      "highlights": ["80 buts pour le club", "Trois fois meilleur buteur de la Botola, un record partagé", "31 sélections et 9 buts avec le Maroc"]
+    },
+    "malick-evouna": {
+      "why": "Buteur principal de l’équipe championne en 2014–15.",
+      "highlights": ["24 buts en 54 matchs", "37 sélections et 12 buts avec le Gabon"]
+    },
+    "william-jebor": {
+      "why": "23 buts en 2016–17, la saison où le Wydad a gagné le championnat et la Ligue des champions.",
+      "highlights": ["23 buts en 34 matchs en 2016–17", "28 sélections et 13 buts avec le Liberia"]
+    },
+    "ayoub-el-kaabi": {
+      "note": "Meilleur buteur du club en 2020–21 avec 18 buts.",
+      "why": "Les buts derrière le titre de champion 2020–21.",
+      "highlights": ["Meilleur buteur de la Botola en 2020–21 avec 18 buts", "Joueur de la saison 2020–21", "Meilleur buteur de la Coupe du Trône 2019–20", "Triplé contre Petro de Luanda en Ligue des champions 2019–20"]
+    },
+    "guy-mbenza": {
+      "note": "Meilleur buteur du club en 2021–22 avec 16 buts.",
+      "why": "Meilleur buteur de la saison du doublé 2021–22, quand le Wydad a gagné le championnat et la Ligue des champions. Titulaire en finale 2022.",
+      "highlights": ["Meilleur buteur de la Botola en 2021–22 avec 16 buts", "20 buts en 41 matchs toutes compétitions", "Équipe type de la Botola 2021–22"]
+    },
+    "bouly-sambou": {
+      "note": "Meilleur buteur du club en 2022–23 avec 13 buts.",
+      "why": "Le principal danger offensif sur la route de la finale de la Ligue des champions 2023.",
+      "highlights": ["17 buts en 38 matchs", "Titulaire en finale de la Ligue des champions CAF 2023", "Meilleur buteur du club en 2022–23"]
+    },
+    "mohamed-rayhi": {
+      "note": "Meilleur buteur du club en 2024–25 avec 11 buts.",
+      "why": "Meilleur buteur du championnat dès sa première saison au club.",
+      "highlights": ["Meilleur buteur de la Botola en 2024–25 avec 11 buts"]
+    }
+  },
+  "seasons": {
+    "1986–87": { "note": "Classement final en play-off pour le titre (4e de la phase de groupes)." }
+  },
+  "lineups": {
+    "2017–11–04": { "match": "Finale de la Ligue des champions CAF, match retour", "result": "Wydad 1–0 Al Ahly (2–1 sur l’ensemble des deux matchs)" },
+    "2022–05–30": { "match": "Finale de la Ligue des champions CAF" },
+    "2023–06–04": { "match": "Finale de la Ligue des champions CAF, match aller" }
+  }
+}

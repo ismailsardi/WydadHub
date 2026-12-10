@@ -27,6 +27,8 @@ Wydad is one of the most decorated clubs in Africa, but its history is scattered
 - **Records:** club records for seasons, results and players.
 - **Did you know?:** 30 facts about the club, each linked to its source. A rotating card on the home page and a full page at `/facts`.
 - **Instant search:** `Ctrl K` (or `/`) opens a command palette with fuzzy search over players, seasons, trophies, coaches and pages. Fully keyboard-navigable.
+- **English, French and Arabic:** every page in all three languages, with a proper right-to-left layout and an Arabic typeface for Arabic. English stays at `/`, the others live under `/fr` and `/ar`, and a switcher in the header remembers your choice.
+- **Shareable cards:** each fact and each trophy has its own page and a generated Open Graph image, so a link pasted into WhatsApp or X shows a branded card in the reader's language.
 - **Built for phones first,** with accessible charts (tooltips, plus a table view), skip links, focus rings and reduced-motion support.
 
 | Search | Seasons | Mobile |
@@ -49,7 +51,9 @@ Wydad is one of the most decorated clubs in Africa, but its history is scattered
 A few decisions worth explaining:
 
 - **Repository pattern for data access.** Every page reads through one `Repository` interface (`src/lib/types.ts`). With `DATABASE_URL` set it uses Prisma and Postgres; without it, it reads the committed JSON. Contributors can run the site with zero setup, and CI builds both paths.
-- **Static generation.** All 130 pages are pre-rendered at build time, so the site is fast and free to host. A data refresh is just a new build.
+- **Static generation.** All 525 pages and share images (three languages) are pre-rendered at build time, so the site is fast and free to host. A data refresh is just a new build.
+- **Translations live next to the data.** UI copy is in typed dictionaries (`src/i18n/messages`), and data text (trophy names, facts, legend bios) in `data/i18n/<locale>.json`, keyed by slug. Missing entries fall back to English, so new data from the weekly ETL appears straight away, and a test checks that every translation key still points at real data.
+- **Arabic share cards without a browser.** The image renderer can't shape or order Arabic text, so `src/lib/og/arabic.ts` does it: letters become Unicode presentation forms, words are put in visual order and laid out right to left.
 - **Data changes go through pull requests.** The weekly ETL never pushes to `main`. It opens a PR with a summary of what changed (`+2 players, ~1 season`), so a person reviews every update.
 - **The pipeline refuses to make things worse.** Rows are validated with strict Pydantic models, and if a scrape comes back with suspiciously few rows (say Wikipedia changed its layout), the run fails and the existing data stays.
 - **No invented numbers.** Every fact on the site traces back to a source listed on the about page. Player career stats aren't shown yet because I haven't found a source I trust for them.
@@ -100,21 +104,47 @@ Checks: `npm run lint && npm run typecheck && npm test`, and `pytest` in `etl/`.
 ## Project structure
 
 ```
-src/app/            routes: /, /trophies, /seasons/[slug], /players/[slug], /coaches, /records, /about
+src/app/[lang]/     routes, once per language: /, /trophies/[slug], /seasons/[slug], /players/[slug], /facts/[slug]...
+src/proxy.ts        maps unprefixed (English) URLs onto [lang], redirects /en/* to the clean URL
+src/i18n/           locale config, typed UI dictionaries (en, fr, ar), helpers
+src/lib/og/         share-card renderer and the Arabic shaping helper
 src/components/     UI: command palette, charts, player cards
 src/lib/            types, repository implementations, pure stats functions (+ tests)
 prisma/             schema, migrations, seed script
-data/               the dataset (ETL output, committed)
+data/               the dataset (ETL output, committed); data/i18n/ holds its French and Arabic text
 etl/                Python pipeline + fixture-based tests
 .github/workflows/  CI and the weekly data refresh
 ```
+
+## Adding a page in every language
+
+1. Create the route under `src/app/[lang]/`, for example `src/app/[lang]/derby/page.tsx`. It's served at `/derby`, `/fr/derby` and `/ar/derby` with no extra routing.
+2. Read the locale from the params and use its copy and link helper:
+
+   ```tsx
+   type Props = { params: Promise<{ lang: string }> };
+
+   export async function generateMetadata({ params }: Props) {
+     const { locale, t } = await getI18n(params);
+     return pageMetadata(locale, "/derby", t.derby.metaTitle, t.derby.metaDescription);
+   }
+
+   export default async function DerbyPage({ params }: Props) {
+     const { locale, t, href } = await getI18n(params);
+     const repo = await getRepository(locale); // translated data, English fallback
+     return <Link href={href("/trophies")}>{t.nav.trophies}</Link>;
+   }
+   ```
+
+3. Add the page's strings to `src/i18n/messages/en.ts`. TypeScript then flags the missing keys in `fr.ts` and `ar.ts`.
+4. Client components get the same helpers from `useLocale()`.
+5. For RTL, use logical classes (`ms-*`, `ps-*`, `start-*`, `text-start`) instead of left/right, add `flip-rtl` to arrows, and wrap season labels or scores shown on their own in `<bdi dir="ltr">`.
 
 ## Roadmap
 
 - Match results and head-to-head pages (Casablanca derby against Raja)
 - Player career stats and top scorers by season, once a reliable source is wired in
 - Natural-language search ("who coached us in the 2017 Champions League?") on a free model, falling back to the existing fuzzy search
-- French and Arabic versions
 
 ## Data and disclaimer
 

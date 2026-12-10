@@ -3,23 +3,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { stripLocale } from "@/i18n/config";
+import { useLocale } from "@/i18n/locale-context";
 import { SearchIcon } from "./command-palette";
+import { LanguageSwitcher } from "./language-switcher";
 import { LogoMark } from "./logo";
 
 const NAV = [
-  { href: "/trophies", label: "Trophies" },
-  { href: "/seasons", label: "Seasons" },
-  { href: "/players", label: "Squad" },
-  { href: "/coaches", label: "Coaches" },
-  { href: "/records", label: "Records" },
-  { href: "/facts", label: "Did you know?" },
-];
+  { href: "/trophies", key: "trophies" },
+  { href: "/seasons", key: "seasons" },
+  { href: "/players", key: "squad" },
+  { href: "/coaches", key: "coaches" },
+  { href: "/records", key: "records" },
+  { href: "/facts", key: "facts" },
+] as const;
 
 export function Wordmark() {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-2.5" dir="ltr">
       <LogoMark className="h-9 w-9 rounded-[10px] ring-1 ring-white/15" />
-      <span className="font-display text-xl font-semibold uppercase tracking-wide">
+      <span className="font-wordmark text-xl font-semibold uppercase tracking-wide">
         Wydad<span className="text-red-wac">Hub</span>
       </span>
     </span>
@@ -27,43 +30,51 @@ export function Wordmark() {
 }
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const { t, href } = useLocale();
+  // The inline nav needs room for the longest language (French) next to search and the switcher.
+  const wide = { show: "xl:flex", hide: "xl:hidden" };
+  const pathname = stripLocale(usePathname() || "/");
   const [menu, setMenu] = useState(false);
   const openSearch = () => window.dispatchEvent(new Event("wydadhub:search"));
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="focus-ring rounded-lg" aria-label="WydadHub home" onClick={() => setMenu(false)}>
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+        <Link href={href("/")} className="focus-ring shrink-0 rounded-lg" aria-label={t.common.homeAria} onClick={() => setMenu(false)}>
           <Wordmark />
         </Link>
-        <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className={`ms-4 hidden items-center gap-0.5 ${wide.show}`} aria-label={t.nav.main}>
           {NAV.map((n) => {
             const active = pathname.startsWith(n.href);
             return (
               <Link
                 key={n.href}
-                href={n.href}
+                href={href(n.href)}
                 aria-current={active ? "page" : undefined}
-                className={`focus-ring rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
+                className={`focus-ring whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-white/[0.07] text-white" : "text-soft hover:text-white"}`}
               >
-                {n.label}
+                {t.nav[n.key]}
               </Link>
             );
           })}
         </nav>
         <button
           onClick={openSearch}
-          className="focus-ring ml-auto flex h-10 items-center gap-2 rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-64"
-          aria-label="Search"
+          className="focus-ring ms-auto flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-panel px-3 text-sm text-muted transition-colors hover:border-white/20 hover:text-soft md:w-56"
+          aria-label={t.common.search}
         >
           <SearchIcon className="h-4 w-4" />
-          <span className="hidden md:inline">Search WydadHub…</span>
-          <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] md:inline">Ctrl K</kbd>
+          <span className="hidden md:inline">{t.common.searchShort}</span>
+          <kbd className="ms-auto hidden rounded border border-line px-1.5 text-[11px] md:inline" dir="ltr">
+            Ctrl K
+          </kbd>
         </button>
+        <div className="hidden sm:block">
+          <LanguageSwitcher />
+        </div>
         <button
-          className="focus-ring grid h-10 w-10 place-items-center rounded-xl border border-line md:hidden"
-          aria-label={menu ? "Close menu" : "Open menu"}
+          className={`focus-ring grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line ${wide.hide}`}
+          aria-label={menu ? t.common.closeMenu : t.common.openMenu}
           aria-expanded={menu}
           onClick={() => setMenu((m) => !m)}
         >
@@ -73,17 +84,20 @@ export function SiteHeader() {
         </button>
       </div>
       {menu && (
-        <nav className="border-t border-line px-4 pb-4 pt-2 md:hidden" aria-label="Mobile">
+        <nav className={`border-t border-line px-4 pb-4 pt-2 ${wide.hide}`} aria-label={t.nav.mobile}>
           {NAV.map((n) => (
             <Link
               key={n.href}
-              href={n.href}
+              href={href(n.href)}
               onClick={() => setMenu(false)}
               className={`block rounded-lg px-3 py-3 text-base ${pathname.startsWith(n.href) ? "bg-white/[0.07] text-white" : "text-soft"}`}
             >
-              {n.label}
+              {t.nav[n.key]}
             </Link>
           ))}
+          <div className="sm:hidden">
+            <LanguageSwitcher variant="full" />
+          </div>
         </nav>
       )}
     </header>

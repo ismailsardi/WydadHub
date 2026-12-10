@@ -3,6 +3,7 @@
 import Fuse from "fuse.js";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocale } from "@/i18n/locale-context";
 import type { SearchItem } from "@/lib/search";
 
 const KIND_STYLE: Record<SearchItem["kind"], string> = {
@@ -17,6 +18,7 @@ const KIND_STYLE: Record<SearchItem["kind"], string> = {
 
 export function CommandPalette({ items }: { items: SearchItem[] }) {
   const router = useRouter();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -89,8 +91,8 @@ export function CommandPalette({ items }: { items: SearchItem[] }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Search WydadHub">
-      <button aria-label="Close search" className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} />
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label={t.search.dialog}>
+      <button aria-label={t.search.close} className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} />
       <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-red-wac/10">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <SearchIcon />
@@ -114,7 +116,7 @@ export function CommandPalette({ items }: { items: SearchItem[] }) {
               }
               if (e.key === "Enter" && results[active]) go(results[active]);
             }}
-            placeholder="Search players, seasons, trophies, coaches…"
+            placeholder={t.search.placeholder}
             className="h-14 w-full bg-transparent text-base text-white placeholder:text-muted focus:outline-none"
             role="combobox"
             aria-expanded="true"
@@ -124,15 +126,15 @@ export function CommandPalette({ items }: { items: SearchItem[] }) {
           <kbd className="hidden rounded border border-line px-1.5 py-0.5 text-[11px] text-muted sm:block">Esc</kbd>
         </div>
         <ul ref={listRef} id="search-results" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
-          {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">No match for “{query}”.</li>}
+          {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">{t.search.noMatch(query)}</li>}
           {results.map((item, i) => (
             <li key={`${item.kind}-${item.href}-${item.title}`} id={`search-result-${i}`} role="option" aria-selected={i === active} data-index={i}>
               <button
                 onClick={() => go(item)}
                 onMouseMove={() => setActive(i)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${i === active ? "bg-white/[0.06]" : ""}`}
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors ${i === active ? "bg-white/[0.06]" : ""}`}
               >
-                <span className={`w-16 shrink-0 rounded-md px-1.5 py-0.5 text-center text-[11px] font-medium ${KIND_STYLE[item.kind]}`}>{item.kind}</span>
+                <span className={`w-[4.5rem] shrink-0 rounded-md px-1.5 py-0.5 text-center text-[11px] font-medium ${KIND_STYLE[item.kind]}`}>{t.search.kind[item.kind]}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-white">{item.title}</span>
                   {item.subtitle && <span className="block truncate text-xs text-muted">{item.subtitle}</span>}

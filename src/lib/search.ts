@@ -1,5 +1,7 @@
+import { getMessages, localePath, type Locale } from "@/i18n";
+import { isolateRanges } from "@/i18n/bidi";
 import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
-import { ordinal, seasonSlug } from "./stats";
+import { seasonSlug } from "./stats";
 
 export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Page";
 
@@ -11,59 +13,59 @@ export interface SearchItem {
   keywords?: string;
 }
 
-const PAGES: SearchItem[] = [
-  { kind: "Page", title: "Trophy room", subtitle: "Every title since 1937, by competition", href: "/trophies", keywords: "honours titles palmares trophies cabinet" },
-  { kind: "Page", title: "Seasons", subtitle: "League finish for every season since 1956", href: "/seasons" },
-  { kind: "Page", title: "Squad", subtitle: "Current first team and club legends", href: "/players", keywords: "players roster" },
-  { kind: "Page", title: "Coaches", subtitle: "Every head coach since 1939", href: "/coaches", keywords: "managers" },
-  { kind: "Page", title: "Records", subtitle: "Club records and milestones", href: "/records" },
-  { kind: "Page", title: "Did you know?", subtitle: "Facts about the club, with sources", href: "/facts", keywords: "trivia facts" },
-  { kind: "Page", title: "About the data", subtitle: "Sources and methodology", href: "/about", keywords: "sources" },
-];
+const PAGE_PATHS = ["trophies", "seasons", "players", "coaches", "records", "facts", "about"] as const;
 
-export function buildSearchIndex(input: {
-  players: Player[];
-  seasons: Season[];
-  titles: Title[];
-  competitions: Competition[];
-  coaches: Coach[];
-  facts?: Fact[];
-}): SearchItem[] {
+/** Everything the command palette can find, with titles and links in the given language. */
+export function buildSearchIndex(
+  input: {
+    players: Player[];
+    seasons: Season[];
+    titles: Title[];
+    competitions: Competition[];
+    coaches: Coach[];
+    facts?: Fact[];
+  },
+  locale: Locale = "en",
+): SearchItem[] {
+  const t = getMessages(locale);
+  const href = (path: string) => localePath(locale, path);
   const compName = new Map(input.competitions.map((c) => [c.slug, c.name]));
-  return [
-    ...PAGES,
+  const items: SearchItem[] = [
+    ...PAGE_PATHS.map<SearchItem>((p) => ({ kind: "Page", ...t.search.pages[p], href: href(`/${p}`) })),
     ...input.players.map<SearchItem>((p) => ({
       kind: p.status === "CURRENT" ? "Player" : "Legend",
       title: p.name,
       subtitle:
         p.status === "CURRENT"
           ? [p.shirtNumber != null ? `#${p.shirtNumber}` : null, p.position, p.nationality].filter(Boolean).join(" · ")
-          : "Club legend",
-      href: `/players/${p.slug}`,
+          : t.common.clubLegend,
+      href: href(`/players/${p.slug}`),
     })),
     ...input.seasons.map<SearchItem>((s) => ({
       kind: "Season",
       title: s.label,
-      subtitle: s.leaguePosition === 1 ? "League champions" : s.leaguePosition ? `Finished ${ordinal(s.leaguePosition)}` : "",
-      href: `/seasons/${seasonSlug(s.label)}`,
+      subtitle: s.leaguePosition === 1 ? t.search.leagueChampions : s.leaguePosition ? t.common.finished(s.leaguePosition) : "",
+      href: href(`/seasons/${seasonSlug(s.label)}`),
     })),
-    ...input.titles.map<SearchItem>((t) => ({
+    ...input.titles.map<SearchItem>((title) => ({
       kind: "Trophy",
-      title: `${compName.get(t.competition) ?? t.competition} ${t.season}`,
-      subtitle: t.note ?? "Winners",
-      href: `/trophies#${t.competition}`,
+      title: `${compName.get(title.competition) ?? title.competition} ${title.season}`,
+      subtitle: title.note ?? t.search.winners,
+      href: href(`/trophies/${title.competition}`),
     })),
     ...input.coaches.map<SearchItem>((c) => ({
       kind: "Coach",
       title: c.name,
-      subtitle: `Head coach · ${c.spells}`,
-      href: `/coaches#${c.slug}`,
+      subtitle: t.search.headCoach(c.spells),
+      href: href(`/coaches#${c.slug}`),
     })),
     ...(input.facts ?? []).map<SearchItem>((f) => ({
       kind: "Fact",
       title: f.text,
-      subtitle: "Did you know?",
-      href: `/facts#${f.slug}`,
+      subtitle: t.didYouKnow.title,
+      href: href(`/facts/${f.slug}`),
     })),
   ];
+  // Keep season labels in reading order inside Arabic results.
+  return locale === "ar" ? items.map((i) => ({ ...i, title: isolateRanges(i.title), subtitle: isolateRanges(i.subtitle) })) : items;
 }

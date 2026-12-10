@@ -57,8 +57,27 @@ function Base({ fill }: { fill: string }) {
   );
 }
 
-export function TrophyIcon({ competition, className = "h-28 w-auto" }: { competition: string; className?: string }) {
+export function TrophyIcon({ competition, className = "h-28 w-auto", label }: { competition: string; className?: string; label?: string }) {
   const uid = useId().replace(/:/g, "");
+  return <TrophySvg competition={competition} className={className} uid={uid} label={label} />;
+}
+
+/** The drawing itself, without hooks, so it can also be rendered into Open Graph images. */
+export function TrophySvg({
+  competition,
+  className,
+  uid,
+  label = "Trophy",
+  width,
+  height,
+}: {
+  competition: string;
+  className?: string;
+  uid: string;
+  label?: string;
+  width?: number;
+  height?: number;
+}) {
   const shape = TROPHY_SHAPE[competition] ?? "goblet";
   const [hi, mid, lo] = METALS[TROPHY_METAL[competition] ?? "gold"];
   const g = `url(#m-${uid})`;
@@ -181,7 +200,7 @@ export function TrophyIcon({ competition, className = "h-28 w-auto" }: { competi
   };
 
   return (
-    <svg viewBox="0 0 100 120" className={className} role="img" aria-label="Trophy">
+    <svg viewBox="0 0 100 120" className={className} width={width} height={height} role="img" aria-label={label}>
       <defs>
         <linearGradient id={`m-${uid}`} x1="0" x2="1" y1="0" y2="0.3">
           <stop offset="0%" stopColor={mid} />

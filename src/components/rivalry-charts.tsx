@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RivalryMatch } from "@/lib/types";
-import { COMPETITION_LABEL, formatMatchDate, type HeadToHead, matchYear, outcome, scoreline } from "@/lib/rivalries";
+import { dir } from "@/i18n/config";
+import { useLocale } from "@/i18n/locale-context";
+import { matchDate, scoreline } from "@/i18n/sport";
+import { type HeadToHead, matchYear, outcome } from "@/lib/rivalries";
 
 const RED = "#e0101e";
 const DRAW = "#6b6b78";
@@ -10,6 +13,7 @@ const RIVAL = "#1fa35c";
 const SURFACE = "#141418";
 
 export function Legend({ opponent }: { opponent: string }) {
+  const t = useLocale().t.rivalry;
   const item = (cls: string, label: string) => (
     <span className="flex items-center gap-1.5">
       <span className={`h-2.5 w-2.5 rounded-sm ${cls}`} aria-hidden="true" />
@@ -18,9 +22,9 @@ export function Legend({ opponent }: { opponent: string }) {
   );
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-soft">
-      {item("bg-red-wac", "Wydad win")}
-      {item("bg-draw", "Draw")}
-      {item("bg-rival", `${opponent} win`)}
+      {item("bg-red-wac", t.wydadWin)}
+      {item("bg-draw", t.draw)}
+      {item("bg-rival", t.opponentWin(opponent))}
     </div>
   );
 }
@@ -40,6 +44,9 @@ function useWidth(initial = 960) {
 
 /** Wins, draws and losses per decade as stacked columns, Wydad wins at the base. */
 export function DecadeResults({ data, opponent }: { data: { decade: number; record: HeadToHead }[]; opponent: string }) {
+  const { locale, t: all } = useLocale();
+  const t = all.rivalry;
+  const decade = all.common.decade;
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.record.played), 1);
   const h = hover != null ? data[hover] : null;
@@ -47,13 +54,13 @@ export function DecadeResults({ data, opponent }: { data: { decade: number; reco
     <figure className="card p-4 sm:p-6">
       <figcaption className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-white">Results by decade, all competitions</div>
-          <div className="text-xs text-muted">Hover or tap a decade for the numbers.</div>
+          <div className="text-sm font-semibold text-white">{t.decadeChartTitle}</div>
+          <div className="text-xs text-muted">{t.decadeChartHint}</div>
         </div>
         <Legend opponent={opponent} />
       </figcaption>
-      <div className="relative">
-        <div className="flex h-56 items-end gap-2 sm:gap-4" role="img" aria-label={`Stacked columns of derby results per decade against ${opponent}.`}>
+      <div className="relative" dir="ltr">
+        <div className="flex h-56 items-end gap-2 sm:gap-4" role="img" aria-label={t.decadeChartAria(opponent)}>
           {data.map((d, i) => {
             const r = d.record;
             return (
@@ -66,7 +73,7 @@ export function DecadeResults({ data, opponent }: { data: { decade: number; reco
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
                 onClick={() => setHover(i)}
-                aria-label={`${d.decade}s: ${r.wins} Wydad wins, ${r.draws} draws, ${r.losses} ${opponent} wins`}
+                aria-label={t.decadeAria(decade(d.decade), r.wins, r.draws, r.losses, opponent)}
               >
                 <span className={`mb-1.5 text-xs tabular-nums ${hover === i ? "text-white" : "text-muted"}`}>{r.played}</span>
                 <div className={`flex w-full max-w-14 flex-col-reverse overflow-hidden rounded-t-[4px] transition-opacity ${hover != null && hover !== i ? "opacity-50" : ""}`} style={{ height: `${(r.played / max) * 100}%` }}>
@@ -75,7 +82,7 @@ export function DecadeResults({ data, opponent }: { data: { decade: number; reco
                   <div style={{ height: `${(r.losses / r.played) * 100}%`, background: RIVAL, borderBottom: `2px solid ${SURFACE}` }} />
                 </div>
                 <span className="mt-2 text-[11px] text-muted">
-                  <span className="hidden sm:inline">{d.decade}s</span>
+                  <span className="hidden sm:inline">{decade(d.decade)}</span>
                   <span className="sm:hidden">’{String(d.decade).slice(2)}</span>
                 </span>
               </button>
@@ -83,41 +90,40 @@ export function DecadeResults({ data, opponent }: { data: { decade: number; reco
           })}
         </div>
         {h && (
-          <div className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-lg border border-line bg-ink/95 px-3 py-2 text-xs shadow-xl">
+          <div
+            className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-lg border border-line bg-ink/95 px-3 py-2 text-start text-xs shadow-xl"
+            dir={dir(locale)}
+          >
             <div className="font-semibold text-white">
-              {h.decade}s · {h.record.played} meetings
+              {decade(h.decade)} · {t.meetings(h.record.played)}
             </div>
-            <div className="text-soft">
-              Wydad {h.record.wins} · Draws {h.record.draws} · {opponent} {h.record.losses}
-            </div>
-            <div className="text-muted">
-              Goals {h.record.goalsFor}–{h.record.goalsAgainst}
-            </div>
+            <div className="text-soft">{t.tally(h.record.wins, h.record.draws, h.record.losses, opponent)}</div>
+            <div className="text-muted">{t.goals(h.record.goalsFor, h.record.goalsAgainst)}</div>
           </div>
         )}
       </div>
       <details className="mt-4 text-sm">
-        <summary className="cursor-pointer text-xs text-muted hover:text-soft">Show as table</summary>
-        <table className="mt-3 w-full text-left text-soft">
+        <summary className="cursor-pointer text-xs text-muted hover:text-soft">{t.showTable}</summary>
+        <table className="mt-3 w-full text-start text-soft">
           <thead className="text-xs text-muted">
             <tr>
-              <th className="py-1 font-medium">Decade</th>
-              <th className="font-medium">P</th>
-              <th className="font-medium">Wydad</th>
-              <th className="font-medium">D</th>
-              <th className="font-medium">{opponent}</th>
-              <th className="font-medium">Goals</th>
+              <th className="py-1 text-start font-medium">{t.decade}</th>
+              <th className="text-start font-medium">{t.p}</th>
+              <th className="text-start font-medium">{t.wydad}</th>
+              <th className="text-start font-medium">{t.d}</th>
+              <th className="text-start font-medium">{opponent}</th>
+              <th className="text-start font-medium">{t.goalsCol}</th>
             </tr>
           </thead>
           <tbody className="tabular-nums">
             {data.map((d) => (
               <tr key={d.decade} className="border-t border-line/60">
-                <td className="py-1">{d.decade}s</td>
+                <td className="py-1">{decade(d.decade)}</td>
                 <td>{d.record.played}</td>
                 <td>{d.record.wins}</td>
                 <td>{d.record.draws}</td>
                 <td>{d.record.losses}</td>
-                <td>
+                <td dir="ltr" className="text-start">
                   {d.record.goalsFor}–{d.record.goalsAgainst}
                 </td>
               </tr>
@@ -133,6 +139,8 @@ const PAD = { top: 18, right: 14, bottom: 30, left: 36 };
 
 /** Running balance of wins: +1 for each Wydad win, −1 for each opponent win, flat on a draw. */
 export function MomentumChart({ points, opponent, opponentShort }: { points: { index: number; balance: number; match: RivalryMatch }[]; opponent: string; opponentShort: string }) {
+  const { locale, t: all } = useLocale();
+  const t = all.rivalry;
   const [box, W] = useWidth();
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -189,18 +197,16 @@ export function MomentumChart({ points, opponent, opponentShort }: { points: { i
   return (
     <figure className="card p-4 sm:p-6">
       <figcaption className="mb-4">
-        <div className="text-sm font-semibold text-white">Running balance of wins, meeting by meeting</div>
-        <div className="text-xs text-muted">
-          Up one for each Wydad win, down one for each {opponent} win. Above the line means Wydad were ahead at that point.
-        </div>
+        <div className="text-sm font-semibold text-white">{t.momentumTitle}</div>
+        <div className="text-xs text-muted">{t.momentumHint(opponent)}</div>
       </figcaption>
-      <div className="relative" ref={box}>
+      <div className="relative" ref={box} dir="ltr">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full touch-none select-none"
           role="img"
-          aria-label={`Line chart of the running balance of wins over ${n} meetings. It ends at ${last.balance > 0 ? "+" : ""}${last.balance}.`}
+          aria-label={t.momentumAria(n, `${last.balance > 0 ? "+" : ""}${last.balance}`)}
           onPointerMove={onMove}
           onPointerDown={onMove}
           onPointerLeave={() => setHover(null)}
@@ -231,7 +237,7 @@ export function MomentumChart({ points, opponent, opponentShort }: { points: { i
           <path d={path} fill="none" stroke={RED} strokeWidth="2" strokeLinejoin="round" clipPath="url(#above)" />
           <path d={path} fill="none" stroke={RIVAL} strokeWidth="2" strokeLinejoin="round" clipPath="url(#below)" />
           <text x={W - PAD.right} y={PAD.top + 4} textAnchor="end" className="fill-white text-[12px] font-semibold">
-            Today: {last.balance > 0 ? `Wydad +${last.balance}` : last.balance < 0 ? `${opponentShort} +${-last.balance}` : "level"}
+            {t.today(last.balance > 0 ? `${t.wydad} +${last.balance}` : last.balance < 0 ? `${opponentShort} +${-last.balance}` : t.level)}
           </text>
           {h && (
             <g pointerEvents="none">
@@ -242,16 +248,15 @@ export function MomentumChart({ points, opponent, opponentShort }: { points: { i
         </svg>
         {h && (
           <div
-            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg border border-line bg-ink/95 px-3 py-2 text-xs shadow-xl"
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg border border-line bg-ink/95 px-3 py-2 text-start text-xs shadow-xl"
+            dir={dir(locale)}
             style={{ left: `clamp(90px, ${(x(h.index) / W) * 100}%, calc(100% - 90px))` }}
           >
-            <div className="font-semibold text-white">{scoreline(h.match, opponentShort)}</div>
+            <div className="font-semibold text-white">{scoreline(locale, h.match, opponentShort)}</div>
             <div className="text-soft">
-              {formatMatchDate(h.match)} · {COMPETITION_LABEL[h.match.competition]}
+              {matchDate(locale, h.match)} · {t.competition[h.match.competition]}
             </div>
-            <div className="text-muted">
-              Meeting {h.index + 1} · balance {h.balance > 0 ? `+${h.balance}` : h.balance}
-            </div>
+            <div className="text-muted">{t.meetingBalance(h.index + 1, h.balance > 0 ? `+${h.balance}` : String(h.balance))}</div>
           </div>
         )}
       </div>
@@ -260,10 +265,15 @@ export function MomentumChart({ points, opponent, opponentShort }: { points: { i
 }
 
 export function FormStrip({ matches, opponentShort }: { matches: RivalryMatch[]; opponentShort: string }) {
+  const { locale, t: all } = useLocale();
+  const t = all.rivalry;
   const tone = { W: "bg-red-wac text-white", D: "bg-draw text-white", L: "bg-rival text-white" } as const;
-  const word = { W: "Wydad win", D: "Draw", L: `${opponentShort} win` } as const;
+  const word = { W: t.wydadWin, D: t.draw, L: t.opponentWin(opponentShort) } as const;
+  // One letter per result: the winner's initial, or the first letter of "draw". Arabic drops the article "ال".
+  const initial = (name: string) => name.replace(/^ال/, "").charAt(0).toUpperCase();
+  const letter = { W: initial(t.wydad), D: initial(t.draw), L: initial(opponentShort) } as const;
   return (
-    <ol className="flex flex-wrap gap-1.5" aria-label="Last ten meetings, oldest first">
+    <ol className="flex flex-wrap gap-1.5" aria-label={t.last10Aria} dir="ltr">
       {matches.map((m, i) => {
         const o = outcome(m);
         return (
@@ -271,14 +281,17 @@ export function FormStrip({ matches, opponentShort }: { matches: RivalryMatch[];
             <span
               tabIndex={0}
               className={`focus-ring grid h-9 w-9 place-items-center rounded-lg text-sm font-semibold ${tone[o]}`}
-              aria-label={`${word[o]}: ${scoreline(m, opponentShort)}, ${formatMatchDate(m)}`}
+              aria-label={`${word[o]}: ${scoreline(locale, m, opponentShort)}, ${matchDate(locale, m)}`}
             >
-              {o === "L" ? opponentShort[0] : o}
+              {letter[o]}
             </span>
-            <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-ink/95 px-2.5 py-1.5 text-xs text-soft shadow-xl group-hover:block group-focus-within:block">
-              <span className="font-semibold text-white">{scoreline(m, opponentShort)}</span>
+            <span
+              className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-ink/95 px-2.5 py-1.5 text-xs text-soft shadow-xl group-hover:block group-focus-within:block"
+              dir={dir(locale)}
+            >
+              <span className="font-semibold text-white">{scoreline(locale, m, opponentShort)}</span>
               <br />
-              {formatMatchDate(m)} · {COMPETITION_LABEL[m.competition]}
+              {matchDate(locale, m)} · {t.competition[m.competition]}
             </span>
           </li>
         );

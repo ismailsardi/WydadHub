@@ -1,7 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { useLocale } from "@/i18n/locale-context";
+import { LanguageSwitcher } from "./language-switcher";
 import { Wordmark } from "./site-header";
 
 export function SiteFooter() {
+  const { t, href } = useLocale();
+  const links = [
+    ["/trophies", t.nav.trophies],
+    ["/players", t.nav.squad],
+    ["/seasons", t.nav.seasons],
+    ["/coaches", t.nav.coaches],
+    ["/records", t.nav.records],
+    ["/facts", t.nav.facts],
+    ["/about", t.nav.about],
+  ] as const;
   return (
     <footer className="mt-24 border-t border-line">
       <div className="stripes h-1.5 opacity-80" aria-hidden="true" />
@@ -9,18 +23,25 @@ export function SiteFooter() {
         <div>
           <Wordmark />
           <p className="mt-3 max-w-md text-sm text-muted">
-            An unofficial, fan-made knowledge base about Wydad Athletic Club. Not affiliated with the club. Data comes from public
-            sources, each one credited on the <Link href="/about" className="underline decoration-line underline-offset-4 hover:text-soft">about page</Link>.
+            {t.footer.blurbBefore}
+            <Link href={href("/about")} className="underline decoration-line underline-offset-4 hover:text-soft">
+              {t.footer.blurbLink}
+            </Link>
+            {t.footer.blurbAfter}
           </p>
+          <div className="mt-5 inline-block">
+            <LanguageSwitcher />
+          </div>
         </div>
-        <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-soft" aria-label="Footer">
-          <Link href="/trophies" className="hover:text-white">Trophies</Link>
-          <Link href="/players" className="hover:text-white">Squad</Link>
-          <Link href="/seasons" className="hover:text-white">Seasons</Link>
-          <Link href="/coaches" className="hover:text-white">Coaches</Link>
-          <Link href="/records" className="hover:text-white">Records</Link>
-          <Link href="/facts" className="hover:text-white">Did you know?</Link>
-          <a href="https://github.com/ismailsardi/WydadHub" className="hover:text-white">GitHub</a>
+        <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-soft" aria-label={t.nav.footer}>
+          {links.map(([path, label]) => (
+            <Link key={path} href={href(path)} className="hover:text-white">
+              {label}
+            </Link>
+          ))}
+          <a href="https://github.com/ismailsardi/WydadHub" className="hover:text-white">
+            {t.nav.github}
+          </a>
         </nav>
       </div>
     </footer>

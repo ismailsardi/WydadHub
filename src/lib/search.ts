@@ -1,6 +1,9 @@
+import { getMessages, localePath, type Locale } from "@/i18n";
+import { isolateRanges } from "@/i18n/bidi";
 import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
-import { campaignSlug, continental, outcomeOf } from "./continental";
-import { ordinal, seasonSlug, shownTitles } from "./stats";
+import { campaignSlug, continental } from "./continental";
+import { continentalText } from "./continental-text";
+import { seasonSlug, shownTitles } from "./stats";
 
 export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Africa" | "Page";
 
@@ -12,70 +15,79 @@ export interface SearchItem {
   keywords?: string;
 }
 
-const PAGES: SearchItem[] = [
-  { kind: "Page", title: "Trophy room", subtitle: "Every title since 1937, by competition", href: "/trophies", keywords: "honours titles palmares trophies cabinet" },
-  { kind: "Page", title: "Seasons", subtitle: "League finish for every season since 1956", href: "/seasons" },
-  { kind: "Page", title: "Squad", subtitle: "Current first team and club legends", href: "/players", keywords: "players roster" },
-  { kind: "Page", title: "Coaches", subtitle: "Every head coach since 1939", href: "/coaches", keywords: "managers" },
-  { kind: "Page", title: "Continental journey", subtitle: "Every African and world club campaign, round by round", href: "/continental", keywords: "caf champions league africa away trips map club world cup" },
-  { kind: "Page", title: "Rivalries", subtitle: "Head-to-head with Raja and AS FAR", href: "/rivalries", keywords: "derby classico clasico head to head h2h" },
-  { kind: "Page", title: "Casablanca derby", subtitle: "Every Wydad vs Raja result since 1957", href: "/rivalries/raja", keywords: "raja derby rca wac" },
-  { kind: "Page", title: "Moroccan Classico", subtitle: "Every Wydad vs AS FAR result since 1958", href: "/rivalries/far", keywords: "far rabat classico clasico army" },
-  { kind: "Page", title: "Records", subtitle: "Club records and milestones", href: "/records" },
-  { kind: "Page", title: "Did you know?", subtitle: "Facts about the club, with sources", href: "/facts", keywords: "trivia facts" },
-  { kind: "Page", title: "About the data", subtitle: "Sources and methodology", href: "/about", keywords: "sources" },
-];
+const PAGE_PATHS = {
+  trophies: "/trophies",
+  seasons: "/seasons",
+  players: "/players",
+  coaches: "/coaches",
+  continental: "/continental",
+  rivalries: "/rivalries",
+  raja: "/rivalries/raja",
+  far: "/rivalries/far",
+  records: "/records",
+  facts: "/facts",
+  about: "/about",
+} as const;
 
-export function buildSearchIndex(input: {
-  players: Player[];
-  seasons: Season[];
-  titles: Title[];
-  competitions: Competition[];
-  coaches: Coach[];
-  facts?: Fact[];
-}): SearchItem[] {
+/** Everything the command palette can find, with titles and links in the given language. */
+export function buildSearchIndex(
+  input: {
+    players: Player[];
+    seasons: Season[];
+    titles: Title[];
+    competitions: Competition[];
+    coaches: Coach[];
+    facts?: Fact[];
+  },
+  locale: Locale = "en",
+): SearchItem[] {
+  const t = getMessages(locale);
+  const href = (path: string) => localePath(locale, path);
+  const ct = continentalText(locale);
   const compName = new Map(input.competitions.map((c) => [c.slug, c.name]));
-  return [
-    ...PAGES,
+  const items: SearchItem[] = [
+    ...Object.entries(PAGE_PATHS).map<SearchItem>(([key, path]) => ({ kind: "Page", ...t.search.pages[key as keyof typeof PAGE_PATHS], href: href(path) })),
     ...input.players.map<SearchItem>((p) => ({
       kind: p.status === "CURRENT" ? "Player" : "Legend",
       title: p.name,
       subtitle:
         p.status === "CURRENT"
           ? [p.shirtNumber != null ? `#${p.shirtNumber}` : null, p.position, p.nationality].filter(Boolean).join(" · ")
-          : "Club legend",
-      href: `/players/${p.slug}`,
+          : t.common.clubLegend,
+      href: href(`/players/${p.slug}`),
     })),
     ...input.seasons.map<SearchItem>((s) => ({
       kind: "Season",
       title: s.label,
-      subtitle: s.leaguePosition === 1 ? "League champions" : s.leaguePosition ? `Finished ${ordinal(s.leaguePosition)}` : "",
-      href: `/seasons/${seasonSlug(s.label)}`,
+      subtitle: s.leaguePosition === 1 ? t.search.leagueChampions : s.leaguePosition ? t.common.finished(s.leaguePosition) : "",
+      href: href(`/seasons/${seasonSlug(s.label)}`),
     })),
-    ...shownTitles(input.titles, input.competitions).map<SearchItem>((t) => ({
+    ...shownTitles(input.titles, input.competitions).map<SearchItem>((title) => ({
       kind: "Trophy",
-      title: `${compName.get(t.competition) ?? t.competition} ${t.season}`,
-      subtitle: t.note ?? "Winners",
-      href: `/trophies#${t.competition}`,
+      title: `${compName.get(title.competition) ?? title.competition} ${title.season}`,
+      subtitle: title.note ?? t.search.winners,
+      href: href(`/trophies/${title.competition}`),
     })),
     ...input.coaches.map<SearchItem>((c) => ({
       kind: "Coach",
       title: c.name,
-      subtitle: `Head coach · ${c.spells}`,
-      href: `/coaches#${c.slug}`,
+      subtitle: t.search.headCoach(c.spells),
+      href: href(`/coaches#${c.slug}`),
     })),
     ...continental.campaigns.map<SearchItem>((c) => ({
       kind: "Africa",
-      title: `${c.season} ${c.name}`,
-      subtitle: outcomeOf(c).label,
-      href: `/continental/${campaignSlug(c)}`,
-      keywords: [...new Set(c.ties.map((t) => t.opponent))].join(" "),
+      title: `${c.season} ${ct.name(c)}`,
+      subtitle: ct.outcome(c).label,
+      href: href(`/continental/${campaignSlug(c)}`),
+      keywords: [...new Set(c.ties.map((tie) => tie.opponent))].join(" "),
     })),
     ...(input.facts ?? []).map<SearchItem>((f) => ({
       kind: "Fact",
       title: f.text,
-      subtitle: "Did you know?",
-      href: `/facts#${f.slug}`,
+      subtitle: t.didYouKnow.title,
+      href: href(`/facts/${f.slug}`),
     })),
   ];
+  // Keep season labels in reading order inside Arabic results.
+  return locale === "ar" ? items.map((i) => ({ ...i, title: isolateRanges(i.title), subtitle: isolateRanges(i.subtitle) })) : items;
 }

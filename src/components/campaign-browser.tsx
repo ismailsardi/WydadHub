@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useLocale } from "@/i18n/locale-context";
 
 export interface CampaignSummary {
   slug: string;
@@ -22,14 +23,16 @@ const OUTCOME_STYLE = {
 } as const;
 
 export function CampaignBrowser({ campaigns, competitions }: { campaigns: CampaignSummary[]; competitions: { key: string; label: string; count: number }[] }) {
+  const { t: all, href } = useLocale();
+  const t = all.continental;
   const [filter, setFilter] = useState<string | null>(null);
   const shown = (filter ? campaigns.filter((c) => c.competition === filter) : campaigns).slice().reverse();
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter by competition">
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={t.filterAria}>
         <Chip active={filter === null} onClick={() => setFilter(null)}>
-          All <span className="text-muted">{campaigns.length}</span>
+          {t.all} <span className="text-muted">{campaigns.length}</span>
         </Chip>
         {competitions.map((c) => (
           <Chip key={c.key} active={filter === c.key} onClick={() => setFilter(c.key)}>
@@ -41,17 +44,19 @@ export function CampaignBrowser({ campaigns, competitions }: { campaigns: Campai
         {shown.map((c) => (
           <li key={c.slug}>
             <Link
-              href={`/continental/${c.slug}`}
+              href={href(`/continental/${c.slug}`)}
               className={`focus-ring group card relative flex h-full flex-col overflow-hidden p-5 transition-colors hover:border-white/25 ${c.outcome.kind === "winner" ? "border-gold/40" : ""}`}
             >
               {c.outcome.kind === "winner" && <div className="absolute inset-x-0 top-0 h-1 bg-gold" aria-hidden="true" />}
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="font-display text-3xl font-semibold leading-none tabular-nums">{c.season}</div>
+                  <div className="font-display text-3xl font-semibold leading-none tabular-nums" dir="ltr">
+                    <bdi>{c.season}</bdi>
+                  </div>
                   <div className="mt-1.5 text-sm text-soft">{c.name}</div>
                 </div>
                 <span className={`shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium ${OUTCOME_STYLE[c.outcome.kind]}`}>
-                  {c.outcome.kind === "out" ? "Eliminated" : c.outcome.label}
+                  {c.outcome.kind === "out" ? t.eliminated : c.outcome.label}
                 </span>
               </div>
               <div className="mt-5 flex items-center gap-1" aria-hidden="true">
@@ -64,9 +69,9 @@ export function CampaignBrowser({ campaigns, competitions }: { campaigns: Campai
                 ))}
               </div>
               <div className="mt-3 flex items-end justify-between gap-3 text-xs text-muted">
-                <span>{c.outcome.kind === "out" ? c.outcome.label : `${c.steps.length} ${c.steps.length === 1 ? "round" : "rounds"}`}</span>
+                <span>{c.outcome.kind === "out" ? c.outcome.label : `${c.steps.length} ${t.rounds(c.steps.length)}`}</span>
                 <span className="tabular-nums">
-                  {c.record.won}W {c.record.drawn}D {c.record.lost}L
+                  {t.wdl(c.record.won, c.record.drawn, c.record.lost)}
                 </span>
               </div>
             </Link>

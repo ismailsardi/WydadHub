@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { AwayMapGeometry } from "@/lib/away-map";
-import { countryName } from "@/lib/countries";
+import { countryName } from "@/i18n";
+import { useLocale } from "@/i18n/locale-context";
 
 const RESULT_TONE = { W: "text-emerald-400", D: "text-soft", L: "text-red-glow" } as const;
 
@@ -12,6 +13,9 @@ const RESULT_TONE = { W: "text-emerald-400", D: "text-soft", L: "text-red-glow" 
  * The list beside the map carries the same data for screen readers and small screens.
  */
 export function AwayMap({ geo, title, caption, showCampaign = true }: { geo: AwayMapGeometry; title: string; caption: string; showCampaign?: boolean }) {
+  const { locale, t: all, href } = useLocale();
+  const t = all.continental;
+  const country = (code: string) => countryName(locale, code);
   const [active, setActive] = useState<number | null>(null);
   const maxTrips = Math.max(1, ...geo.pins.map((p) => p.trips.length));
   const radius = (n: number) => 3.5 + 5.5 * Math.sqrt(n / maxTrips);
@@ -28,12 +32,12 @@ export function AwayMap({ geo, title, caption, showCampaign = true }: { geo: Awa
           <div className="text-xs text-muted">{caption}</div>
         </div>
         <div className="text-xs text-muted">
-          <span className="font-display text-lg text-white">{totalTrips}</span> away legs ·{" "}
-          <span className="font-display text-lg text-white">{geo.pins.length}</span> cities
+          <span className="font-display text-lg text-white">{totalTrips}</span> {t.awayLegs(totalTrips)} ·{" "}
+          <span className="font-display text-lg text-white">{geo.pins.length}</span> {t.cities(geo.pins.length)}
         </div>
       </figcaption>
       <div className="grid lg:grid-cols-[1fr_300px]">
-        <div className="relative">
+        <div className="relative" dir="ltr">
           <svg viewBox={`0 0 ${geo.width} ${geo.height}`} className="block h-auto w-full" role="img" aria-label={`${title}. ${caption}`}>
             <g fill="#1b1b21" stroke="#2a2a32" strokeWidth={0.6}>
               {geo.land.map((d, i) => (
@@ -57,7 +61,7 @@ export function AwayMap({ geo, title, caption, showCampaign = true }: { geo: Awa
                 key={p.city}
                 tabIndex={0}
                 role="button"
-                aria-label={`${p.city}, ${countryName(p.country)}: ${p.trips.length} away ${p.trips.length === 1 ? "leg" : "legs"}`}
+                aria-label={t.pinAria(p.city, country(p.country), p.trips.length)}
                 aria-pressed={active === i}
                 className="cursor-pointer outline-none [&:focus-visible>circle:last-child]:stroke-white"
                 onPointerEnter={() => setActive(i)}
@@ -80,7 +84,7 @@ export function AwayMap({ geo, title, caption, showCampaign = true }: { geo: Awa
               <circle cx={geo.home.x} cy={geo.home.y} r={10} fill="#e8b64c" fillOpacity={0.2} />
               <circle cx={geo.home.x} cy={geo.home.y} r={5} fill="#e8b64c" stroke="#0b0b0d" strokeWidth={1.5} />
               <text x={geo.home.x + 10} y={geo.home.y - 9} fill="#e8b64c" fontSize={13} fontWeight={600}>
-                Casablanca
+                {t.casablanca}
               </text>
             </g>
             {sel && (
@@ -101,50 +105,52 @@ export function AwayMap({ geo, title, caption, showCampaign = true }: { geo: Awa
             )}
           </svg>
         </div>
-        <div className="border-t border-line lg:border-l lg:border-t-0">
+        <div className="border-t border-line lg:border-s lg:border-t-0">
           {sel ? (
             <div className="p-4 sm:p-5" aria-live="polite">
               <div className="flex items-baseline justify-between gap-2">
                 <div className="font-display text-2xl uppercase">{sel.city}</div>
                 <button onClick={() => setActive(null)} className="focus-ring rounded text-xs text-muted hover:text-white">
-                  Show all
+                  {t.showAll}
                 </button>
               </div>
               <div className="text-xs text-muted">
-                {countryName(sel.country)} · {sel.trips.length} {sel.trips.length === 1 ? "visit" : "visits"}
+                {country(sel.country)} · {t.visits(sel.trips.length)}
               </div>
               <ul className="mt-4 space-y-2.5">
-                {sel.trips.map((t, i) => (
+                {sel.trips.map((trip, i) => (
                   <li key={i} className="flex items-start justify-between gap-3 text-sm">
                     <div className="min-w-0">
-                      <div className="truncate text-white">{t.opponent}</div>
+                      <div className="truncate text-white">{trip.opponent}</div>
                       <div className="text-xs text-muted">
                         {showCampaign ? (
-                          <Link href={`/continental/${t.campaign}`} className="hover:text-soft hover:underline">
-                            {t.season} {t.competitionLabel}
+                          <Link href={href(`/continental/${trip.campaign}`)} className="hover:text-soft hover:underline">
+                            <bdi dir="ltr">{trip.season}</bdi> {trip.competitionLabel}
                           </Link>
                         ) : null}
                         {showCampaign ? " · " : ""}
-                        {t.round}
+                        {trip.round}
                       </div>
                     </div>
-                    <span className={`shrink-0 font-display text-lg tabular-nums ${t.result ? RESULT_TONE[t.result] : "text-muted"}`}>{t.score}</span>
+                    <span dir="ltr" className={`shrink-0 font-display text-lg tabular-nums ${trip.result ? RESULT_TONE[trip.result] : "text-muted"}`}>
+                      {trip.score}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
           ) : (
             <div className="p-4 sm:p-5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-muted">Most visited</div>
-              <ol className="mt-3 max-h-[420px] space-y-1 overflow-y-auto pr-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-muted">{t.mostVisited}</div>
+              <ol className="mt-3 max-h-[420px] space-y-1 overflow-y-auto pe-1">
                 {geo.pins.map((p, i) => (
                   <li key={p.city}>
                     <button
                       onClick={() => setActive(i)}
-                      className="focus-ring flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-white/[0.05]"
+                      className="focus-ring flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-start text-sm hover:bg-white/[0.05]"
                     >
                       <span className="truncate">
-                        <span className="text-white">{p.city}</span> <span className="text-xs text-muted">{countryName(p.country)}</span>
+                        <span className="text-white">{p.city}</span> <span className="text-xs text-muted">{country(p.country)}</span>
                       </span>
                       <span className="tabular-nums text-muted">{p.trips.length}</span>
                     </button>

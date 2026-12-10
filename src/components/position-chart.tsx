@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Season } from "@/lib/types";
-import { ordinal, seasonSlug } from "@/lib/stats";
+import { useLocale } from "@/i18n/locale-context";
+import { seasonSlug } from "@/lib/stats";
 
 const PAD = { top: 20, right: 16, bottom: 32, left: 36 };
 
 /** League finish per season. Position 1 sits at the top; title seasons get a gold marker. */
 export function PositionChart({ seasons }: { seasons: Season[] }) {
+  const { t, href } = useLocale();
+  const ordinal = t.common.ordinal;
   const data = useMemo(() => seasons.filter((s) => s.leaguePosition != null).sort((a, b) => a.startYear - b.startYear), [seasons]);
   const [hover, setHover] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -58,20 +61,20 @@ export function PositionChart({ seasons }: { seasons: Season[] }) {
     <figure className="card p-4 sm:p-6">
       <figcaption className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-white">League finish by season, {data[0].label} to {data[data.length - 1].label}</div>
-          <div className="text-xs text-muted">Higher is better. Hover or tap a season.</div>
+          <div className="text-sm font-semibold text-white">{t.chart.title(data[0].label, data[data.length - 1].label)}</div>
+          <div className="text-xs text-muted">{t.chart.subtitle}</div>
         </div>
         <div className="flex items-center gap-2 text-xs text-soft">
-          <span className="h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-panel" aria-hidden="true" /> League title
+          <span className="h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-panel" aria-hidden="true" /> {t.chart.legend}
         </div>
       </figcaption>
-      <div className="relative" ref={boxRef}>
+      <div className="relative" ref={boxRef} dir="ltr">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full touch-none select-none"
           role="img"
-          aria-label={`Line chart of Wydad's league position for ${data.length} seasons.`}
+          aria-label={t.chart.aria(data.length)}
           onPointerMove={onMove}
           onPointerDown={onMove}
           onPointerLeave={() => setHover(null)}
@@ -115,15 +118,15 @@ export function PositionChart({ seasons }: { seasons: Season[] }) {
             style={{ left: `clamp(60px, ${hx}%, calc(100% - 60px))` }}
           >
             <div className="font-semibold text-white">{h.label}</div>
-            <div className="text-soft">{h.leaguePosition === 1 ? "Champions" : `Finished ${ordinal(h.leaguePosition as number)}`}</div>
+            <div className="text-soft">{h.leaguePosition === 1 ? t.common.champions : t.common.finished(h.leaguePosition as number)}</div>
           </div>
         )}
       </div>
       <details className="mt-4 text-sm">
-        <summary className="cursor-pointer text-xs text-muted hover:text-soft">Show as table</summary>
-        <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-1 sm:grid-cols-6">
+        <summary className="cursor-pointer text-xs text-muted hover:text-soft">{t.chart.table}</summary>
+        <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-1 sm:grid-cols-6" dir="ltr">
           {data.map((d) => (
-            <Link key={d.label} href={`/seasons/${seasonSlug(d.label)}`} className="flex justify-between gap-2 text-soft hover:text-white">
+            <Link key={d.label} href={href(`/seasons/${seasonSlug(d.label)}`)} className="flex justify-between gap-2 text-soft hover:text-white">
               <span>{d.label}</span>
               <span className="tabular-nums text-muted">{d.leaguePosition}</span>
             </Link>

@@ -59,12 +59,28 @@ export default async function PlayerPage({ params }: Props) {
         <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
           <div className="card p-6">
             <h2 className="text-xs uppercase tracking-wider text-muted">At Wydad</h2>
+            {player.wydadYears && <p className="mt-2 font-display text-xl text-gold">{player.wydadYears}</p>}
             <p className="mt-3 text-lg text-soft">
-              {player.note ?? (legend ? "Named among the club’s notable former players." : "Part of the current first-team squad.")}
+              {player.why ?? player.note ?? (legend ? "Named among the club’s notable former players." : "Part of the current first-team squad.")}
             </p>
-            <p className="mt-6 text-sm text-muted">
-              Detailed appearances and goals aren’t in the dataset yet. We’d rather show nothing than show a number we can’t source.
-            </p>
+            {player.highlights && player.highlights.length > 0 && (
+              <ul className="mt-4 space-y-2 text-sm text-soft">
+                {player.highlights.map((h) => (
+                  <li key={h} className="flex gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {player.sourceUrl && (
+              <p className="mt-6 text-xs text-muted">
+                Source:{" "}
+                <a href={player.sourceUrl} className="underline decoration-line underline-offset-4 hover:text-soft">
+                  {player.sourceTitle}
+                </a>
+              </p>
+            )}
           </div>
           <div className="card flex flex-col justify-between gap-4 p-6">
             <div>

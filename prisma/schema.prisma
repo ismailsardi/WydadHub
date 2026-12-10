@@ -61,6 +61,11 @@ model Player {
   shirtNumber  Int?
   status       PlayerStatus
   note         String?
+  wydadYears   String?
+  highlights   String[]
+  why          String?
+  sourceTitle  String?
+  sourceUrl    String?
 
   @@index([status])
 }
@@ -80,6 +85,20 @@ model ClubRecord {
   label    String
   value    String
   detail   String?
+}
+
+model Lineup {
+  id          Int      @id @default(autoincrement())
+  season      String
+  match       String
+  date        DateTime @db.Date
+  opponent    String
+  result      String
+  players     Json // [{ number, name }]
+  sourceTitle String
+  sourceUrl   String
+
+  @@index([season])
 }
 
 model Fact {

@@ -22,6 +22,11 @@ class Player(Strict):
     shirtNumber: int | None = Field(default=None, ge=1, le=99)
     status: Literal["CURRENT", "LEGEND"]
     note: str | None = None
+    wydadYears: str | None = None
+    highlights: list[str] | None = None
+    why: str | None = None
+    sourceTitle: str | None = None
+    sourceUrl: str | None = None
     source: str
 
 

@@ -1,0 +1,169 @@
+{
+  "lineups": [
+    {
+      "season": "2016–17",
+      "match": "CAF Champions League final, 2nd leg",
+      "date": "2017-11-04",
+      "opponent": "Al Ahly",
+      "result": "Wydad 1–0 Al Ahly (2–1 on aggregate)",
+      "players": [
+        {
+          "number": 22,
+          "name": "Z. Laaroubi"
+        },
+        {
+          "number": 5,
+          "name": "A. Attouchi"
+        },
+        {
+          "number": 28,
+          "name": "A. Noussir"
+        },
+        {
+          "number": 13,
+          "name": "Y. Rabeh"
+        },
+        {
+          "number": 8,
+          "name": "B. Gaddarine"
+        },
+        {
+          "number": 18,
+          "name": "W. El Karti"
+        },
+        {
+          "number": 4,
+          "name": "S. Saidi"
+        },
+        {
+          "number": 26,
+          "name": "A. Khadrouf"
+        },
+        {
+          "number": 11,
+          "name": "I. Haddad"
+        },
+        {
+          "number": 6,
+          "name": "B. Nakach"
+        },
+        {
+          "number": 17,
+          "name": "A. Bencharki"
+        }
+      ],
+      "sourceTitle": "ESPN match page",
+      "sourceUrl": "https://global.espn.com/football/match/_/gameId/494361/al-ahly-wydad-casablanca"
+    },
+    {
+      "season": "2021–22",
+      "match": "CAF Champions League final",
+      "date": "2022-05-30",
+      "opponent": "Al Ahly",
+      "result": "Wydad 2–0 Al Ahly",
+      "players": [
+        {
+          "number": 26,
+          "name": "A. Tagnaouti"
+        },
+        {
+          "number": 25,
+          "name": "A. Farhane"
+        },
+        {
+          "number": 22,
+          "name": "A. El Amloud"
+        },
+        {
+          "number": 14,
+          "name": "Y. Attiyat Allah"
+        },
+        {
+          "number": 3,
+          "name": "A. Dari"
+        },
+        {
+          "number": 7,
+          "name": "Z. El Moutaraji"
+        },
+        {
+          "number": 19,
+          "name": "R. Jaadi"
+        },
+        {
+          "number": 5,
+          "name": "Y. Jabrane"
+        },
+        {
+          "number": 15,
+          "name": "J. Daoudi"
+        },
+        {
+          "number": 10,
+          "name": "A. El Hassouni"
+        },
+        {
+          "number": 9,
+          "name": "G. Mbenza"
+        }
+      ],
+      "sourceTitle": "ESPN match page",
+      "sourceUrl": "https://africa.espn.com/football/match/_/gameId/635094"
+    },
+    {
+      "season": "2022–23",
+      "match": "CAF Champions League final, 1st leg",
+      "date": "2023-06-04",
+      "opponent": "Al Ahly",
+      "result": "Al Ahly 2–1 Wydad",
+      "players": [
+        {
+          "number": 32,
+          "name": "Y. El Motie"
+        },
+        {
+          "number": 22,
+          "name": "A. El Amloud"
+        },
+        {
+          "number": 25,
+          "name": "A. Farhane"
+        },
+        {
+          "number": 35,
+          "name": "A. Zola Kiaku"
+        },
+        {
+          "number": 14,
+          "name": "Y. Attiyat Allah"
+        },
+        {
+          "number": 6,
+          "name": "J. Daoudi"
+        },
+        {
+          "number": 8,
+          "name": "R. Jaadi"
+        },
+        {
+          "number": 10,
+          "name": "A. El Hassouni"
+        },
+        {
+          "number": 5,
+          "name": "Y. Jabrane"
+        },
+        {
+          "number": 20,
+          "name": "B. Sambou"
+        },
+        {
+          "number": 7,
+          "name": "Z. El Moutaraji"
+        }
+      ],
+      "sourceTitle": "ESPN match page",
+      "sourceUrl": "https://www.espn.com.au/football/match/_/gameId/668082/wydad-ac-al-ahly"
+    }
+  ]
+}

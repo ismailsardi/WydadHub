@@ -249,156 +249,340 @@
       "slug": "larbi-aherdane",
       "name": "Larbi Aherdane",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "ezzaki-badou",
       "name": "Ezzaki Badou",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Also coached Wydad over four spells between 1995 and 2013."
+      "note": "Also coached Wydad over four spells between 1995 and 2013.",
+      "position": "GK",
+      "nationality": "MAR",
+      "wydadYears": "1978–1986",
+      "highlights": [
+        "344 appearances for Wydad",
+        "League titles in 1977–78 and 1985–86",
+        "Throne Cups in 1978, 1979 and 1981",
+        "African Footballer of the Year in 1986",
+        "Played at the 1986 World Cup, where Morocco reached the round of 16"
+      ],
+      "why": "The best player in Africa in 1986, and the goalkeeper behind a golden era. He later coached the club over four spells.",
+      "sourceTitle": "Badou Zaki (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Badou_Zaki"
     },
     {
       "slug": "aziz-bouderbala",
       "name": "Aziz Bouderbala",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "position": "MF",
+      "nationality": "MAR",
+      "wydadYears": "1977–1984",
+      "highlights": [
+        "League title in 1978",
+        "Throne Cups in 1978, 1979 and 1981",
+        "Mohammed V Cup in 1979",
+        "57 caps and 14 goals for Morocco, including the 1986 World Cup",
+        "Player of the Tournament at the 1988 Africa Cup of Nations"
+      ],
+      "why": "Runner-up for African Footballer of the Year in 1986, and named by CAF in 2006 among the 200 best African players of the previous 50 years.",
+      "sourceTitle": "Aziz Bouderbala (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aziz_Bouderbala"
     },
     {
       "slug": "petchou",
       "name": "Petchou",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "abdelmajid-shaita",
       "name": "Abdelmajid Shaita",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "mohamed-khalfi",
       "name": "Mohamed Khalfi",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "abdelkader-lakhmiri",
       "name": "Abdelkader Lakhmiri",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "hassan-benabicha",
       "name": "Hassan Benabicha",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Won 11 titles with the club, a joint club record. Later head coach (2022–23)."
+      "note": "Won 11 titles with the club, a joint club record. Later head coach (2022–23).",
+      "position": "MF",
+      "nationality": "MAR",
+      "wydadYears": "1985–1997",
+      "highlights": [
+        "12 seasons at the club",
+        "11 titles with Wydad, a joint club record",
+        "Head coach in 2022–23"
+      ],
+      "why": "One of the club’s most emblematic players, and one of the three men who won more titles with Wydad than anyone else.",
+      "sourceTitle": "Hassan Benabicha (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hassan_Benabicha"
     },
     {
       "slug": "mustapha-achab",
       "name": "Mustapha Achab",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Won 11 titles with the club, a joint club record."
+      "note": "Won 11 titles with the club, a joint club record.",
+      "position": "GK",
+      "nationality": "MAR",
+      "wydadYears": "1990–1998",
+      "highlights": [
+        "11 titles with Wydad, a joint club record",
+        "Played at the 1992 Summer Olympics"
+      ],
+      "why": "At the club for two league titles and the first African crown in 1992.",
+      "sourceTitle": "Mustapha Achab (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mustapha_Achab"
     },
     {
       "slug": "rachid-daoudi",
       "name": "Rachid Daoudi",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Won 11 titles with the club, a joint club record."
+      "note": "Won 11 titles with the club, a joint club record.",
+      "position": "MF",
+      "nationality": "MAR",
+      "wydadYears": "1989–1995, 2002–2003",
+      "highlights": [
+        "11 titles with Wydad, a joint club record",
+        "38 caps and 7 goals for Morocco"
+      ],
+      "why": "At the club for three league titles and the first African crown in 1992.",
+      "sourceTitle": "Rachid Daoudi (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rachid_Daoudi"
     },
     {
       "slug": "mohamed-chtouki",
       "name": "Mohamed Chtouki",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "abderrahman-haffari",
       "name": "Abderrahman Haffari",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "abdenbi-mestassi",
       "name": "Abdenbi Mestassi",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "fakhreddine-rajhi",
       "name": "Fakhreddine Rajhi",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Also had two spells as head coach (2010, 2011)."
+      "note": "Also had two spells as head coach (2010, 2011).",
+      "nationality": "MAR",
+      "wydadYears": "1981–1995",
+      "highlights": [
+        "More than 200 appearances and 70 goals for the club",
+        "13 caps for Morocco, including the 1992 Africa Cup of Nations",
+        "Head coach in 2010 and 2011"
+      ],
+      "why": "Fourteen seasons in red, then back on the bench as coach.",
+      "sourceTitle": "Fakhreddine Rajhi (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fakhreddine_Rajhi"
     },
     {
       "slug": "fadel-jilal",
       "name": "Fadel Jilal",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "why": "Named among the club’s notable former players. We haven’t found a reliable source for more detail yet.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "abdelkhalek-saber",
       "name": "Abdelkhalek Saber",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Club record 4 goals in Throne Cup finals."
+      "note": "Club record 4 goals in Throne Cup finals.",
+      "highlights": [
+        "4 goals in Throne Cup finals, a club record"
+      ],
+      "why": "No Wydad player has scored more goals in Throne Cup finals.",
+      "sourceTitle": "Wydad AC (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wydad_AC"
     },
     {
       "slug": "moussa-ndao",
       "name": "Moussa Ndao",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "position": "FW",
+      "nationality": "SEN",
+      "wydadYears": "1991–1992",
+      "highlights": [
+        "Played for Wydad in 1991–92, the season of the first African title",
+        "Went on to play for Al-Hilal in Saudi Arabia"
+      ],
+      "why": "Part of the squad in the year Wydad first became champions of Africa.",
+      "sourceTitle": "Moussa Ndao (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Moussa_Ndao"
     },
     {
       "slug": "hassan-nader",
       "name": "Hassan Nader",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Botola top scorer three times, a shared record."
+      "note": "Botola top scorer three times, a shared record.",
+      "position": "FW",
+      "nationality": "MAR",
+      "wydadYears": "1983–1990",
+      "highlights": [
+        "80 goals for the club",
+        "Botola top scorer three times, a shared record",
+        "31 caps and 9 goals for Morocco"
+      ],
+      "why": "A Casablanca-born striker who started his career at Wydad and scored 80 goals for the club.",
+      "sourceTitle": "Hassan Nader (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hassan_Nader"
     },
     {
       "slug": "malick-evouna",
       "name": "Malick Evouna",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "position": "FW",
+      "nationality": "GAB",
+      "wydadYears": "2013–2015",
+      "highlights": [
+        "24 goals in 54 games",
+        "37 caps and 12 goals for Gabon"
+      ],
+      "why": "Leading striker of the side that won the 2014–15 league title.",
+      "sourceTitle": "Malick Evouna (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Malick_Evouna"
     },
     {
       "slug": "william-jebor",
       "name": "William Jebor",
       "status": "LEGEND",
-      "source": "wiki-club"
+      "source": "wiki-club",
+      "position": "FW",
+      "nationality": "LBR",
+      "wydadYears": "2016–2017, 2018–2019",
+      "highlights": [
+        "23 goals in 34 games in 2016–17",
+        "28 caps and 13 goals for Liberia"
+      ],
+      "why": "Scored 23 goals in 2016–17, the season Wydad won the league and the Champions League.",
+      "sourceTitle": "William Jebor (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/William_Jebor"
     },
     {
       "slug": "ayoub-el-kaabi",
       "name": "Ayoub El Kaabi",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Club top scorer in 2020–21 with 18 goals."
+      "note": "Club top scorer in 2020–21 with 18 goals.",
+      "position": "FW",
+      "nationality": "MAR",
+      "wydadYears": "2019–2021",
+      "highlights": [
+        "Botola top scorer in 2020–21 with 18 goals",
+        "Player of the Season 2020–21",
+        "Throne Cup top scorer 2019–20",
+        "Hat-trick against Petro de Luanda in the 2019–20 Champions League"
+      ],
+      "why": "The goals behind the 2020–21 league title.",
+      "sourceTitle": "Ayoub El Kaabi (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ayoub_El_Kaabi"
     },
     {
       "slug": "guy-mbenza",
       "name": "Guy Mbenza",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Club top scorer in 2021–22 with 16 goals."
+      "note": "Club top scorer in 2021–22 with 16 goals.",
+      "position": "FW",
+      "nationality": "CGO",
+      "wydadYears": "2021–2022",
+      "highlights": [
+        "Botola top scorer in 2021–22 with 16 goals",
+        "20 goals in 41 games in all competitions",
+        "Botola Team of the Season 2021–22"
+      ],
+      "why": "Top scorer of the 2021–22 double season, when Wydad won the league and the Champions League. He started the 2022 final.",
+      "sourceTitle": "Guy Mbenza (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Guy_Mbenza"
     },
     {
       "slug": "bouly-sambou",
       "name": "Bouly Sambou",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Club top scorer in 2022–23 with 13 goals."
+      "note": "Club top scorer in 2022–23 with 13 goals.",
+      "position": "FW",
+      "nationality": "SEN",
+      "wydadYears": "2022–2024",
+      "highlights": [
+        "17 goals in 38 games",
+        "Started the 2023 CAF Champions League final",
+        "Club top scorer in 2022–23"
+      ],
+      "why": "The main goal threat on the run to the 2023 Champions League final.",
+      "sourceTitle": "Bouly Sambou (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bouly_Sambou"
     },
     {
       "slug": "mohamed-rayhi",
       "name": "Mohamed Rayhi",
       "status": "LEGEND",
       "source": "wiki-club",
-      "note": "Club top scorer in 2024–25 with 11 goals."
+      "note": "Club top scorer in 2024–25 with 11 goals.",
+      "position": "FW",
+      "nationality": "NED",
+      "wydadYears": "2024–",
+      "highlights": [
+        "Botola top scorer in 2024–25 with 11 goals"
+      ],
+      "why": "Led the league in scoring in his first season at the club.",
+      "sourceTitle": "Mohamed Rayhi (Wikipedia)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mohamed_Rayhi"
     }
   ]
 }

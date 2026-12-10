@@ -30,6 +30,12 @@ export const prismaRepository: Repository = {
     })),
   coaches: () => client().coach.findMany({ orderBy: { firstYear: "asc" } }),
   records: () => client().clubRecord.findMany({ orderBy: { id: "asc" } }),
+  lineups: async () =>
+    (await client().lineup.findMany({ orderBy: { date: "asc" } })).map((l) => ({
+      ...l,
+      date: l.date.toISOString().slice(0, 10),
+      players: l.players as { number: number; name: string }[],
+    })),
   facts: () => client().fact.findMany({ orderBy: { id: "asc" } }),
   sources: async () =>
     (await client().source.findMany()).map((s) => ({ ...s, retrievedAt: s.retrievedAt.toISOString().slice(0, 10) })),

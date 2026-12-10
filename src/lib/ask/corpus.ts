@@ -1,5 +1,5 @@
 import type { ClubRecord, Coach, Competition, Fact, Lineup, Player, Season, Title } from "../types";
-import { coachesForSeason, countTitles, ordinal, seasonSlug, titlesInSeason } from "../stats";
+import { coachesForSeason, countTitles, ordinal, seasonSlug, shownCompetitions, shownTitles, titlesInSeason } from "../stats";
 
 /** One retrievable passage of the site's data, always tied to the page that shows it. */
 export interface AskDoc {
@@ -37,8 +37,9 @@ function list(items: string[]): string {
  */
 export function buildCorpus(d: CorpusInput): AskDoc[] {
   const docs: AskDoc[] = [];
-  const compName = new Map(d.competitions.map((c) => [c.slug, c.name]));
-  const counts = countTitles(d.competitions, d.titles).filter((c) => c.count > 0);
+  // Hidden competitions count in the overall total but are never named, same as the rest of the site.
+  const compName = new Map(shownCompetitions(d.competitions).map((c) => [c.slug, c.name]));
+  const counts = countTitles(shownCompetitions(d.competitions), d.titles).filter((c) => c.count > 0);
 
   docs.push({
     id: "trophies-total",
@@ -46,7 +47,7 @@ export function buildCorpus(d: CorpusInput): AskDoc[] {
     href: "/trophies",
     pinned: true,
     text:
-      `Wydad AC has won ${d.titles.length} titles in total since the club was founded in 1937, across ${counts.length} competitions. All titles count the same. ` +
+      `Wydad AC has won ${d.titles.length} titles in total since the club was founded in 1937. All titles count the same. ` +
       counts.map((c) => `${c.competition.name}: ${c.count} (last in ${c.lastSeason})`).join("; ") +
       ".",
   });
@@ -83,7 +84,7 @@ export function buildCorpus(d: CorpusInput): AskDoc[] {
   }
 
   for (const s of ranked) {
-    const won = titlesInSeason(d.titles, s.label).map((t) => compName.get(t.competition) ?? t.competition);
+    const won = shownTitles(titlesInSeason(d.titles, s.label), d.competitions).map((t) => compName.get(t.competition) ?? t.competition);
     const coaches = coachesForSeason(d.coaches, s.startYear).map((c) => c.name);
     const finish = s.leaguePosition === 1 ? "won the league (1st)" : s.leaguePosition ? `finished ${ordinal(s.leaguePosition)} in the league` : "has no recorded league finish";
     docs.push({
@@ -93,7 +94,7 @@ export function buildCorpus(d: CorpusInput): AskDoc[] {
       text:
         `In the ${s.label} season Wydad ${finish}.` +
         (s.note ? ` ${s.note}` : "") +
-        (won.length ? ` Trophies won that season: ${list(won)}.` : " No trophy is recorded for that season.") +
+        (won.length ? ` Trophies won that season: ${list(won)}.` : titlesInSeason(d.titles, s.label).length ? "" : " No trophy is recorded for that season.") +
         (coaches.length ? ` Head coach${coaches.length > 1 ? "es" : ""}: ${list(coaches)}.` : ""),
     });
   }

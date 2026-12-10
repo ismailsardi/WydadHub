@@ -29,8 +29,8 @@ describe("corpus", () => {
     expect(docs.find((d) => d.id === "trophy-botola")!.text).toContain(`${botola} time`);
   });
 
-  it("never frames history around independence", async () => {
-    const text = (await corpus()).map((d) => d.text.replaceAll("Independence Cup", "")).join(" ");
+  it("never mentions independence, not even the hidden cup's name", async () => {
+    const text = (await corpus()).map((d) => `${d.title} ${d.text}`).join(" ");
     expect(text.toLowerCase()).not.toContain("independence");
   });
 });
@@ -67,6 +67,7 @@ describe("parseAnswer", () => {
   it("rejects answers without citations, refusals and invented numbers", () => {
     expect(parseAnswer("Wydad won the league in 2016–17.", "q", ctx)).toBeNull();
     expect(parseAnswer(NOT_IN_DATA, "q", ctx)).toBeNull();
+    expect(parseAnswer("They won the league in 2016–17, after independence [1].", "q", ctx)).toBeNull();
     expect(parseAnswer("Wydad won the league 22 times [1].", "q", ctx)).toBeNull();
   });
 

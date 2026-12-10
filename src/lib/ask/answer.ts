@@ -23,7 +23,7 @@ Rules:
 - If the passages don't answer the question, reply with exactly ${NOT_IN_DATA} and nothing else. A partial answer is fine only if it is clearly correct.
 - Reply in the language of the question (English, French or Arabic). Keep names and season labels as written.
 - Keep it short: one to four sentences, plain text, no lists, no markdown.
-- Never describe the club's history in terms of independence or before/after independence. Only name the Independence Cup if a passage does.
+- Never mention independence in any form, and never describe the club's history as before or after any political event.
 - Don't mention "passages" or "documents"; just answer.`;
 
 export function buildPrompt(question: string, docs: AskDoc[]): string {
@@ -62,6 +62,8 @@ function allowedNumbers(texts: string[]): Set<string> {
 export function parseAnswer(raw: string, question: string, context: AskDoc[]): { answer: string; citations: Citation[] } | null {
   const text = raw.trim();
   if (!text || text.includes(NOT_IN_DATA)) return null;
+  // Project rule: the site never mentions independence, so a reply that does is dropped.
+  if (/independen|ind[ée]pendance|استقلال/iu.test(text)) return null;
 
   const order: number[] = [];
   const answer = text

@@ -23,6 +23,7 @@ model Competition {
   name    String
   scope   CompetitionScope
   order   Int              @default(0)
+  note    String?
   titles  Title[]
 }
 

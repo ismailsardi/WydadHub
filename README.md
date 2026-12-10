@@ -20,7 +20,7 @@ Wydad is one of the most decorated clubs in Africa, but its history is scattered
 
 ## Features
 
-- **Trophy cabinet:** 45 major honours across 12 competitions, grouped by domestic, African and regional, with a titles-per-decade chart.
+- **Trophy cabinet:** all 59 titles since the club was founded in 1937, across 15 competitions, with pre- and post-independence honours counted the same. Includes a titles-per-decade chart.
 - **Seasons:** league finish for all 69 seasons since 1956–57, as an interactive line chart and a decade-by-decade heat grid. Each season has its own page with trophies won and the coach in charge.
 - **Squad & legends:** the numbered first team grouped by position, filterable by position, name or shirt number, plus a page per player.
 - **Coaches:** every head coach since 1939 on a shared timeline, with derived stats like most spells in charge.

@@ -54,7 +54,7 @@ export default async function HomePage() {
           <StatTile value={count("botola")} label="League titles" detail={`Most recent: ${counts.find((c) => c.competition.slug === "botola")?.lastSeason ?? "n/a"}`} accent />
           <StatTile value={count("caf-champions-league")} label="CAF Champions League" detail="1992 · 2017 · 2022" />
           <StatTile value={count("throne-cup")} label="Throne Cups" />
-          <StatTile value={titles.length} label="Major honours" detail={`${continental} continental`} />
+          <StatTile value={titles.length} label="Titles since 1937" detail={`${continental} continental`} />
         </div>
 
         <Section title="Seven decades of league football" action={<MoreLink href="/seasons">All seasons</MoreLink>}>

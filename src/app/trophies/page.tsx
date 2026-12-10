@@ -25,8 +25,7 @@ export default async function TrophiesPage() {
   return (
     <>
       <PageHeader eyebrow="Honours" title="Trophy cabinet">
-        {titles.length} major honours across {competitions.length} competitions, from the North African titles of the late 1940s to the
-        third African crown in 2022.
+        {titles.length} titles across {competitions.length} competitions, from the first Super Cup in 1940 to the third African crown in 2022.
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6">
         <DecadeBars data={titlesByDecade(titles)} />
@@ -39,6 +38,8 @@ export default async function TrophiesPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 {group.map(({ competition, count }) => {
                   const won = titles.filter((t) => t.competition === competition.slug).sort((a, b) => a.year - b.year);
+                  const notes = [...new Set(won.map((t) => t.note).filter((n): n is string => !!n))];
+                  const mark = (note?: string | null) => (note ? "*".repeat(notes.indexOf(note) + 1) : "");
                   return (
                     <article key={competition.slug} id={competition.slug} className="card scroll-mt-24 p-5">
                       <div className="flex items-start justify-between gap-4">
@@ -58,7 +59,7 @@ export default async function TrophiesPage() {
                           const chip = (
                             <span title={t.note ?? undefined} className="inline-block rounded-md border border-line bg-white/[0.03] px-2 py-1 text-xs tabular-nums text-soft">
                               {t.season}
-                              {t.note && <span className="text-gold">*</span>}
+                              {t.note && <span className="text-gold">{mark(t.note)}</span>}
                             </span>
                           );
                           return (
@@ -74,10 +75,15 @@ export default async function TrophiesPage() {
                           );
                         })}
                       </ul>
-                      {won.some((t) => t.note) && (
-                        <p className="mt-3 text-xs text-muted">
-                          <span className="text-gold">*</span> {won.find((t) => t.note)?.note}
-                        </p>
+                      {(notes.length > 0 || competition.note) && (
+                        <div className="mt-3 space-y-0.5 text-xs text-muted">
+                          {competition.note && <p>{competition.note}</p>}
+                          {notes.map((n) => (
+                            <p key={n}>
+                              <span className="text-gold">{mark(n)}</span> {n}
+                            </p>
+                          ))}
+                        </div>
                       )}
                     </article>
                   );
@@ -87,8 +93,8 @@ export default async function TrophiesPage() {
           );
         })}
         <SourceNote>
-          League titles before 1956 were won in the Moroccan championship under the protectorate; the club counts them in its 22. Sources are
-          listed on the <Link href="/about" className="underline underline-offset-4">about page</Link>.
+          Every title since the club’s founding in 1937 counts the same, before and after independence. Sources are listed on the{" "}
+          <Link href="/about" className="underline underline-offset-4">about page</Link>.
         </SourceNote>
       </div>
     </>

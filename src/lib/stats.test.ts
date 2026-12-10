@@ -56,6 +56,12 @@ describe("countTitles", () => {
     expect(by("botola")).toBe(22);
     expect(by("throne-cup")).toBe(9);
     expect(by("caf-champions-league")).toBe(3);
+    expect(by("moroccan-super-cup")).toBe(7);
+    expect(by("moroccan-elite-cup")).toBe(4);
+  });
+  it("covers every title since 1937, with no gaps before independence", () => {
+    expect(titles.length).toBe(59);
+    expect(Math.min(...titles.map((t) => t.year))).toBe(1940);
   });
 });
 

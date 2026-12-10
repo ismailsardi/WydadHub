@@ -7,6 +7,7 @@ export interface Competition {
   name: string;
   scope: CompetitionScope;
   order: number;
+  note?: string | null;
 }
 
 export interface Title {

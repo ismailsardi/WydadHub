@@ -19,58 +19,78 @@
       "order": 3
     },
     {
+      "slug": "moroccan-super-cup",
+      "name": "Moroccan Super Cup",
+      "scope": "DOMESTIC",
+      "order": 4,
+      "note": "Played as the Gil Cup, later renamed the Djebbari Cup."
+    },
+    {
+      "slug": "moroccan-elite-cup",
+      "name": "Moroccan Elite Cup",
+      "scope": "DOMESTIC",
+      "order": 5,
+      "note": "Originally the Léopold Sauvaire Cup, later the November 16 Cup."
+    },
+    {
       "slug": "caf-champions-league",
       "name": "CAF Champions League",
       "scope": "CONTINENTAL",
-      "order": 4
+      "order": 6
     },
     {
       "slug": "caf-cup-winners-cup",
       "name": "African Cup Winners' Cup",
       "scope": "CONTINENTAL",
-      "order": 5
+      "order": 7
     },
     {
       "slug": "caf-super-cup",
       "name": "CAF Super Cup",
       "scope": "CONTINENTAL",
-      "order": 6
+      "order": 8
     },
     {
       "slug": "afro-asian",
       "name": "Afro-Asian Club Championship",
       "scope": "INTERCONTINENTAL",
-      "order": 7
+      "order": 9
     },
     {
       "slug": "arab-champions-cup",
       "name": "Arab Club Champions Cup",
       "scope": "REGIONAL",
-      "order": 8
+      "order": 10
     },
     {
       "slug": "arab-super-cup",
       "name": "Arab Super Cup",
       "scope": "REGIONAL",
-      "order": 9
+      "order": 11
     },
     {
       "slug": "mohammed-v-cup",
       "name": "Mohammed V Cup",
       "scope": "REGIONAL",
-      "order": 10
+      "order": 12
     },
     {
       "slug": "north-african-championship",
       "name": "North African Championship",
       "scope": "REGIONAL",
-      "order": 11
+      "order": 13
     },
     {
       "slug": "north-african-cup",
       "name": "North African Cup",
       "scope": "REGIONAL",
-      "order": 12
+      "order": 14
+    },
+    {
+      "slug": "ulna-friendship-cup",
+      "name": "ULNA Friendship Cup",
+      "scope": "REGIONAL",
+      "order": 15
     }
   ],
   "titles": [
@@ -344,6 +364,91 @@
       "season": "1948–49",
       "year": 1949,
       "source": "wiki-seasons"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1939–40",
+      "year": 1940,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1945–46",
+      "year": 1946,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1947–48",
+      "year": 1948,
+      "source": "wiki-lmfa",
+      "note": "Shared with USA Casablanca"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1948–49",
+      "year": 1949,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1949–50",
+      "year": 1950,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1950–51",
+      "year": 1951,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-super-cup",
+      "season": "1951–52",
+      "year": 1952,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-elite-cup",
+      "season": "1945–46",
+      "year": 1945,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-elite-cup",
+      "season": "1948–49",
+      "year": 1948,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-elite-cup",
+      "season": "1950–51",
+      "year": 1951,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "moroccan-elite-cup",
+      "season": "1954–55",
+      "year": 1955,
+      "source": "wiki-lmfa"
+    },
+    {
+      "competition": "ulna-friendship-cup",
+      "season": "1948",
+      "year": 1948,
+      "source": "wiki-club"
+    },
+    {
+      "competition": "ulna-friendship-cup",
+      "season": "1949",
+      "year": 1949,
+      "source": "wiki-club"
+    },
+    {
+      "competition": "ulna-friendship-cup",
+      "season": "1950",
+      "year": 1950,
+      "source": "wiki-club"
     }
   ]
 }

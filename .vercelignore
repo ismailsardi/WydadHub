@@ -1,0 +1,3 @@
+# The Python ETL runs on GitHub Actions, not on Vercel.
+etl/
+docs/

@@ -1,5 +1,16 @@
 import type { Coach, CoachRecord, Competition, Player, Position, Season, Title } from "./types";
 
+/** Competitions that can be shown by name. Hidden ones still count in the overall totals. */
+export function shownCompetitions(competitions: Competition[]): Competition[] {
+  return competitions.filter((c) => !c.hidden);
+}
+
+/** Titles whose competition can be shown by name. */
+export function shownTitles(titles: Title[], competitions: Competition[]): Title[] {
+  const hidden = new Set(competitions.filter((c) => c.hidden).map((c) => c.slug));
+  return titles.filter((t) => !hidden.has(t.competition));
+}
+
 export interface TitleCount {
   competition: Competition;
   count: number;

@@ -24,6 +24,7 @@ model Competition {
   scope   CompetitionScope
   order   Int              @default(0)
   note    String?
+  hidden  Boolean          @default(false)
   titles  Title[]
 }
 

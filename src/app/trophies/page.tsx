@@ -3,7 +3,7 @@ import { DecadeBars } from "@/components/decade-bars";
 import { TrophyCase } from "@/components/trophy-case";
 import { PageHeader, Section, SourceNote } from "@/components/ui";
 import { getRepository } from "@/lib/data";
-import { countTitles, titlesByDecade } from "@/lib/stats";
+import { countTitles, shownCompetitions, titlesByDecade } from "@/lib/stats";
 import type { CompetitionScope } from "@/lib/types";
 import Link from "next/link";
 
@@ -20,13 +20,14 @@ const SCOPE_ORDER: CompetitionScope[] = ["DOMESTIC", "CONTINENTAL", "INTERCONTIN
 export default async function TrophiesPage() {
   const repo = await getRepository();
   const [competitions, titles, seasons] = await Promise.all([repo.competitions(), repo.titles(), repo.seasons()]);
-  const counts = countTitles(competitions, titles);
+  const shown = shownCompetitions(competitions);
+  const counts = countTitles(shown, titles);
   const seasonLabels = new Set(seasons.map((s) => s.label));
 
   return (
     <>
       <PageHeader eyebrow="Honours" title="Trophy room">
-        {titles.length} titles across {competitions.length} competitions, from the first Super Cup in 1940 to the third African crown in 2022.
+        {titles.length} titles across {shown.length} competitions, from the first Super Cup in 1940 to the third African crown in 2022.
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6">
         {SCOPE_ORDER.map((scope) => {

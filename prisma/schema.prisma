@@ -82,6 +82,14 @@ model ClubRecord {
   detail   String?
 }
 
+model Fact {
+  id       Int    @id @default(autoincrement())
+  slug     String @unique
+  category String
+  text     String
+  source   String // Source.key
+}
+
 model Source {
   id          Int      @id @default(autoincrement())
   key         String   @unique

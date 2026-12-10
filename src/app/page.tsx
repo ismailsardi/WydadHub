@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { DidYouKnow } from "@/components/did-you-know";
 import { PlayerCard } from "@/components/player-card";
+import { TrophyCase } from "@/components/trophy-case";
 import { PositionChart } from "@/components/position-chart";
 import { MoreLink, Section, StatTile } from "@/components/ui";
 import { getRepository } from "@/lib/data";
@@ -7,7 +9,14 @@ import { countTitles, longestTitleStreak, podiumRate } from "@/lib/stats";
 
 export default async function HomePage() {
   const repo = await getRepository();
-  const [competitions, titles, seasons, players] = await Promise.all([repo.competitions(), repo.titles(), repo.seasons(), repo.players()]);
+  const [competitions, titles, seasons, players, facts, sources] = await Promise.all([
+    repo.competitions(),
+    repo.titles(),
+    repo.seasons(),
+    repo.players(),
+    repo.facts(),
+    repo.sources(),
+  ]);
 
   const counts = countTitles(competitions, titles);
   const count = (slug: string) => counts.find((c) => c.competition.slug === slug)?.count ?? 0;
@@ -15,6 +24,9 @@ export default async function HomePage() {
   const recent = [...titles].sort((a, b) => b.year - a.year || a.competition.localeCompare(b.competition)).slice(0, 6);
   const compName = new Map(competitions.map((c) => [c.slug, c.name]));
   const legends = players.filter((p) => p.status === "LEGEND" && p.note).slice(0, 4);
+  const showcase = ["botola", "caf-champions-league", "throne-cup", "moroccan-super-cup"]
+    .map((slug) => competitions.find((c) => c.slug === slug))
+    .filter((c): c is NonNullable<typeof c> => !!c);
   const continental = titles.filter((t) => competitions.find((c) => c.slug === t.competition)?.scope === "CONTINENTAL").length;
 
   return (
@@ -43,7 +55,7 @@ export default async function HomePage() {
               Search the archive
             </button>
             <Link href="/trophies" className="focus-ring inline-flex h-12 items-center rounded-xl border border-line bg-panel px-5 font-semibold text-white transition-colors hover:border-white/25">
-              Open the trophy cabinet
+              Enter the trophy room
             </Link>
           </div>
         </div>
@@ -57,6 +69,16 @@ export default async function HomePage() {
           <StatTile value={titles.length} label="Titles since 1937" detail={`${continental} continental`} />
         </div>
 
+        <DidYouKnow facts={facts} sources={sources} />
+
+        <Section title="Trophy room" action={<MoreLink href="/trophies">All {counts.filter((c) => c.count > 0).length} trophies</MoreLink>}>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {showcase.map((c) => (
+              <TrophyCase key={c.slug} competition={c} titles={titles.filter((t) => t.competition === c.slug)} compact />
+            ))}
+          </div>
+        </Section>
+
         <Section title="Seven decades of league football" action={<MoreLink href="/seasons">All seasons</MoreLink>}>
           <PositionChart seasons={seasons} />
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -64,14 +86,13 @@ export default async function HomePage() {
               <span className="font-semibold text-white">Longest title run:</span> {streak.length} in a row, {streak.from} to {streak.to}.
             </div>
             <div className="card p-4 text-sm text-soft">
-              <span className="font-semibold text-white">Top three finishes:</span> {Math.round(podiumRate(seasons) * 100)}% of all league seasons since
-              independence.
+              <span className="font-semibold text-white">Top three finishes:</span> {Math.round(podiumRate(seasons) * 100)}% of all league seasons on record.
             </div>
           </div>
         </Section>
 
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <Section title="Latest honours" action={<MoreLink href="/trophies">Trophy cabinet</MoreLink>}>
+          <Section title="Latest honours" action={<MoreLink href="/trophies">Trophy room</MoreLink>}>
             <ol className="relative space-y-3 border-l border-line pl-6">
               {recent.map((t) => (
                 <li key={`${t.competition}-${t.season}`} className="relative">

@@ -11,6 +11,7 @@ const KIND_STYLE: Record<SearchItem["kind"], string> = {
   Season: "bg-white/10 text-soft",
   Trophy: "bg-gold/15 text-gold",
   Coach: "bg-white/10 text-soft",
+  Fact: "bg-gold/10 text-gold",
   Page: "bg-white/5 text-muted",
 };
 

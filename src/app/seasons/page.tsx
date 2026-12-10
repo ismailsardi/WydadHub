@@ -25,7 +25,7 @@ export default async function SeasonsPage() {
   return (
     <>
       <PageHeader eyebrow="League history" title="Seasons">
-        {seasons.length} league seasons since independence. {titlesWon} titles, {Math.round(podiumRate(seasons) * 100)}% top-three finishes, and a best
+        {seasons.length} league seasons on record, from 1956–57 to today. {titlesWon} titles, {Math.round(podiumRate(seasons) * 100)}% top-three finishes, and a best
         run of {streak.length} titles in a row ({streak.from} to {streak.to}).
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-14 px-4 pt-10 sm:px-6">

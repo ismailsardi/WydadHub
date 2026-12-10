@@ -20,11 +20,12 @@ Wydad is one of the most decorated clubs in Africa, but its history is scattered
 
 ## Features
 
-- **Trophy cabinet:** all 59 titles since the club was founded in 1937, across 15 competitions, with pre- and post-independence honours counted the same. Includes a titles-per-decade chart.
+- **Trophy room:** all 59 titles since the club was founded in 1937, across 15 competitions, all counted the same way. Shown as a trophy room with an original icon for each cup, plus a titles-per-decade chart.
 - **Seasons:** league finish for all 69 seasons since 1956–57, as an interactive line chart and a decade-by-decade heat grid. Each season has its own page with trophies won and the coach in charge.
 - **Squad & legends:** the numbered first team grouped by position, filterable by position, name or shirt number, plus a page per player.
 - **Coaches:** every head coach since 1939 on a shared timeline, with derived stats like most spells in charge.
 - **Records:** club records for seasons, results and players.
+- **Did you know?:** 30 facts about the club, each linked to its source. A rotating card on the home page and a full page at `/facts`.
 - **Instant search:** `Ctrl K` (or `/`) opens a command palette with fuzzy search over players, seasons, trophies, coaches and pages. Fully keyboard-navigable.
 - **Built for phones first,** with accessible charts (tooltips, plus a table view), skip links, focus rings and reduced-motion support.
 
@@ -117,6 +118,6 @@ etl/                Python pipeline + fixture-based tests
 
 ## Data and disclaimer
 
-Data comes from Wikipedia ([club article](https://en.wikipedia.org/wiki/Wydad_AC), [list of seasons](https://en.wikipedia.org/wiki/List_of_Wydad_AC_seasons)) and the club's [honours page](https://www.wydadac.ma/en/honors-and-trophies). WydadHub is an independent fan project and isn't affiliated with Wydad Athletic Club. It doesn't use the club crest or any copyrighted photos.
+Data comes from Wikipedia ([club article](https://en.wikipedia.org/wiki/Wydad_AC), [list of seasons](https://en.wikipedia.org/wiki/List_of_Wydad_AC_seasons)) and the club's [honours page](https://www.wydadac.ma/en/honors-and-trophies). WydadHub is an unofficial fan project and isn't affiliated with Wydad Athletic Club. It doesn't use the club crest or any copyrighted photos.
 
 Code is MIT licensed.

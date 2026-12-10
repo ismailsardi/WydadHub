@@ -49,6 +49,13 @@ export interface ClubRecord {
   detail?: string | null;
 }
 
+export interface Fact {
+  slug: string;
+  category: string;
+  text: string;
+  source: string; // Source.key
+}
+
 export interface Source {
   key: string;
   title: string;
@@ -64,5 +71,6 @@ export interface Repository {
   players(): Promise<Player[]>;
   coaches(): Promise<Coach[]>;
   records(): Promise<ClubRecord[]>;
+  facts(): Promise<Fact[]>;
   sources(): Promise<Source[]>;
 }

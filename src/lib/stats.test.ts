@@ -3,6 +3,9 @@ import honours from "../../data/honours.json";
 import seasonsFile from "../../data/seasons.json";
 import coachesFile from "../../data/coaches.json";
 import playersFile from "../../data/players.json";
+import factsFile from "../../data/facts.json";
+import sourcesFile from "../../data/sources.json";
+import { TROPHY_SHAPE } from "../components/trophy-icons";
 import type { Coach, Competition, Player, Season, Title } from "./types";
 import {
   coachesForSeason,
@@ -59,7 +62,7 @@ describe("countTitles", () => {
     expect(by("moroccan-super-cup")).toBe(7);
     expect(by("moroccan-elite-cup")).toBe(4);
   });
-  it("covers every title since 1937, with no gaps before independence", () => {
+  it("covers every title since 1937, from the 1940s onward", () => {
     expect(titles.length).toBe(59);
     expect(Math.min(...titles.map((t) => t.year))).toBe(1940);
   });
@@ -74,6 +77,14 @@ describe("data consistency", () => {
   it("every title points to a known competition", () => {
     const slugs = new Set(competitions.map((c) => c.slug));
     expect(titles.every((t) => slugs.has(t.competition))).toBe(true);
+  });
+  it("every fact cites a known source", () => {
+    const keys = new Set(sourcesFile.map((s) => s.key));
+    expect(factsFile.facts.every((f) => keys.has(f.source))).toBe(true);
+    expect(new Set(factsFile.facts.map((f) => f.slug)).size).toBe(factsFile.facts.length);
+  });
+  it("every competition has a trophy icon", () => {
+    expect(competitions.every((c) => c.slug in TROPHY_SHAPE)).toBe(true);
   });
   it("player slugs are unique", () => {
     expect(new Set(players.map((p) => p.slug)).size).toBe(players.length);

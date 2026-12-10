@@ -1,6 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
-import type { Repository } from "../types";
+import type { CoachRecord, Repository } from "../types";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
@@ -28,7 +28,11 @@ export const prismaRepository: Repository = {
       ...p,
       position: p.position as "GK" | "DF" | "MF" | "FW" | null,
     })),
-  coaches: () => client().coach.findMany({ orderBy: { firstYear: "asc" } }),
+  coaches: async () =>
+    (await client().coach.findMany({ orderBy: { firstYear: "asc" } })).map((c) => ({
+      ...c,
+      records: (c.records as CoachRecord[] | null) ?? null,
+    })),
   records: () => client().clubRecord.findMany({ orderBy: { id: "asc" } }),
   lineups: async () =>
     (await client().lineup.findMany({ orderBy: { date: "asc" } })).map((l) => ({

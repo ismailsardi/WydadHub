@@ -39,11 +39,23 @@ export interface Player {
   sourceUrl?: string | null;
 }
 
+export interface CoachRecord {
+  from: string; // "2021-08-10", "2019-07" or "2017": as precise as the source
+  to: string;
+  played?: number;
+  won?: number;
+  drawn?: number;
+  lost?: number;
+}
+
 export interface Coach {
   slug: string;
   name: string;
   spells: string;
   firstYear: number;
+  records?: CoachRecord[] | null;
+  sourceTitle?: string | null;
+  sourceUrl?: string | null;
 }
 
 export interface ClubRecord {

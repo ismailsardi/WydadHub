@@ -1,7 +1,8 @@
 import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
+import { campaignSlug, continental, outcomeOf } from "./continental";
 import { ordinal, seasonSlug } from "./stats";
 
-export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Page";
+export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Africa" | "Page";
 
 export interface SearchItem {
   kind: SearchKind;
@@ -16,6 +17,7 @@ const PAGES: SearchItem[] = [
   { kind: "Page", title: "Seasons", subtitle: "League finish for every season since 1956", href: "/seasons" },
   { kind: "Page", title: "Squad", subtitle: "Current first team and club legends", href: "/players", keywords: "players roster" },
   { kind: "Page", title: "Coaches", subtitle: "Every head coach since 1939", href: "/coaches", keywords: "managers" },
+  { kind: "Page", title: "Continental journey", subtitle: "Every African and world club campaign, round by round", href: "/continental", keywords: "caf champions league africa away trips map club world cup" },
   { kind: "Page", title: "Rivalries", subtitle: "Head-to-head with Raja and AS FAR", href: "/rivalries", keywords: "derby classico clasico head to head h2h" },
   { kind: "Page", title: "Casablanca derby", subtitle: "Every Wydad vs Raja result since 1957", href: "/rivalries/raja", keywords: "raja derby rca wac" },
   { kind: "Page", title: "Moroccan Classico", subtitle: "Every Wydad vs AS FAR result since 1958", href: "/rivalries/far", keywords: "far rabat classico clasico army" },
@@ -61,6 +63,13 @@ export function buildSearchIndex(input: {
       title: c.name,
       subtitle: `Head coach · ${c.spells}`,
       href: `/coaches#${c.slug}`,
+    })),
+    ...continental.campaigns.map<SearchItem>((c) => ({
+      kind: "Africa",
+      title: `${c.season} ${c.name}`,
+      subtitle: outcomeOf(c).label,
+      href: `/continental/${campaignSlug(c)}`,
+      keywords: [...new Set(c.ties.map((t) => t.opponent))].join(" "),
     })),
     ...(input.facts ?? []).map<SearchItem>((f) => ({
       kind: "Fact",

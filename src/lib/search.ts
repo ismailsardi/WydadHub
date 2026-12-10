@@ -1,6 +1,6 @@
 import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
 import { campaignSlug, continental, outcomeOf } from "./continental";
-import { ordinal, seasonSlug } from "./stats";
+import { ordinal, seasonSlug, shownTitles } from "./stats";
 
 export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Africa" | "Page";
 
@@ -49,7 +49,7 @@ export function buildSearchIndex(input: {
       subtitle: s.leaguePosition === 1 ? "League champions" : s.leaguePosition ? `Finished ${ordinal(s.leaguePosition)}` : "",
       href: `/seasons/${seasonSlug(s.label)}`,
     })),
-    ...input.titles.map<SearchItem>((t) => ({
+    ...shownTitles(input.titles, input.competitions).map<SearchItem>((t) => ({
       kind: "Trophy",
       title: `${compName.get(t.competition) ?? t.competition} ${t.season}`,
       subtitle: t.note ?? "Winners",

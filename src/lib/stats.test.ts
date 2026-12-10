@@ -11,6 +11,8 @@ import type { Coach, Competition, Player, Season, Title } from "./types";
 import {
   coachesForSeason,
   countTitles,
+  shownCompetitions,
+  shownTitles,
   groupByPosition,
   labelFromSlug,
   longestTitleStreak,
@@ -101,8 +103,15 @@ describe("data consistency", () => {
       expect(p.sourceUrl, p.name).toMatch(/^https:\/\//);
     }
   });
-  it("every competition has a trophy icon", () => {
-    expect(competitions.every((c) => c.slug in TROPHY_SHAPE)).toBe(true);
+  it("every shown competition has a trophy icon", () => {
+    expect(shownCompetitions(competitions).every((c) => c.slug in TROPHY_SHAPE)).toBe(true);
+  });
+  it("hidden competitions still count in the total but are never shown", () => {
+    const hidden = competitions.filter((c) => c.hidden).map((c) => c.slug);
+    expect(hidden).toEqual(["independence-cup"]);
+    expect(titles.length).toBe(59);
+    expect(shownTitles(titles, competitions).length).toBe(58);
+    expect(shownCompetitions(competitions).some((c) => c.hidden)).toBe(false);
   });
   it("player slugs are unique", () => {
     expect(new Set(players.map((p) => p.slug)).size).toBe(players.length);

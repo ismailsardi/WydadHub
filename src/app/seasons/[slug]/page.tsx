@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { LineupList } from "@/components/lineup-list";
 import { Badge, PageHeader, Section } from "@/components/ui";
 import { getRepository } from "@/lib/data";
-import { coachesForSeason, labelFromSlug, ordinal, seasonSlug, titlesInSeason } from "@/lib/stats";
+import { coachesForSeason, labelFromSlug, ordinal, seasonSlug, shownTitles, titlesInSeason } from "@/lib/stats";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +35,7 @@ export default async function SeasonPage({ params }: Props) {
   const season = sorted[idx];
   const prev = sorted[idx - 1];
   const next = sorted[idx + 1];
-  const won = titlesInSeason(titles, label);
+  const won = titlesInSeason(shownTitles(titles, competitions), label);
   const compName = new Map(competitions.map((c) => [c.slug, c.name]));
   const inCharge = coachesForSeason(coaches, season.startYear);
   const pos = season.leaguePosition;

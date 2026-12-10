@@ -11,6 +11,7 @@ import playersFile from "../data/players.json";
 import coachesFile from "../data/coaches.json";
 import recordsFile from "../data/records.json";
 import sourcesFile from "../data/sources.json";
+import factsFile from "../data/facts.json";
 import type { CompetitionScope, PlayerStatus } from "../src/generated/prisma/enums";
 
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
@@ -24,6 +25,7 @@ async function main() {
     await tx.coach.deleteMany();
     await tx.clubRecord.deleteMany();
     await tx.source.deleteMany();
+    await tx.fact.deleteMany();
 
     const compIds = new Map<string, number>();
     for (const c of honours.competitions) {
@@ -61,6 +63,7 @@ async function main() {
     });
     await tx.coach.createMany({ data: coachesFile.coaches });
     await tx.clubRecord.createMany({ data: recordsFile.records });
+    await tx.fact.createMany({ data: factsFile.facts });
     await tx.source.createMany({ data: sourcesFile.map((s) => ({ ...s, retrievedAt: new Date(s.retrievedAt) })) });
   });
 

@@ -35,7 +35,7 @@ export default async function AboutPage() {
         </Section>
         <Section title="Disclaimer">
           <p className="text-soft">
-            WydadHub is an independent fan project and isn’t affiliated with or endorsed by Wydad Athletic Club. It deliberately doesn’t use the club’s
+            WydadHub is an unofficial fan project and isn’t affiliated with or endorsed by Wydad Athletic Club. It deliberately doesn’t use the club’s
             crest or any copyrighted photography. Spotted a mistake? Open an issue on GitHub.
           </p>
         </Section>

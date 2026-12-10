@@ -1,0 +1,184 @@
+{
+  "facts": [
+    {
+      "slug": "founded",
+      "category": "club",
+      "text": "Wydad was founded on 8 May 1937 in Casablanca.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "stadium",
+      "category": "club",
+      "text": "Home matches are played at the Stade Mohammed V, which holds 45,891 people.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "nicknames",
+      "category": "club",
+      "text": "Fans call the club “The Red Castle”, “Club of the Nation” and “Dean of clubs”.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "colours",
+      "category": "club",
+      "text": "Wydad has worn red at home since it was founded.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "league-record",
+      "category": "titles",
+      "text": "Wydad has won the Moroccan league 22 times.",
+      "source": "club-honours"
+    },
+    {
+      "slug": "total",
+      "category": "titles",
+      "text": "Counting every competition, the club has won 59 titles since 1937.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "first-title",
+      "category": "titles",
+      "text": "The first title in the trophy room is the 1939–40 Super Cup, won when the club was barely three years old.",
+      "source": "wiki-lmfa"
+    },
+    {
+      "slug": "super-cup-run",
+      "category": "titles",
+      "text": "Wydad won the Moroccan Super Cup five seasons in a row, from 1947–48 to 1951–52.",
+      "source": "wiki-lmfa"
+    },
+    {
+      "slug": "1940s",
+      "category": "titles",
+      "text": "The 1940s are the club’s best decade on record, with 13 titles.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "first-caf",
+      "category": "titles",
+      "text": "Wydad first became champions of Africa on 13 December 1992.",
+      "source": "club-honours"
+    },
+    {
+      "slug": "second-caf",
+      "category": "titles",
+      "text": "The second African crown came on 4 November 2017.",
+      "source": "club-honours"
+    },
+    {
+      "slug": "third-caf",
+      "category": "titles",
+      "text": "The third star arrived on 30 May 2022.",
+      "source": "club-honours"
+    },
+    {
+      "slug": "throne-cups",
+      "category": "titles",
+      "text": "Wydad has lifted the Throne Cup 9 times, the last in 2001.",
+      "source": "wiki-seasons"
+    },
+    {
+      "slug": "afro-asian",
+      "category": "titles",
+      "text": "In 1993 Wydad won the Afro-Asian Club Championship, the club’s only intercontinental title.",
+      "source": "wiki-seasons"
+    },
+    {
+      "slug": "three-in-a-row",
+      "category": "league",
+      "text": "The longest run of league titles is three in a row: 1975–76, 1976–77 and 1977–78.",
+      "source": "wiki-seasons"
+    },
+    {
+      "slug": "doubles",
+      "category": "league",
+      "text": "Wydad has won the league and the CAF Champions League in the same season twice: 2016–17 and 2021–22.",
+      "source": "wiki-seasons"
+    },
+    {
+      "slug": "1985-86",
+      "category": "league",
+      "text": "The 1985–86 team set club records for wins (23), points (93) and goals (58) in a league season.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "defence",
+      "category": "league",
+      "text": "In 2002–03 Wydad conceded only 8 league goals all season.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "streak",
+      "category": "league",
+      "text": "The club record for consecutive league wins is 9, set in 1990–91.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "podium",
+      "category": "league",
+      "text": "Wydad has finished in the top three in more than half of all league seasons on record.",
+      "source": "wiki-seasons"
+    },
+    {
+      "slug": "biggest-win",
+      "category": "results",
+      "text": "The biggest league win in club history is 10–0 against Fédala SC in 1942–43.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "caf-win",
+      "category": "results",
+      "text": "The biggest win in an African competition is 6–0 against Rivers United in 2022–23.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "cwc-2025",
+      "category": "results",
+      "text": "At the 2025 FIFA Club World Cup in the United States, Wydad shared a group with Manchester City, Juventus and Al Ain.",
+      "source": "ahram-cwc"
+    },
+    {
+      "slug": "most-titles",
+      "category": "people",
+      "text": "Hassan Benabicha, Mustapha Achab and Rachid Daoudi each won 11 titles with Wydad, the club record.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "saber",
+      "category": "people",
+      "text": "Abdelkhalek Saber scored 4 goals in Throne Cup finals, more than any other Wydad player.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "nader",
+      "category": "people",
+      "text": "Hassan Nader was the league’s top scorer three times, a shared record.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "jego",
+      "category": "people",
+      "text": "Père Jégo, the club’s first head coach, led the team from 1939 to 1956 with one short break.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "badou-zaki",
+      "category": "people",
+      "text": "Badou Zaki had four separate spells as head coach between 1995 and 2013.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "regragui",
+      "category": "people",
+      "text": "Walid Regragui coached the team to the 2021–22 league and Champions League double.",
+      "source": "wiki-club"
+    },
+    {
+      "slug": "coaches",
+      "category": "people",
+      "text": "49 head coaches have led Wydad since 1939.",
+      "source": "wiki-club"
+    }
+  ]
+}

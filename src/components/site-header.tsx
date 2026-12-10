@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SearchIcon } from "./command-palette";
+import { LogoMark } from "./logo";
 
 const NAV = [
   { href: "/trophies", label: "Trophies" },
@@ -11,14 +12,13 @@ const NAV = [
   { href: "/players", label: "Squad" },
   { href: "/coaches", label: "Coaches" },
   { href: "/records", label: "Records" },
+  { href: "/facts", label: "Did you know?" },
 ];
 
 export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="stripes grid h-8 w-8 place-items-center rounded-lg ring-1 ring-white/15" aria-hidden="true">
-        <span className="font-display text-sm font-bold leading-none">W</span>
-      </span>
+      <LogoMark className="h-9 w-9 rounded-[10px] ring-1 ring-white/15" />
       <span className="font-display text-xl font-semibold uppercase tracking-wide">
         Wydad<span className="text-red-wac">Hub</span>
       </span>

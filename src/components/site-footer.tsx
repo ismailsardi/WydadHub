@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div>
           <Wordmark />
           <p className="mt-3 max-w-md text-sm text-muted">
-            An independent, fan-made knowledge base about Wydad Athletic Club. Not affiliated with the club. Data comes from public
+            An unofficial, fan-made knowledge base about Wydad Athletic Club. Not affiliated with the club. Data comes from public
             sources, each one credited on the <Link href="/about" className="underline decoration-line underline-offset-4 hover:text-soft">about page</Link>.
           </p>
         </div>
@@ -19,6 +19,7 @@ export function SiteFooter() {
           <Link href="/seasons" className="hover:text-white">Seasons</Link>
           <Link href="/coaches" className="hover:text-white">Coaches</Link>
           <Link href="/records" className="hover:text-white">Records</Link>
+          <Link href="/facts" className="hover:text-white">Did you know?</Link>
           <a href="https://github.com/ismailsardi/WydadHub" className="hover:text-white">GitHub</a>
         </nav>
       </div>

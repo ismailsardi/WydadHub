@@ -16,14 +16,15 @@ export const viewport: Viewport = { themeColor: "#0b0b0d" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const repo = await getRepository();
-  const [players, seasons, titles, competitions, coaches] = await Promise.all([
+  const [players, seasons, titles, competitions, coaches, facts] = await Promise.all([
     repo.players(),
     repo.seasons(),
     repo.titles(),
     repo.competitions(),
     repo.coaches(),
+    repo.facts(),
   ]);
-  const searchItems = buildSearchIndex({ players, seasons, titles, competitions, coaches });
+  const searchItems = buildSearchIndex({ players, seasons, titles, competitions, coaches, facts });
 
   return (
     <html lang="en">

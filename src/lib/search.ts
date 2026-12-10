@@ -1,7 +1,7 @@
-import type { Coach, Competition, Player, Season, Title } from "./types";
+import type { Coach, Competition, Fact, Player, Season, Title } from "./types";
 import { ordinal, seasonSlug } from "./stats";
 
-export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Page";
+export type SearchKind = "Player" | "Legend" | "Season" | "Trophy" | "Coach" | "Fact" | "Page";
 
 export interface SearchItem {
   kind: SearchKind;
@@ -12,11 +12,12 @@ export interface SearchItem {
 }
 
 const PAGES: SearchItem[] = [
-  { kind: "Page", title: "Trophy cabinet", subtitle: "Every title, by competition", href: "/trophies", keywords: "honours titles palmares" },
+  { kind: "Page", title: "Trophy room", subtitle: "Every title since 1937, by competition", href: "/trophies", keywords: "honours titles palmares trophies cabinet" },
   { kind: "Page", title: "Seasons", subtitle: "League finish for every season since 1956", href: "/seasons" },
   { kind: "Page", title: "Squad", subtitle: "Current first team and club legends", href: "/players", keywords: "players roster" },
   { kind: "Page", title: "Coaches", subtitle: "Every head coach since 1939", href: "/coaches", keywords: "managers" },
   { kind: "Page", title: "Records", subtitle: "Club records and milestones", href: "/records" },
+  { kind: "Page", title: "Did you know?", subtitle: "Facts about the club, with sources", href: "/facts", keywords: "trivia facts" },
   { kind: "Page", title: "About the data", subtitle: "Sources and methodology", href: "/about", keywords: "sources" },
 ];
 
@@ -26,6 +27,7 @@ export function buildSearchIndex(input: {
   titles: Title[];
   competitions: Competition[];
   coaches: Coach[];
+  facts?: Fact[];
 }): SearchItem[] {
   const compName = new Map(input.competitions.map((c) => [c.slug, c.name]));
   return [
@@ -56,6 +58,12 @@ export function buildSearchIndex(input: {
       title: c.name,
       subtitle: `Head coach · ${c.spells}`,
       href: `/coaches#${c.slug}`,
+    })),
+    ...(input.facts ?? []).map<SearchItem>((f) => ({
+      kind: "Fact",
+      title: f.text,
+      subtitle: "Did you know?",
+      href: `/facts#${f.slug}`,
     })),
   ];
 }

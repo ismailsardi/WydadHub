@@ -1,0 +1,1797 @@
+{
+ "sources": {
+  "main": "https://en.wikipedia.org/wiki/Wydad_AC_in_international_football",
+  "espn-safi": "https://global.espn.com/football/match/_/gameId/401861664/wydad-ac-olympic-safi"
+ },
+ "clubs": {
+  "AC Léopards": {
+   "city": "Dolisie",
+   "country": "CGO",
+   "lat": -4.2,
+   "lng": 12.67
+  },
+  "AFAD Djékanou": {
+   "city": "Abidjan",
+   "country": "CIV",
+   "lat": 5.36,
+   "lng": -4.01
+  },
+  "AS Douanes (Niger)": {
+   "city": "Niamey",
+   "country": "NIG",
+   "lat": 13.51,
+   "lng": 2.11
+  },
+  "AS Douanes (Togo)": {
+   "city": "Lomé",
+   "country": "TOG",
+   "lat": 6.13,
+   "lng": 1.22
+  },
+  "AS Sogara": {
+   "city": "Port-Gentil",
+   "country": "GAB",
+   "lat": -0.72,
+   "lng": 8.78
+  },
+  "AS Togo-Port": {
+   "city": "Lomé",
+   "country": "TOG",
+   "lat": 6.13,
+   "lng": 1.22
+  },
+  "ASC Diaraf": {
+   "city": "Dakar",
+   "country": "SEN",
+   "lat": 14.72,
+   "lng": -17.47
+  },
+  "ASC Mauritel Mobile": {
+   "city": "Nouakchott",
+   "country": "MTN",
+   "lat": 18.09,
+   "lng": -15.98
+  },
+  "ASC Nasr": {
+   "city": "Nouakchott",
+   "country": "MTN",
+   "lat": 18.09,
+   "lng": -15.98
+  },
+  "ASC Ndiambour": {
+   "city": "Louga",
+   "country": "SEN",
+   "lat": 15.62,
+   "lng": -16.22
+  },
+  "ASC Police": {
+   "city": "Nouakchott",
+   "country": "MTN",
+   "lat": 18.09,
+   "lng": -15.98
+  },
+  "ASC SONACOS": {
+   "city": "Diourbel",
+   "country": "SEN",
+   "lat": 14.66,
+   "lng": -16.23
+  },
+  "ASEC Mimosas": {
+   "city": "Abidjan",
+   "country": "CIV",
+   "lat": 5.36,
+   "lng": -4.01
+  },
+  "ASEC Ndiambour": {
+   "city": "Louga",
+   "country": "SEN",
+   "lat": 15.62,
+   "lng": -16.22
+  },
+  "Aduana Stars": {
+   "city": "Dormaa Ahenkro",
+   "country": "GHA",
+   "lat": 7.28,
+   "lng": -2.88
+  },
+  "Africa Sports": {
+   "city": "Abidjan",
+   "country": "CIV",
+   "lat": 5.36,
+   "lng": -4.01
+  },
+  "Al Ahly": {
+   "city": "Cairo",
+   "country": "EGY",
+   "lat": 30.04,
+   "lng": 31.24
+  },
+  "Al Ain": {
+   "city": "Al Ain",
+   "country": "UAE"
+  },
+  "Al Hilal": {
+   "city": "Riyadh",
+   "country": "KSA"
+  },
+  "Al-Ahly Benghazi": {
+   "city": "Benghazi",
+   "country": "LBY",
+   "lat": 32.12,
+   "lng": 20.07
+  },
+  "Al-Hilal": {
+   "city": "Omdurman",
+   "country": "SDN",
+   "lat": 15.64,
+   "lng": 32.48
+  },
+  "Al-Hilal Benghazi": {
+   "city": "Benghazi",
+   "country": "LBY",
+   "lat": 32.12,
+   "lng": 20.07
+  },
+  "Alliance Bouaké": {
+   "city": "Bouaké",
+   "country": "CIV",
+   "lat": 7.69,
+   "lng": -5.03
+  },
+  "Asante Kotoko": {
+   "city": "Kumasi",
+   "country": "GHA",
+   "lat": 6.69,
+   "lng": -1.62
+  },
+  "Azam": {
+   "city": "Dar es Salaam",
+   "country": "TAN",
+   "lat": -6.79,
+   "lng": 39.21
+  },
+  "CF Mounana": {
+   "city": "Mounana",
+   "country": "GAB",
+   "lat": -1.41,
+   "lng": 13.16
+  },
+  "CNaPS Sport": {
+   "city": "Miarinarivo",
+   "country": "MAD",
+   "lat": -18.96,
+   "lng": 46.9
+  },
+  "CR Belouizdad": {
+   "city": "Algiers",
+   "country": "ALG",
+   "lat": 36.75,
+   "lng": 3.06
+  },
+  "Canon Yaoundé": {
+   "city": "Yaoundé",
+   "country": "CMR",
+   "lat": 3.85,
+   "lng": 11.5
+  },
+  "Cape Coast Dwarfs": {
+   "city": "Cape Coast",
+   "country": "GHA",
+   "lat": 5.11,
+   "lng": -1.25
+  },
+  "Club Africain": {
+   "city": "Tunis",
+   "country": "TUN",
+   "lat": 36.81,
+   "lng": 10.18
+  },
+  "Costa do Sol": {
+   "city": "Maputo",
+   "country": "MOZ",
+   "lat": -25.97,
+   "lng": 32.57
+  },
+  "Coton Sport": {
+   "city": "Garoua",
+   "country": "CMR",
+   "lat": 9.3,
+   "lng": 13.4
+  },
+  "Djoliba": {
+   "city": "Bamako",
+   "country": "MLI",
+   "lat": 12.64,
+   "lng": -8.0
+  },
+  "ES Sétif": {
+   "city": "Sétif",
+   "country": "ALG",
+   "lat": 36.19,
+   "lng": 5.41
+  },
+  "Enyimba": {
+   "city": "Aba",
+   "country": "NGA",
+   "lat": 5.11,
+   "lng": 7.37
+  },
+  "Espérance de Tunis": {
+   "city": "Tunis",
+   "country": "TUN",
+   "lat": 36.81,
+   "lng": 10.18
+  },
+  "FC Nouadhibou": {
+   "city": "Nouadhibou",
+   "country": "MTN",
+   "lat": 20.94,
+   "lng": -17.04
+  },
+  "Hafia": {
+   "city": "Conakry",
+   "country": "GUI",
+   "lat": 9.64,
+   "lng": -13.58
+  },
+  "Hearts of Oak": {
+   "city": "Accra",
+   "country": "GHA",
+   "lat": 5.6,
+   "lng": -0.19
+  },
+  "Horoya AC": {
+   "city": "Conakry",
+   "country": "GUI",
+   "lat": 9.64,
+   "lng": -13.58
+  },
+  "Invincible Eleven": {
+   "city": "Monrovia",
+   "country": "LBR",
+   "lat": 6.3,
+   "lng": -10.8
+  },
+  "Ismaily": {
+   "city": "Ismailia",
+   "country": "EGY",
+   "lat": 30.6,
+   "lng": 32.27
+  },
+  "JS Kabylie": {
+   "city": "Tizi Ouzou",
+   "country": "ALG",
+   "lat": 36.71,
+   "lng": 4.05
+  },
+  "Julius Berger": {
+   "city": "Lagos",
+   "country": "NGA",
+   "lat": 6.52,
+   "lng": 3.38
+  },
+  "Juventus": {
+   "city": "Turin",
+   "country": "ITA"
+  },
+  "Jwaneng Galaxy": {
+   "city": "Jwaneng",
+   "country": "BOT",
+   "lat": -24.6,
+   "lng": 24.73
+  },
+  "Kaizer Chiefs": {
+   "city": "Johannesburg",
+   "country": "RSA",
+   "lat": -26.2,
+   "lng": 28.05
+  },
+  "Kano Pillars": {
+   "city": "Kano",
+   "country": "NGA",
+   "lat": 12.0,
+   "lng": 8.52
+  },
+  "Liga Muçulmana": {
+   "city": "Maputo",
+   "country": "MOZ",
+   "lat": -25.97,
+   "lng": 32.57
+  },
+  "Lobi Stars": {
+   "city": "Makurdi",
+   "country": "NGA",
+   "lat": 7.73,
+   "lng": 8.54
+  },
+  "MC Alger": {
+   "city": "Algiers",
+   "country": "ALG",
+   "lat": 36.75,
+   "lng": 3.06
+  },
+  "Mamelodi Sundowns": {
+   "city": "Pretoria",
+   "country": "RSA",
+   "lat": -25.75,
+   "lng": 28.19
+  },
+  "Manchester City": {
+   "city": "Manchester",
+   "country": "ENG"
+  },
+  "Maniema Union": {
+   "city": "Kindu",
+   "country": "COD",
+   "lat": -2.95,
+   "lng": 25.92
+  },
+  "Nairobi United": {
+   "city": "Nairobi",
+   "country": "KEN",
+   "lat": -1.29,
+   "lng": 36.82
+  },
+  "Nkana Red Devils": {
+   "city": "Kitwe",
+   "country": "ZAM",
+   "lat": -12.8,
+   "lng": 28.21
+  },
+  "Olympic Safi": {
+   "city": "Safi",
+   "country": "MAR",
+   "lat": 32.3,
+   "lng": -9.24
+  },
+  "PAS Tehran": {
+   "city": "Tehran",
+   "country": "IRN",
+   "lat": 35.69,
+   "lng": 51.39
+  },
+  "Pachuca": {
+   "city": "Pachuca",
+   "country": "MEX"
+  },
+  "Petro de Luanda": {
+   "city": "Luanda",
+   "country": "ANG",
+   "lat": -8.84,
+   "lng": 13.23
+  },
+  "Power Dynamos": {
+   "city": "Kitwe",
+   "country": "ZAM",
+   "lat": -12.8,
+   "lng": 28.21
+  },
+  "RS Berkane": {
+   "city": "Berkane",
+   "country": "MAR"
+  },
+  "Real Bamako": {
+   "city": "Bamako",
+   "country": "MLI",
+   "lat": 12.64,
+   "lng": -8.0
+  },
+  "Rivers United": {
+   "city": "Port Harcourt",
+   "country": "NGA",
+   "lat": 4.82,
+   "lng": 7.03
+  },
+  "Sagrada Esperança": {
+   "city": "Dundo",
+   "country": "ANG",
+   "lat": -7.38,
+   "lng": 20.83
+  },
+  "Sahel SC": {
+   "city": "Niamey",
+   "country": "NIG",
+   "lat": 13.51,
+   "lng": 2.11
+  },
+  "Saint Anthony": {
+   "city": null,
+   "country": "LBR"
+  },
+  "Semassi": {
+   "city": "Sokodé",
+   "country": "TOG",
+   "lat": 8.98,
+   "lng": 1.13
+  },
+  "Simba": {
+   "city": "Dar es Salaam",
+   "country": "TAN",
+   "lat": -6.79,
+   "lng": 39.21
+  },
+  "Stade Malien": {
+   "city": "Bamako",
+   "country": "MLI",
+   "lat": 12.64,
+   "lng": -8.0
+  },
+  "Stationery Stores": {
+   "city": "Lagos",
+   "country": "NGA",
+   "lat": 6.52,
+   "lng": 3.38
+  },
+  "Stella Club d'Adjamé": {
+   "city": "Abidjan",
+   "country": "CIV",
+   "lat": 5.36,
+   "lng": -4.01
+  },
+  "TP Mazembe": {
+   "city": "Lubumbashi",
+   "country": "COD",
+   "lat": -11.66,
+   "lng": 27.48
+  },
+  "USM Alger": {
+   "city": "Algiers",
+   "country": "ALG",
+   "lat": 36.75,
+   "lng": 3.06
+  },
+  "Union Douala": {
+   "city": "Douala",
+   "country": "CMR",
+   "lat": 4.05,
+   "lng": 9.77
+  },
+  "Urawa Red Diamonds": {
+   "city": "Saitama",
+   "country": "JPN"
+  },
+  "Vita Club": {
+   "city": "Kinshasa",
+   "country": "COD",
+   "lat": -4.32,
+   "lng": 15.31
+  },
+  "Williamsville AC": {
+   "city": "Abidjan",
+   "country": "CIV",
+   "lat": 5.36,
+   "lng": -4.01
+  },
+  "ZESCO United": {
+   "city": "Ndola",
+   "country": "ZAM",
+   "lat": -12.97,
+   "lng": 28.64
+  },
+  "Zamalek": {
+   "city": "Cairo",
+   "country": "EGY",
+   "lat": 30.04,
+   "lng": 31.24
+  },
+  "Zanaco": {
+   "city": "Lusaka",
+   "country": "ZAM",
+   "lat": -15.39,
+   "lng": 28.32
+  },
+  "Étoile Filante": {
+   "city": "Ouagadougou",
+   "country": "BFA",
+   "lat": 12.37,
+   "lng": -1.53
+  },
+  "Étoile du Sahel": {
+   "city": "Sousse",
+   "country": "TUN",
+   "lat": 35.83,
+   "lng": 10.64
+  }
+ },
+ "campaigns": [
+  {
+   "season": "1987",
+   "competition": "champions-league",
+   "name": "African Cup of Champions Clubs",
+   "source": "https://www.rsssf.org/tablesa/afcup87.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "ASC Police",
+     "home": "3–1",
+     "agg": "3–1",
+     "note": "ASC Police were disqualified after the first leg because their federation did not pay the entry fee, so the second leg was not played.",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Asante Kotoko",
+     "home": "1–1",
+     "away": "0–2",
+     "agg": "1–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "1991",
+   "competition": "champions-league",
+   "name": "African Cup of Champions Clubs",
+   "source": "https://www.rsssf.org/tablesa/afcup91.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Sahel SC",
+     "home": "3–1",
+     "away": "0–0",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "JS Kabylie",
+     "home": "3–0",
+     "away": "0–1",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Club Africain",
+     "home": "1–0",
+     "away": "0–2",
+     "agg": "1–2",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "1992",
+   "competition": "champions-league",
+   "name": "African Cup of Champions Clubs",
+   "source": "https://www.rsssf.org/tablesa/afcup92.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Real Bamako",
+     "home": "2–0",
+     "away": "1–2",
+     "agg": "3–2",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Julius Berger",
+     "home": "2–1",
+     "away": "0–0",
+     "agg": "2–1",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Nkana Red Devils",
+     "home": "3–1",
+     "away": "1–2",
+     "agg": "4–3",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "ASEC Mimosas",
+     "home": "2–0",
+     "away": "1–3",
+     "agg": "3–3 (a)",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Al-Hilal",
+     "home": "2–0",
+     "away": "0–0",
+     "agg": "2–0",
+     "through": true
+    }
+   ]
+  },
+  {
+   "season": "1993",
+   "competition": "super-cup",
+   "name": "CAF Super Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup92.html",
+   "ties": [
+    {
+     "round": "Final",
+     "opponent": "Africa Sports",
+     "single": "2–2 (3–5 p)",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "1993",
+   "competition": "afro-asian",
+   "name": "Afro-Asian Club Championship",
+   "source": "https://en.wikipedia.org/wiki/Wydad_AC_in_international_football",
+   "ties": [
+    {
+     "round": "Final",
+     "opponent": "PAS Tehran",
+     "home": "2–0",
+     "away": "0–0",
+     "agg": "2–0",
+     "through": true
+    }
+   ]
+  },
+  {
+   "season": "1993",
+   "competition": "champions-league",
+   "name": "African Cup of Champions Clubs",
+   "source": "https://www.rsssf.org/tablesa/afcup93.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "ASEC Ndiambour",
+     "home": "3–1",
+     "away": "1–2",
+     "agg": "4–3",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Stationery Stores",
+     "home": "3–1",
+     "away": "1–4",
+     "agg": "4–5",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "1994",
+   "competition": "champions-league",
+   "name": "African Cup of Champions Clubs",
+   "source": "https://www.rsssf.org/tablesa/afcup94.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Semassi",
+     "home": "6–1",
+     "away": "0–2",
+     "agg": "6–3",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "AS Sogara",
+     "home": "0–1",
+     "away": "0–2",
+     "agg": "0–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "1998",
+   "competition": "cup-winners-cup",
+   "name": "African Cup Winners' Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup98.html",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Union Douala",
+     "home": "4–0",
+     "away": "0–1",
+     "agg": "4–1",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Costa do Sol",
+     "home": "6–3",
+     "away": "1–1",
+     "agg": "7–4",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Espérance de Tunis",
+     "home": "2–0",
+     "away": "1–4",
+     "agg": "3–4",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "1999",
+   "competition": "caf-cup",
+   "name": "CAF Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup99.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Al-Ahly Benghazi",
+     "home": "1–1",
+     "away": "2–0",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "ASC Diaraf",
+     "home": "2–1",
+     "away": "1–1",
+     "agg": "3–2",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "USM Alger",
+     "home": "1–0",
+     "away": "1–2",
+     "agg": "2–2 (a)",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Canon Yaoundé",
+     "home": "1–1",
+     "away": "1–1",
+     "agg": "2–2 (6–5 p)",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Étoile du Sahel",
+     "home": "2–1",
+     "away": "0–1",
+     "agg": "2–2 (a)",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2000",
+   "competition": "caf-cup",
+   "name": "CAF Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup00.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Saint Anthony",
+     "single": "Walkover",
+     "note": "Wydad went through on a walkover.",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Cape Coast Dwarfs",
+     "home": "2–1",
+     "away": "0–2",
+     "agg": "2–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2001",
+   "competition": "caf-cup",
+   "name": "CAF Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup01.html",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "ASC Ndiambour",
+     "home": "1–1",
+     "away": "2–0",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "JS Kabylie",
+     "home": "0–1",
+     "away": "0–2",
+     "agg": "0–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2002",
+   "competition": "cup-winners-cup",
+   "name": "African Cup Winners' Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup02.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "ASC SONACOS",
+     "home": "3–0",
+     "away": "0–0",
+     "agg": "3–0",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Alliance Bouaké",
+     "home": "5–0",
+     "away": "1–1",
+     "agg": "6–1",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Vita Club",
+     "home": "3–1",
+     "away": "0–1",
+     "agg": "3–2",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "USM Alger",
+     "home": "0–0",
+     "away": "2–2",
+     "agg": "2–2 (a)",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Asante Kotoko",
+     "home": "1–0",
+     "away": "1–2",
+     "agg": "2–2 (a)",
+     "through": true
+    }
+   ]
+  },
+  {
+   "season": "2003",
+   "competition": "super-cup",
+   "name": "CAF Super Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup02.html",
+   "ties": [
+    {
+     "round": "Final",
+     "opponent": "Zamalek",
+     "single": "1–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2003",
+   "competition": "cup-winners-cup",
+   "name": "African Cup Winners' Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup03.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "ASC Nasr",
+     "home": "2–0",
+     "away": "0–0",
+     "agg": "2–0",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Al-Hilal Benghazi",
+     "home": "4–0",
+     "away": "2–2",
+     "agg": "6–2",
+     "through": true
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Power Dynamos",
+     "home": "1–0",
+     "away": "1–2",
+     "agg": "2–2 (a)",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Étoile du Sahel",
+     "home": "0–1",
+     "away": "0–2",
+     "agg": "0–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2004",
+   "competition": "confederation-cup",
+   "name": "CAF Confederation Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup04.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Étoile Filante",
+     "home": "0–0",
+     "away": "1–0",
+     "agg": "1–0",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Stella Club d'Adjamé",
+     "home": "2–1",
+     "away": "0–0",
+     "agg": "2–1",
+     "through": true
+    },
+    {
+     "round": "Play-off round",
+     "opponent": "Asante Kotoko",
+     "home": "1–1",
+     "away": "0–2",
+     "agg": "1–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2007",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup07.html",
+   "ties": [
+    {
+     "round": "Preliminary round",
+     "opponent": "ASC Mauritel Mobile",
+     "home": "4–0",
+     "away": "1–2",
+     "agg": "5–2",
+     "through": true
+    },
+    {
+     "round": "First round",
+     "opponent": "Stade Malien",
+     "home": "3–1",
+     "away": "0–0",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "ASEC Mimosas",
+     "home": "0–0",
+     "away": "0–2",
+     "agg": "0–2",
+     "through": false
+    }
+   ],
+   "note": "Losing in the second round sent Wydad into the Confederation Cup play-off round the same year."
+  },
+  {
+   "season": "2007",
+   "competition": "confederation-cup",
+   "name": "CAF Confederation Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup07.html",
+   "ties": [
+    {
+     "round": "Play-off round",
+     "opponent": "Ismaily",
+     "home": "0–1",
+     "away": "0–2",
+     "agg": "0–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2011",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2011.html",
+   "ties": [
+    {
+     "round": "Preliminary round",
+     "opponent": "Aduana Stars",
+     "home": "3–0",
+     "away": "0–1",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "First round",
+     "opponent": "Kano Pillars",
+     "home": "2–0",
+     "away": "0–0",
+     "agg": "2–0",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "TP Mazembe",
+     "single": "Walkover",
+     "note": "TP Mazembe won the tie 2–1 on aggregate but were disqualified for fielding an ineligible player in an earlier round, so Wydad met Simba in a special play-off.",
+     "through": true
+    },
+    {
+     "round": "Special play-off",
+     "opponent": "Simba",
+     "single": "3–0",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Al Ahly",
+     "home": "1–1",
+     "away": "3–3"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "MC Alger",
+     "home": "4–0",
+     "away": "1–3"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Espérance de Tunis",
+     "home": "2–2",
+     "away": "0–0"
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Enyimba",
+     "home": "1–0",
+     "away": "0–0",
+     "agg": "1–0",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Espérance de Tunis",
+     "home": "0–0",
+     "away": "0–1",
+     "agg": "0–1",
+     "through": false
+    }
+   ],
+   "groupFinish": "2nd of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2012",
+   "competition": "confederation-cup",
+   "name": "CAF Confederation Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup2012.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Invincible Eleven",
+     "home": "4–1",
+     "away": "2–0",
+     "agg": "6–1",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Real Bamako",
+     "home": "3–0",
+     "away": "0–1",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Play-off round",
+     "opponent": "AFAD Djékanou",
+     "home": "0–0",
+     "away": "1–0",
+     "agg": "1–0",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "AC Léopards",
+     "home": "3–1",
+     "away": "1–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Stade Malien",
+     "home": "1–1",
+     "away": "3–3"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Djoliba",
+     "home": "1–2",
+     "away": "1–2"
+    }
+   ],
+   "groupFinish": "3rd of 4",
+   "groupThrough": false
+  },
+  {
+   "season": "2013",
+   "competition": "confederation-cup",
+   "name": "CAF Confederation Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup2013.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "AS Douanes (Togo)",
+     "home": "3–0",
+     "away": "1–1",
+     "agg": "4–1",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "Liga Muçulmana",
+     "home": "3–1",
+     "away": "0–2",
+     "agg": "3–3 (a)",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2016",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2016.html",
+   "ties": [
+    {
+     "round": "Preliminary round",
+     "opponent": "AS Douanes (Niger)",
+     "home": "2–0",
+     "away": "1–2",
+     "agg": "3–2",
+     "through": true
+    },
+    {
+     "round": "First round",
+     "opponent": "CNaPS Sport",
+     "home": "5–1",
+     "away": "1–2",
+     "agg": "6–3",
+     "through": true
+    },
+    {
+     "round": "Second round",
+     "opponent": "TP Mazembe",
+     "home": "2–0",
+     "away": "1–1",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "ASEC Mimosas",
+     "home": "2–1",
+     "away": "1–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "ZESCO United",
+     "home": "2–0",
+     "away": "1–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Al Ahly",
+     "home": "0–1",
+     "away": "0–0"
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Zamalek",
+     "home": "5–2",
+     "away": "0–4",
+     "agg": "5–6",
+     "through": false
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2017",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2017.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "CF Mounana",
+     "home": "1–0",
+     "away": "0–1",
+     "agg": "1–1 (5–4 p)",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Coton Sport",
+     "home": "2–0",
+     "away": "2–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Zanaco",
+     "home": "1–0",
+     "away": "0–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Al Ahly",
+     "home": "2–0",
+     "away": "0–2"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Mamelodi Sundowns",
+     "home": "1–0",
+     "away": "0–1",
+     "agg": "1–1 (3–2 p)",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "USM Alger",
+     "home": "3–1",
+     "away": "0–0",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Al Ahly",
+     "home": "1–0",
+     "away": "1–1",
+     "agg": "2–1",
+     "through": true
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2017",
+   "competition": "club-world-cup",
+   "name": "FIFA Club World Cup",
+   "source": "https://en.wikipedia.org/wiki/2017_FIFA_Club_World_Cup",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Pachuca",
+     "single": "0–1 a.e.t.",
+     "through": false,
+     "neutral": true
+    },
+    {
+     "round": "Match for fifth place",
+     "opponent": "Urawa Red Diamonds",
+     "single": "2–3",
+     "through": false,
+     "neutral": true
+    }
+   ],
+   "note": "Played in the United Arab Emirates.",
+   "outcome": "Lost the fifth-place match"
+  },
+  {
+   "season": "2018",
+   "competition": "super-cup",
+   "name": "CAF Super Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup2017.html",
+   "ties": [
+    {
+     "round": "Final",
+     "opponent": "TP Mazembe",
+     "single": "1–0",
+     "through": true
+    }
+   ]
+  },
+  {
+   "season": "2018",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2018.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Williamsville AC",
+     "home": "7–2",
+     "away": "0–2",
+     "agg": "7–4",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Mamelodi Sundowns",
+     "home": "1–0",
+     "away": "1–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "AS Togo-Port",
+     "home": "3–0",
+     "away": "0–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Horoya AC",
+     "home": "2–0",
+     "away": "1–1"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "ES Sétif",
+     "home": "0–0",
+     "away": "0–1",
+     "agg": "0–1",
+     "through": false
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2018–19",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2019.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "ASC Diaraf",
+     "home": "2–0",
+     "away": "1–3",
+     "agg": "3–3 (a)",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "ASEC Mimosas",
+     "home": "5–2",
+     "away": "0–2"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Mamelodi Sundowns",
+     "home": "1–0",
+     "away": "1–2"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Lobi Stars",
+     "home": "0–0",
+     "away": "1–0"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Horoya AC",
+     "home": "5–0",
+     "away": "0–0",
+     "agg": "5–0",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Mamelodi Sundowns",
+     "home": "2–1",
+     "away": "0–0",
+     "agg": "2–1",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Espérance de Tunis",
+     "home": "1–1",
+     "away": "Abandoned",
+     "agg": "Abandoned",
+     "note": "The second leg in Radès was stopped with Espérance leading 1–0, after a Walid El Karti goal was ruled offside and the video review system was not working. CAF later ruled Wydad had lost the second leg and Espérance were declared champions.",
+     "through": false
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2019–20",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2020.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "FC Nouadhibou",
+     "home": "4–1",
+     "away": "2–0",
+     "agg": "6–1",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "USM Alger",
+     "home": "3–1",
+     "away": "1–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Mamelodi Sundowns",
+     "home": "0–0",
+     "away": "0–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Petro de Luanda",
+     "home": "4–1",
+     "away": "2–2"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Étoile du Sahel",
+     "home": "2–0",
+     "away": "0–1",
+     "agg": "2–1",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Al Ahly",
+     "home": "0–2",
+     "away": "1–3",
+     "agg": "1–5",
+     "through": false
+    }
+   ],
+   "groupFinish": "2nd of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2020–21",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2022.html",
+   "ties": [
+    {
+     "round": "First round",
+     "opponent": "Stade Malien",
+     "home": "3–0",
+     "away": "0–1",
+     "agg": "3–1",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Kaizer Chiefs",
+     "home": "4–0",
+     "away": "0–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Petro de Luanda",
+     "home": "2–0",
+     "away": "1–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Horoya AC",
+     "home": "2–0",
+     "away": "0–0"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "MC Alger",
+     "home": "1–0",
+     "away": "1–1",
+     "agg": "2–1",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Kaizer Chiefs",
+     "home": "0–1",
+     "away": "0–0",
+     "agg": "0–1",
+     "through": false
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true,
+   "note": "Wydad's home group game against Kaizer Chiefs was moved to Ouagadougou because of COVID-19 travel restrictions."
+  },
+  {
+   "season": "2021–22",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2022.html",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Hearts of Oak",
+     "home": "6–1",
+     "away": "0–1",
+     "agg": "6–2",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Sagrada Esperança",
+     "home": "3–0",
+     "away": "2–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Petro de Luanda",
+     "home": "5–1",
+     "away": "1–2"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Zamalek",
+     "home": "3–1",
+     "away": "1–0"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "CR Belouizdad",
+     "home": "0–0",
+     "away": "1–0",
+     "agg": "1–0",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Petro de Luanda",
+     "home": "1–1",
+     "away": "3–1",
+     "agg": "4–2",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Al Ahly",
+     "single": "2–0",
+     "note": "Played at the Stade Mohammed V in Casablanca, which CAF had picked in advance as a neutral venue.",
+     "through": true,
+     "neutral": true
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2022",
+   "competition": "super-cup",
+   "name": "CAF Super Cup",
+   "source": "https://www.rsssf.org/tablesa/afcup2022.html",
+   "ties": [
+    {
+     "round": "Final",
+     "opponent": "RS Berkane",
+     "single": "0–2",
+     "through": false,
+     "neutral": true
+    }
+   ]
+  },
+  {
+   "season": "2022",
+   "competition": "club-world-cup",
+   "name": "FIFA Club World Cup",
+   "source": "https://en.wikipedia.org/wiki/2022_FIFA_Club_World_Cup",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Al Hilal",
+     "single": "1–1 a.e.t. (3–5 p)",
+     "through": false,
+     "neutral": true
+    }
+   ],
+   "note": "Played in Morocco."
+  },
+  {
+   "season": "2022–23",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://www.rsssf.org/tablesa/afcup2023.html",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Rivers United",
+     "home": "6–0",
+     "away": "1–2",
+     "agg": "7–2",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Vita Club",
+     "home": "1–0",
+     "away": "0–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "JS Kabylie",
+     "home": "3–0",
+     "away": "0–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Petro de Luanda",
+     "home": "1–0",
+     "away": "2–0"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Simba",
+     "home": "1–0",
+     "away": "0–1",
+     "agg": "1–1 (4–3 p)",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Mamelodi Sundowns",
+     "home": "0–0",
+     "away": "2–2",
+     "agg": "2–2 (a)",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Al Ahly",
+     "home": "1–1",
+     "away": "1–2",
+     "agg": "2–3",
+     "through": false
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  },
+  {
+   "season": "2023",
+   "competition": "african-football-league",
+   "name": "African Football League",
+   "source": "https://en.wikipedia.org/wiki/Wydad_AC_in_international_football",
+   "ties": [
+    {
+     "round": "Quarter-finals",
+     "opponent": "Enyimba",
+     "home": "3–0",
+     "away": "1–0",
+     "agg": "4–0",
+     "through": true
+    },
+    {
+     "round": "Semi-finals",
+     "opponent": "Espérance de Tunis",
+     "home": "1–0",
+     "away": "0–1",
+     "agg": "1–1 (5–4 p)",
+     "through": true
+    },
+    {
+     "round": "Final",
+     "opponent": "Mamelodi Sundowns",
+     "home": "2–1",
+     "away": "0–2",
+     "agg": "2–3",
+     "through": false
+    }
+   ]
+  },
+  {
+   "season": "2023–24",
+   "competition": "champions-league",
+   "name": "CAF Champions League",
+   "source": "https://en.wikipedia.org/wiki/Wydad_AC_in_international_football",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Hafia",
+     "home": "3–0",
+     "away": "1–1",
+     "agg": "4–1",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Jwaneng Galaxy",
+     "home": "0–1",
+     "away": "1–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "ASEC Mimosas",
+     "home": "1–0",
+     "away": "0–1"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Simba",
+     "home": "1–0",
+     "away": "0–2"
+    }
+   ],
+   "groupFinish": "3rd of 4",
+   "groupThrough": false
+  },
+  {
+   "season": "2025",
+   "competition": "club-world-cup",
+   "name": "FIFA Club World Cup",
+   "source": "https://english.ahram.org.eg/NewsClubWorldCup2025/2025/548450.aspx",
+   "ties": [
+    {
+     "round": "Group stage",
+     "opponent": "Manchester City",
+     "single": "0–2"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Juventus",
+     "single": "1–4"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Al Ain",
+     "single": "1–2"
+    }
+   ],
+   "groupFinish": "4th of 4",
+   "groupThrough": false,
+   "note": "Played in the United States."
+  },
+  {
+   "season": "2025–26",
+   "competition": "confederation-cup",
+   "name": "CAF Confederation Cup",
+   "source": "https://en.wikipedia.org/wiki/Wydad_AC_in_international_football",
+   "ties": [
+    {
+     "round": "Second round",
+     "opponent": "Asante Kotoko",
+     "home": "5–1",
+     "away": "1–0",
+     "agg": "6–1",
+     "through": true
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Nairobi United",
+     "home": "3–0",
+     "away": "1–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Azam",
+     "home": "2–0",
+     "away": "1–0"
+    },
+    {
+     "round": "Group stage",
+     "opponent": "Maniema Union",
+     "home": "1–0",
+     "away": "1–2"
+    },
+    {
+     "round": "Quarter-finals",
+     "opponent": "Olympic Safi",
+     "home": "2–2",
+     "away": "1–1",
+     "agg": "3–3 (a)",
+     "note": "Scores from ESPN: 1–1 in Safi on 15 March 2026, 2–2 in Casablanca on 22 March 2026. Safi went through on away goals.",
+     "through": false
+    }
+   ],
+   "groupFinish": "1st of 4",
+   "groupThrough": true
+  }
+ ]
+}

@@ -6,7 +6,8 @@ import recordsFile from "../../../data/records.json";
 import sourcesFile from "../../../data/sources.json";
 import factsFile from "../../../data/facts.json";
 import lineupsFile from "../../../data/lineups.json";
-import type { ClubRecord, Coach, Fact, Lineup, Competition, Player, Repository, Season, Source, Title } from "../types";
+import rivalriesFile from "../../../data/rivalries.json";
+import type { ClubRecord, Coach, Fact, Lineup, Competition, Player, Repository, Rivalry, Season, Source, Title } from "../types";
 
 /** Reads the ETL output in /data directly. Used when no DATABASE_URL is configured. */
 export const jsonRepository: Repository = {
@@ -19,4 +20,5 @@ export const jsonRepository: Repository = {
   sources: async () => sourcesFile as Source[],
   facts: async () => factsFile.facts as Fact[],
   lineups: async () => lineupsFile.lineups as Lineup[],
+  rivalries: async () => rivalriesFile.rivalries as Rivalry[],
 };

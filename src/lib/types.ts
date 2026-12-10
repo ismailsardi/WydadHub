@@ -32,6 +32,11 @@ export interface Player {
   shirtNumber?: number | null;
   status: PlayerStatus;
   note?: string | null;
+  wydadYears?: string | null;
+  highlights?: string[];
+  why?: string | null;
+  sourceTitle?: string | null;
+  sourceUrl?: string | null;
 }
 
 export interface Coach {
@@ -47,6 +52,17 @@ export interface ClubRecord {
   label: string;
   value: string;
   detail?: string | null;
+}
+
+export interface Lineup {
+  season: string;
+  match: string;
+  date: string;
+  opponent: string;
+  result: string;
+  players: { number: number; name: string }[];
+  sourceTitle: string;
+  sourceUrl: string;
 }
 
 export interface Fact {
@@ -72,5 +88,6 @@ export interface Repository {
   coaches(): Promise<Coach[]>;
   records(): Promise<ClubRecord[]>;
   facts(): Promise<Fact[]>;
+  lineups(): Promise<Lineup[]>;
   sources(): Promise<Source[]>;
 }

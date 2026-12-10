@@ -12,6 +12,7 @@ import coachesFile from "../data/coaches.json";
 import recordsFile from "../data/records.json";
 import sourcesFile from "../data/sources.json";
 import factsFile from "../data/facts.json";
+import lineupsFile from "../data/lineups.json";
 import type { CompetitionScope, PlayerStatus } from "../src/generated/prisma/enums";
 
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
@@ -26,6 +27,7 @@ async function main() {
     await tx.clubRecord.deleteMany();
     await tx.source.deleteMany();
     await tx.fact.deleteMany();
+    await tx.lineup.deleteMany();
 
     const compIds = new Map<string, number>();
     for (const c of honours.competitions) {
@@ -59,11 +61,17 @@ async function main() {
         shirtNumber: "shirtNumber" in p ? (p.shirtNumber as number) : null,
         status: p.status as PlayerStatus,
         note: "note" in p ? (p.note as string) : null,
+        wydadYears: "wydadYears" in p ? (p.wydadYears as string) : null,
+        highlights: "highlights" in p ? (p.highlights as string[]) : [],
+        why: "why" in p ? (p.why as string) : null,
+        sourceTitle: "sourceTitle" in p ? (p.sourceTitle as string) : null,
+        sourceUrl: "sourceUrl" in p ? (p.sourceUrl as string) : null,
       })),
     });
     await tx.coach.createMany({ data: coachesFile.coaches });
     await tx.clubRecord.createMany({ data: recordsFile.records });
     await tx.fact.createMany({ data: factsFile.facts });
+    await tx.lineup.createMany({ data: lineupsFile.lineups.map((l) => ({ ...l, date: new Date(l.date) })) });
     await tx.source.createMany({ data: sourcesFile.map((s) => ({ ...s, retrievedAt: new Date(s.retrievedAt) })) });
   });
 

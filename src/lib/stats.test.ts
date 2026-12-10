@@ -4,6 +4,7 @@ import seasonsFile from "../../data/seasons.json";
 import coachesFile from "../../data/coaches.json";
 import playersFile from "../../data/players.json";
 import factsFile from "../../data/facts.json";
+import lineupsFile from "../../data/lineups.json";
 import sourcesFile from "../../data/sources.json";
 import { TROPHY_SHAPE } from "../components/trophy-icons";
 import type { Coach, Competition, Player, Season, Title } from "./types";
@@ -82,6 +83,20 @@ describe("data consistency", () => {
     const keys = new Set(sourcesFile.map((s) => s.key));
     expect(factsFile.facts.every((f) => keys.has(f.source))).toBe(true);
     expect(new Set(factsFile.facts.map((f) => f.slug)).size).toBe(factsFile.facts.length);
+  });
+  it("every line-up has 11 players, a known season and a source", () => {
+    const labels = new Set(seasons.map((s) => s.label));
+    for (const l of lineupsFile.lineups) {
+      expect(l.players).toHaveLength(11);
+      expect(labels.has(l.season)).toBe(true);
+      expect(l.sourceUrl).toMatch(/^https:\/\//);
+    }
+  });
+  it("every legend explains why, with a source", () => {
+    for (const p of players.filter((x) => x.status === "LEGEND")) {
+      expect(p.why, p.name).toBeTruthy();
+      expect(p.sourceUrl, p.name).toMatch(/^https:\/\//);
+    }
   });
   it("every competition has a trophy icon", () => {
     expect(competitions.every((c) => c.slug in TROPHY_SHAPE)).toBe(true);

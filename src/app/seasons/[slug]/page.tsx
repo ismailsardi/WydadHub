@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LineupList } from "@/components/lineup-list";
 import { Badge, PageHeader, Section } from "@/components/ui";
 import { getRepository } from "@/lib/data";
 import { coachesForSeason, labelFromSlug, ordinal, seasonSlug, titlesInSeason } from "@/lib/stats";
@@ -21,7 +22,13 @@ export default async function SeasonPage({ params }: Props) {
   const { slug } = await params;
   const label = labelFromSlug(slug);
   const repo = await getRepository();
-  const [seasons, titles, competitions, coaches] = await Promise.all([repo.seasons(), repo.titles(), repo.competitions(), repo.coaches()]);
+  const [seasons, titles, competitions, coaches, lineups] = await Promise.all([
+    repo.seasons(),
+    repo.titles(),
+    repo.competitions(),
+    repo.coaches(),
+    repo.lineups(),
+  ]);
   const sorted = seasons.sort((a, b) => a.startYear - b.startYear);
   const idx = sorted.findIndex((s) => s.label === label);
   if (idx === -1) notFound();
@@ -63,6 +70,16 @@ export default async function SeasonPage({ params }: Props) {
             )}
           </div>
         </div>
+
+        {lineups
+          .filter((l) => l.season === label)
+          .map((l) => (
+            <Section key={l.date} title="Starting XI">
+              <div className="card max-w-xl p-5">
+                <LineupList lineup={l} />
+              </div>
+            </Section>
+          ))}
 
         <Section title="Head coach">
           {inCharge.length ? (

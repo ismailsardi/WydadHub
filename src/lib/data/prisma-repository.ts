@@ -1,6 +1,7 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 import type { CoachRecord, Repository } from "../types";
+import { jsonRepository } from "./json-repository";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
@@ -41,6 +42,8 @@ export const prismaRepository: Repository = {
       players: l.players as { number: number; name: string }[],
     })),
   facts: () => client().fact.findMany({ orderBy: { id: "asc" } }),
+  // Match-by-match rivalry data is static and versioned with the repo, so it is read from /data in both modes.
+  rivalries: () => jsonRepository.rivalries(),
   sources: async () =>
     (await client().source.findMany()).map((s) => ({ ...s, retrievedAt: s.retrievedAt.toISOString().slice(0, 10) })),
 };

@@ -11,6 +11,7 @@ const NAV = [
   { href: "/seasons", label: "Seasons" },
   { href: "/players", label: "Squad" },
   { href: "/coaches", label: "Coaches" },
+  { href: "/rivalries", label: "Rivalries" },
   { href: "/records", label: "Records" },
   { href: "/facts", label: "Did you know?" },
 ];

@@ -91,6 +91,46 @@ export interface Source {
   retrievedAt: string;
 }
 
+export type RivalryCompetition = "league" | "cup" | "arab";
+
+export interface RivalryMatch {
+  competition: RivalryCompetition;
+  season: string;
+  date?: string; // ISO date, or YYYY-MM when only the month is known
+  round?: string;
+  wydadHome: boolean;
+  wydad: number;
+  opponent: number;
+  advanced?: "wydad" | "opponent"; // cup ties level on the day that one side still won
+  note?: string;
+}
+
+export interface Rivalry {
+  slug: string;
+  name: string;
+  opponent: string;
+  opponentShort: string;
+  city: string;
+  tagline: string;
+  source: string; // Source.key
+  sourceRevision: number;
+  sourceSummary: {
+    asOf: string;
+    played: number;
+    wydad: number | null;
+    draws: number | null;
+    opponent: number | null;
+    wydadGoals: number | null;
+    opponentGoals: number | null;
+    note: string;
+  };
+  matches: RivalryMatch[];
+  topScorers: { name: string; club: string; league: number; cup: number; arab: number; total: number }[];
+  appearances: { name: string; club: string; apps: number }[];
+  hatTricks: { name: string; club: string; score: string; date: string; competition: string }[];
+  moments: { date: string; title: string; text: string }[];
+}
+
 /** Everything the site reads goes through this interface, so the storage can change freely. */
 export interface Repository {
   competitions(): Promise<Competition[]>;
@@ -102,4 +142,5 @@ export interface Repository {
   facts(): Promise<Fact[]>;
   lineups(): Promise<Lineup[]>;
   sources(): Promise<Source[]>;
+  rivalries(): Promise<Rivalry[]>;
 }

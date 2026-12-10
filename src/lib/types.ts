@@ -8,6 +8,8 @@ export interface Competition {
   scope: CompetitionScope;
   order: number;
   note?: string | null;
+  /** Counted in the totals but not shown by name anywhere on the site. */
+  hidden?: boolean;
 }
 
 export interface Title {

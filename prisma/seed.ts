@@ -68,7 +68,17 @@ async function main() {
         sourceUrl: "sourceUrl" in p ? (p.sourceUrl as string) : null,
       })),
     });
-    await tx.coach.createMany({ data: coachesFile.coaches });
+    await tx.coach.createMany({
+      data: coachesFile.coaches.map((c) => ({
+        slug: c.slug,
+        name: c.name,
+        spells: c.spells,
+        firstYear: c.firstYear,
+        records: "records" in c ? c.records : undefined,
+        sourceTitle: "sourceTitle" in c ? (c.sourceTitle as string) : null,
+        sourceUrl: "sourceUrl" in c ? (c.sourceUrl as string) : null,
+      })),
+    });
     await tx.clubRecord.createMany({ data: recordsFile.records });
     await tx.fact.createMany({ data: factsFile.facts });
     await tx.lineup.createMany({ data: lineupsFile.lineups.map((l) => ({ ...l, date: new Date(l.date) })) });
